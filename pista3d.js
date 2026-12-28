@@ -86,7 +86,9 @@ void main(){vec4 c=texture2D(map,u);if(c.a<.55||(u.y<.32&&c.a<.97&&max(c.r,max(c
   const kr=col("#c01712").multiply(col(tema.r)),kw=col("#e9e6df").multiply(col(tema.r));const pia=rep(lienzo(32,256,(g)=>{g.fillStyle="#"+kw.getHexString();g.fillRect(0,0,32,256);g.fillStyle="#"+kr.getHexString();g.fillRect(0,0,32,128);for(let i=0;i<260;i++){g.fillStyle=`rgba(20,16,14,${Math.random()*.13})`;g.fillRect(Math.random()*32,Math.random()*256,2+Math.random()*5,8+Math.random()*40)}}));for(const s of[-1,1])malla(cinta(i=>cu(i,s)?(s>0?[6.4,.05,7.75,.12]:[-7.75,.12,-6.4,.05]):null,(i,q)=>[q,i*dm/3.9]),new X.MeshBasicMaterial({map:pia,side:2}));
   /* guardarraíl con carteles */
   const guar=lienzo(1024,64,(g,w,h)=>{const z=g.createLinearGradient(0,0,0,h);for(const[a,c]of[[0,"#e4e8ea"],[.2,"#9aa1a6"],[.32,"#dfe3e5"],[.5,"#8a9196"],[.62,"#d3d8da"],[.8,"#777e83"],[1,"#3f4346"]])z.addColorStop(a,c);g.fillStyle=z;g.fillRect(0,0,w,h);for(let i=0;i<8;i++){g.fillStyle="#565c60";g.fillRect(i*128,0,7,h)}[["LA DIARIA","#d3221b","#fff"],["ASADO AL QUE GANA","#ffd21f","#1b1512"],["LA DIARIA","#1b1512","#ffd21f"]].forEach(([t,b,c],i)=>{const x=40+i*340;g.fillStyle=b;g.fillRect(x,5,262,h-14);letra(g,t,x+131,h/2-1,t.length>10?25:36,c)})});rep(guar);
-  const mr=new X.MeshBasicMaterial({map:guar,side:2,color:tema.r});[-1,1].forEach((s,k)=>malla(cinta(i=>bar[k][i]>8.6?[bar[k][i]*s,-.35,bar[k][i]*s,.95]:null,(i,q)=>[(s>0?-1:1)*i*dm/28,q]),mr));
+  /* de los dos lados se tiene que leer al derecho */
+  const gua2=guar.clone();gua2.repeat.x=-1;gua2.needsUpdate=true;
+  [-1,1].forEach((s,k)=>{const f=i=>bar[k][i]>8.6?[bar[k][i]*s,-.35,bar[k][i]*s,.95]:null,m=(t,l)=>malla(cinta(f,(i,q)=>[(s>0?-1:1)*i*dm/28,q]),new X.MeshBasicMaterial({map:t,side:l,color:tema.r}));m(guar,s>0?X.FrontSide:X.BackSide);m(gua2,s>0?X.BackSide:X.FrontSide)});
   /* terreno: malla que copia la altura del circuito más cercano */
   let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let i=0;i<N;i++){x0=Math.min(x0,GE.x[i]);x1=Math.max(x1,GE.x[i]);z0=Math.min(z0,GE.z[i]);z1=Math.max(z1,GE.z[i])}const cx=(x0+x1)/2,cz=(z0+z1)/2,mu=[];for(let i=0;i<N;i+=6)mu.push(i);
   const alto=(x,z)=>{let a=0,w=0,d0=1e9;for(const i of mu){const d=(GE.x[i]-x)**2+(GE.z[i]-z)**2,q=1/(d*d+400);a+=GE.y[i]*q;w+=q;if(d<d0)d0=d}return[a/w,Math.sqrt(d0)]};
@@ -125,15 +127,15 @@ void main(){vec4 c=texture2D(map,u);if(c.a<.55||(u.y<.32&&c.a<.97&&max(c.r,max(c
  const NH=70,humo=[];const nube=lienzo(64,64,g=>{const r=g.createRadialGradient(32,32,2,32,32,32);r.addColorStop(0,"#ffffffd0");r.addColorStop(.5,"#ffffff60");r.addColorStop(1,"#fff0");g.fillStyle=r;g.fillRect(0,0,64,64)});for(let i=0;i<NH;i++){const q=new X.Sprite(new X.SpriteMaterial({map:nube,transparent:true,depthWrite:false,opacity:0}));q.visible=false;sc.add(q);humo.push({q,t:9,d:1,f:0,v:new V3})}let ih=0;
  const echar=(x,y,z,vx,vz,f)=>{const h=humo[ih++%NH];h.q.position.set(x+(Math.random()-.5)*.25,y+.12,z+(Math.random()-.5)*.25);h.v.set(vx+(Math.random()-.5)*1.2,.7+Math.random()*.7,vz+(Math.random()-.5)*1.2);h.t=0;h.d=.55+Math.random()*.5;h.f=f;h.ch=0;h.q.material.rotation=Math.random()*6;h.q.visible=true};
  /* chispas del roce entre autos */
- const chispa=(x,y,z,vx,vz)=>{echar(x,y+.25,z,vx,vz,1);const h=humo[(ih-1)%NH];h.ch=1;h.d=.25+Math.random()*.25;h.v.x+=(Math.random()-.5)*5;h.v.z+=(Math.random()-.5)*5;h.v.y=1.5+Math.random()*3};
- const fuma=dt=>{for(const h of humo){if(!h.q.visible)continue;h.t+=dt;const k=h.t/h.d;if(k>=1){h.q.visible=false;continue}h.q.position.addScaledVector(h.v,dt);h.q.scale.setScalar(h.ch?.16*(1-k*.5):.5+k*2.3);if(h.ch)h.v.y-=dt*14;h.q.material.opacity=h.f*(1-k)**1.5*Math.min(1,k*8);h.q.material.color.set(h.ch?"#ffb52e":tema.noche?"#8d86a0":"#dcdcdc")}};
+ const chispa=(x,y,z,vx,vz)=>{echar(x,y+.25,z,vx,vz,1);const h=humo[(ih-1+NH)%NH];h.ch=1;h.d=.25+Math.random()*.25;h.v.x+=(Math.random()-.5)*5;h.v.z+=(Math.random()-.5)*5;h.v.y=1.5+Math.random()*3};
+ const fuma=dt=>{for(const h of humo){if(!h.q.visible)continue;h.t+=dt;const k=h.t/h.d;if(k>=1){h.q.visible=false;continue}h.q.position.addScaledVector(h.v,dt);h.q.scale.setScalar(h.ch==1?.16*(1-k*.5):.5+k*2.3);if(h.ch==1)h.v.y-=dt*14;h.q.material.opacity=h.f*(1-k)**1.5*Math.min(1,k*8);h.q.material.color.set(h.ch==2?tema.piso:h.ch?"#ffb52e":tema.noche?"#8d86a0":"#dcdcdc")}};
  const NM=1100,mp=new Float32Array(NM*12),mc=new Float32Array(NM*16),mg_=new X.BufferGeometry,mi_=[];for(let i=0;i<NM;i++){const o=i*4;mi_.push(o,o+1,o+2,o+1,o+3,o+2)}mg_.setAttribute("position",new X.BufferAttribute(mp,3).setUsage(X.DynamicDrawUsage));mg_.setAttribute("color",new X.BufferAttribute(mc,4).setUsage(X.DynamicDrawUsage));mg_.setIndex(mi_);const marcas=new X.Mesh(mg_,new X.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,side:2,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));marcas.frustumCulled=false;marcas.renderOrder=1;sc.add(marcas);let im=0,sucio=0;
  const marca=(a,i,x,y,z,h,al)=>{const w=i>1?.14:.18,A=[x-Math.cos(h)*w,y+.035,z-Math.sin(h)*w,x+Math.cos(h)*w,y+.035,z+Math.sin(h)*w],m=a.mk[i];if(al<=.02){a.mk[i]=null;return}if(m){const dx=x-m.x,dz=z-m.z,d=dx*dx+dz*dz;if(d<.36)return;if(d<30){const o=im++%NM;mp.set(m.A,o*12);mp.set(A,o*12+6);for(let q=0;q<4;q++){mc[o*16+q*4]=mc[o*16+q*4+1]=mc[o*16+q*4+2]=.02;mc[o*16+q*4+3]=q<2?m.al:al}sucio=1}}a.mk[i]={x,z,A,al}};
  /* resorte: posición, velocidad, meta, dureza y amortiguación */
  const PZ=[[.83,1.45],[-.83,1.45],[.8,-1.75],[-.8,-1.75]];
- function ubicar(a,o,dt){const s=o.z/T_.SL,v=o.v/T_.VMAX,ms=o.v*U;en(s);const k=P.k,ad=Math.sign(k),fz=Math.min(1,Math.max(0,(Math.abs(k)-.006)*45));
-  /* de costado se mueve con inercia y, si va por el carril de adentro, se tira a pisar el piano */
-  const lat=o.x*HW+ad*fz*(.55+Math.max(0,o.x*ad/.64)*1);if(!a.on){a.lx=lat;a.vx=0;a.va=ms;a.ro=a.pi=a.he=a.vr=a.vp=a.vh=0;a.mk=[]}
+ function ubicar(a,o,dt){const s=o.z/T_.SL,v=o.v/T_.VMAX,ms=o.v*U;en(s);const k=P.k;
+  /* de costado se mueve con inercia */
+  const lat=o.x*HW;if(!a.on){a.lx=lat;a.vx=0;a.va=ms;a.ro=a.pi=a.he=a.vr=a.vp=a.vh=0;a.mk=[]}
   const vx0=a.vx,W=11;for(let q=0;q<2;q++){const d=dt/2;a.vx+=(W*W*(lat-a.lx)-2*W*a.vx)*d;a.lx+=a.vx*d}
   en(s,a.lx);const h=P.h,px=P.x,py=P.y,pz=P.z,p2=en(s+2,0,{}),p1=en(s-2,0,{});a.g.visible=true;a.g.position.set(px,py+.03,pz);
   /* aceleraciones reales del auto */
@@ -141,11 +143,11 @@ void main(){vec4 c=texture2D(map,u);if(c.a<.55||(u.y<.32&&c.a<.97&&max(c.r,max(c
   /* apunta hacia donde se mueve, más un ángulo de deriva chico */
   const meta=h+Math.max(-.2,Math.min(.2,Math.atan2(a.vx,Math.max(12,ms))*.9))+Math.max(-1,Math.min(1,a.ax/34))*.075;if(!a.on){a.yaw=meta;a.on=1}a.yaw+=ang(a.yaw,meta)*Math.min(1,dt*15);a.g.rotation.set(Math.atan2(p2.y-p1.y,GE.L/GE.n*4),-a.yaw,0,"YXZ");
   /* cada rueda copia el piso: ondulación del asfalto y dientes del piano */
-  const m=o.z*U;let pia=0;for(let i=0;i<4;i++){const lw=Math.abs(a.lx+PZ[i][0]),en_p=lw>6.4&&lw<7.9,q=m-PZ[i][1];const su=(Math.sin(q*1.9+i*2.1)+Math.sin(q*.83+i))*.0045*Math.min(1,v*3)+(en_p?.035+.022*Math.abs(Math.sin(q*1.9)):0);if(en_p)pia=1;a.cr[i]+=(su-a.cr[i])*Math.min(1,dt*38)}
+  const m=o.z*U;let pia=0,fue=0;for(let i=0;i<4;i++){const lw=Math.abs(a.lx+PZ[i][0]),en_p=lw>6.4&&lw<7.9,q=m-PZ[i][1];const su=(Math.sin(q*1.9+i*2.1)+Math.sin(q*.83+i))*.0045*Math.min(1,v*3)+(en_p?.035+.022*Math.abs(Math.sin(q*1.9)):0);if(en_p)pia=1;if(lw>7.95){fue++;a.cr[i]+=(Math.random()-.5)*.05*Math.min(1,v*4)}a.cr[i]+=(su-a.cr[i])*Math.min(1,dt*38)}
   const izq=(a.cr[1]+a.cr[3])/2,der=(a.cr[0]+a.cr[2])/2,del=(a.cr[2]+a.cr[3])/2,tra=(a.cr[0]+a.cr[1])/2;
   const mr=Math.max(-1.2,Math.min(1.2,a.ax/33))*.052+(der-izq)*.35,mp_=Math.max(-1.2,Math.min(.8,a.ay/45))*.03+(del-tra)*.2,mh=(izq+der)/2*.7-.016*v*v;
   for(let q=0;q<3;q++){const d=dt/3;a.vr+=(190*(mr-a.ro)-10*a.vr)*d;a.ro+=a.vr*d;a.vp+=(210*(mp_-a.pi)-10*a.vp)*d;a.pi+=a.vp*d;a.vh+=(330*(mh-a.he)-13*a.vh)*d;a.he+=a.vh*d}
-  a.u.S.value.set(a.ro,a.pi,a.he+.012);a.u.R.value.set(...a.cr);a.lz.rotation.set(a.pi,0,a.ro);a.lz.position.y=a.he;a.pia=pia;
+  a.u.S.value.set(a.ro,a.pi,a.he+.012);a.u.R.value.set(...a.cr);a.lz.rotation.set(a.pi,0,a.ro);a.lz.position.y=a.he;a.pia=pia||fue;a.fue=fue;
   /* ruedas: giran, doblan, se inclinan y se aplastan con la carga */
   a.giro-=ms*dt/.37;a.dir+=(Math.max(-.42,Math.min(.42,k*5.2+a.vx*.022))-a.dir)*Math.min(1,dt*13);
   a.r.forEach((q,i)=>{const sd=Math.sign(PZ[i][0]),ca=Math.max(-1,Math.min(1.3,-a.ax/33*sd*.75+(i>1?-a.ay:a.ay)/50*.55)),ap=.028+.026*ca,ra=i>1?.36:.38;q.w.rotation.x=a.giro;q.e.position.y=ra-ra*ap+a.cr[i];q.e.scale.set(1+ap*1.3,1-ap,1+ap*.25);q.e.rotation.set(0,i>1?-a.dir*(sd*a.dir>0?1.12:.94):0,sd*.035-a.ax/33*.03)});
@@ -153,6 +155,8 @@ void main(){vec4 c=texture2D(map,u);if(c.a<.55||(u.y<.32&&c.a<.97&&max(c.r,max(c
   const cerca=op_!=1&&a.g.position.distanceToSquared(cam.position)<6400;if(cerca&&dt>0){const fre=a.ay<-26&&v>.3?Math.min(1,(-a.ay-26)/22):0,de=Math.abs(a.ax)>27&&v>.2?Math.min(1,(Math.abs(a.ax)-27)/12):0,pat=v>.004&&v<.2&&a.ay>4?1-v*4:0,sy=Math.sin(a.yaw),cy=Math.cos(a.yaw);
    for(let i=0;i<4;i++){const[X_,Z_]=PZ[i],x=px+cy*X_-sy*Z_,z=pz+sy*X_+cy*Z_,ex=X_*a.ax<0,f=Math.max(i>1?fre*.8:fre*.35,ex?de*(i<2?.9:.6):de*.15,i<2?pat*1.3:0);marca(a,i,x,py,z,a.yaw,Math.min(.5,f*.45));if(f>.3&&Math.random()<f*dt*(pat?34:15))echar(x,py,z,sy*ms*.25,-cy*ms*.25,Math.min(.5,f*.38))}}
   else a.mk=[];
+  /* polvareda afuera de la pista */
+  if(a.fue&&cerca&&v>.08&&dt>0&&Math.random()<dt*26*a.fue){const X_=Math.sign(a.lx)*.8,sy=Math.sin(a.yaw),cy=Math.cos(a.yaw);echar(px+cy*X_-sy*1.6,py,pz+sy*X_+cy*1.6,sy*ms*.3,-cy*ms*.3,.5);humo[(ih-1+NH)%NH].ch=2}
   if(o.roce&&v>.12&&dt>0){const sy=Math.sin(a.yaw),cy=Math.cos(a.yaw);for(let q=0;q<2;q++)if(Math.random()<dt*45){const X_=o.roce*1.05,Z_=Math.random()<.5?1.45:-1.6;chispa(px+cy*X_-sy*Z_,py,pz+sy*X_+cy*Z_,sy*ms*.7,-cy*ms*.7)}}
   a.b.geometry=GB[o.c]||GB[0];const f=!!o.fant;if(a.b.material.transparent!=f)for(const q of[a.b.material,a.m.material]){q.transparent=f;q.opacity=f?.42:1;q.needsUpdate=true}a.r.forEach(q=>q.w.material=f?mF2:mM);
   a.fr.visible=!!o.brk||tema.noche;a.fr.material.opacity=o.brk?1:.35;a.fr.scale.setScalar(o.brk?.75:.5);a.ni.visible=a.n2.visible=!!o.nitro;if(o.nitro){a.ni.scale.setScalar(.9+Math.random()*.35);a.n2.scale.setScalar(.45+Math.random()*.15)}a.u.D.value+=((o.drs?1:0)-a.u.D.value)*Math.min(1,dt*16);a.dl.visible=a.dr.visible=!!o.drs;
