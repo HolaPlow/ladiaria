@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es-AR"><head><meta charset="utf-8">
 <title>La Diaria</title>
-<meta name="claude:search" content="Juego de carreras de autos para jugar una vez por día con un grupo de amigos. A una hora fija largan todos juntos en vivo y el que no entró se pierde la fecha; los puntos arman una tabla mensual con premios. El auto acelera y dobla solo: se mantiene apretado un costado para ir a ese carril y al soltar se vuelve al medio, se clava la largada, se usa el nitro y se eligen mejoras pasando por portales. Gráficos 3D en tiempo real con circuitos tipo Fórmula 1.">
+<meta name="claude:search" content="Juego de carreras de autos para jugar una vez por día con un grupo de amigos. A una hora fija largan todos juntos en vivo y el que no entró se pierde la fecha; los puntos arman una tabla mensual con premios. El auto acelera y dobla solo: se mantiene apretado un costado para ir a ese carril y al soltar se vuelve al medio, se clava la largada, se administra una batería que se recarga al frenar, se abre el DRS en las rectas y se eligen mejoras pasando por portales. Gráficos 3D en tiempo real con circuitos tipo Fórmula 1.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="La Diaria: la carrera del grupo">
 <meta property="og:description" content="Todos los días a la misma hora, carrera en vivo. El que no entra se pierde la fecha.">
@@ -76,12 +76,14 @@ ul{padding-left:20px;margin:8px 0}
   <li>El auto acelera y dobla solo. Mantené apretado el costado izquierdo o el derecho para ir a ese carril. Cuando soltás, volvés al del medio.</li>
   <li><b>Largada:</b> tocá el botón <b>LARGAR</b> apenas se pone verde. El auto no sale hasta que lo tocás: cuanto más rápido, mejor salís. Si te adelantás, quedás clavado un segundo.</li>
   <li>Son tres vueltas al circuito, unos dos minutos.</li><li><b>Curvas:</b> como en la F1: el auto llega a fondo y frena fuerte solo. En una horquilla baja de 310 a unos 85 km/h. El carril de adentro es más rápido y la flecha te avisa la que viene.</li>
-  <li><b>Rebufo:</b> yendo atrás de otro auto cargás nitro. Usalo para salir y pasarlo.</li>
+  <li><b>Batería:</b> se carga sola cuando frenás. Tocá el botón para usarla en las rectas y tocalo de nuevo para guardar lo que queda.</li>
+  <li><b>DRS:</b> hay dos zonas por vuelta, marcadas en verde. Si llegás a menos de 1 segundo del auto de adelante, el botón se pone verde: tocalo y se abre el alerón. Se cierra solo al frenar. El que va primero no lo tiene.</li>
+  <li><b>Rebufo:</b> pegado atrás de otro auto vas más rápido.</li>
   <li><b>Portales:</b> hay dos por vuelta. Cada carril da una mejora distinta y se van sumando: elegí por cuál pasar.</li>
   <li><b>Onda:</b> frena a los que tenés adelante. El <b>Escudo</b> te salva de una.</li>
   <li>Los autos de la compu completan la grilla, pero no suman puntos.</li>
   <li><b>Voz:</b> desde la sala se escuchan entre todos. Tocá el micrófono para hablar y otra vez para callarte. Con auriculares anda mucho mejor.</li>
-  <li>En la compu: mantené la flecha para ir a un carril y usá espacio para la largada y el nitro.</li>
+  <li>En la compu: mantené la flecha para ir a un carril y usá espacio para la largada, la batería y el DRS.</li>
   <li>Puntos por puesto entre los amigos: 25, 18, 15, 12, 10, 8, 6, 4, 2 y 1. Del décimo para abajo, llegar a la meta siempre suma 1.</li></ul></section>
 </main>
 
@@ -107,7 +109,7 @@ ul{padding-left:20px;margin:8px 0}
 .ic{position:absolute;top:10px;width:46px;min-height:46px;padding:0;background:#000a}.ic .no,.ic.off .on{display:none}.ic.off .no{display:inline}#quit{right:10px}#mute{right:62px}#mic{right:114px}#mic:not(.off){background:var(--red);box-shadow:0 0 0 3px #fff}
 #call{position:absolute;left:16px;right:16px;margin:auto;max-width:380px;top:45%;z-index:3;min-height:58px;box-shadow:0 0 0 4px #fff}
 #lar{position:absolute;bottom:64px;left:50%;margin-left:-88px;width:176px;height:176px;border-radius:50%;background:#46302c;color:#fff;border:8px solid var(--ink);font-size:27px;padding:0;justify-content:center;touch-action:none;z-index:3}#lar.v{background:#17a845;box-shadow:0 0 0 10px #17a84566}#lar.m{background:#c4140f}
-#nit{position:absolute;bottom:22px;right:16px;width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--yel) var(--c,0%),#fff 0);color:var(--ink);flex-direction:column;padding:0;border:5px solid var(--ink);touch-action:none}#nit span{font-size:26px}
+#nit{position:absolute;bottom:22px;right:16px;width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--yel) var(--c,0%),#fff 0);color:var(--ink);flex-direction:column;padding:0;border:5px solid var(--ink);touch-action:none}#nit span{font-size:24px}#nit em{font-style:normal}#nit.drs em{display:none}#nit.on{background:conic-gradient(#28b4ff var(--c,0%),#123a52 0);color:#fff;border-color:#dff4ff}#nit.drs{background:#17a845;color:#fff;border-color:#fff;box-shadow:0 0 0 8px #17a84570}#nit.drs span{font-size:30px}
 .sheet{position:absolute;inset:auto 0 0;background:#fff;color:var(--ink);padding:22px max(18px,5vw) 26px;border-top:8px solid var(--red);max-width:560px;margin:auto;touch-action:auto;border-radius:14px 14px 0 0}
 @media(min-width:620px){.sheet{bottom:12%;border-radius:14px}}
 .sheet .big{font-size:54px;font-variant-numeric:tabular-nums}.sheet p{margin:4px 0 14px}.sheet div.a{display:flex;flex-wrap:wrap;gap:10px}
@@ -118,7 +120,7 @@ label{display:block;font-weight:600;margin-top:12px}input{width:100%;font:600 18
 <div id="race" hidden>
  <div class="hud d" id="hT">0:00,000</div><div class="hud" id="hP"><i></i></div><div class="hud d" id="hQ"></div><div class="hud" id="hR">Rebufo</div><div class="hud" id="hG"></div><ol class="hud" id="hL"></ol><ul class="hud" id="hF"></ul><svg class="hud" id="hV" viewBox="0 0 100 100" aria-hidden="true"></svg><div class="hud d" id="hC"></div><div class="hud" id="hK"></div><div class="hud d" id="hS"><span>0</span> <small>km/h</small></div><div class="hud d" id="hM"></div>
  <div class="hud" id="lights"><i></i><i></i><i></i></div>
- <button id="lar" hidden>Esperá</button><button id="nit" aria-label="Nitro">Nitro<span>3</span></button><button id="mic" class="ic" aria-label="Micrófono" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/><path class="no" d="M4 4l16 16"/></svg></button><button id="mute" class="ic" aria-label="Sonido"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/><path class="no" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="quit" class="ic" aria-label="Salir"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+ <button id="lar" hidden>Esperá</button><button id="nit" aria-label="Batería o DRS"><em>Batería</em><span>50%</span></button><button id="mic" class="ic" aria-label="Micrófono" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/><path class="no" d="M4 4l16 16"/></svg></button><button id="mute" class="ic" aria-label="Sonido"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/><path class="no" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="quit" class="ic" aria-label="Salir"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
  <div class="sheet" id="res" hidden><div id="rl"></div><div class="d big" id="rt"></div><p id="rp"></p><div id="pod"></div><div id="rk"></div><div class="a"><a class="btn wa" id="rwa" target="_blank" rel="noopener">Mandar al grupo</a><button class="red" id="again">Correr de nuevo</button><button class="out" id="home">Ver la tabla</button></div></div>
  <button id="call" class="red" hidden>La sala está abierta. ¡Entrá a correr!</button>
  <div class="sheet" id="lobby" hidden><h2 id="lti">Sala de largada</h2><div class="d cd" id="lcd"></div><p id="ltx"></p><ul id="lls"></ul><div class="a"><button id="lmic">Activar micrófono</button><a class="btn wa" id="lwa" target="_blank" rel="noopener" hidden>Avisar al grupo</a><button class="red" id="lgo" hidden>Largar ya</button><button class="out" id="lout">Volver al inicio</button></div></div>
@@ -161,9 +163,9 @@ const TH=[
 {n:"Camino de los Siete Lagos",l:"day",f:"#c3d3e0",g:"#526f2a",o:["pino","pino","rocag","pino"]},
 {n:"Ruta 11, a la costa",l:"day",f:"#d3e4ea",g:"#dcc598",o:["sombri","palma","sombri"]}];
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const SL=200,VMAX=12000,LAPS=3,LN=1700,N=LAPS*LN,LX=[-.64,0,.64],S0=46,FIN=S0+N,LANE=[-.62,0,.62],NR=11,A0=1.06,A1=.06,NAMES=["el Pelado","Cacho","Beto","el Flaco","Pocho","Lalo","el Colo","Rulo","Toto","Quique","el Tano"];
+const SL=200,VMAX=12000,LAPS=3,LN=1700,N=LAPS*LN,LX=[-.64,0,.64],S0=46,FIN=S0+N,LANE=[-.62,0,.62],NR=11,A0=1.085,A1=.07,NAMES=["el Pelado","Cacho","Beto","el Flaco","Pocho","Lalo","el Colo","Rulo","Toto","Quique","el Tano"];
 const U=.0065,FREN=50/U;/* metros por unidad; frenada de 5 g */
-const PERK=[["Motor","+ velocidad","#c4140f"],["2 nitros","de regalo","#a8780a"],["Súper","rebufo","#1347b8"],["Curvero","frena menos","#128a43"],["Nitro","largo","#c2570a"],["Bandera azul","te abren paso","#5c1fa3"],["Empujón","turbo ya","#0f7d8c"],["Onda","frena rivales","#a01464"],["Escudo","aguanta 1 onda","#41505e"]],KEEP=[0,2,3,4,8],RNG=15000;
+const PERK=[["Motor","+ velocidad","#c4140f"],["Carga","completa","#a8780a"],["Súper","rebufo","#1347b8"],["Curvero","frena menos","#128a43"],["Batería","larga","#c2570a"],["Bandera azul","te abren paso","#5c1fa3"],["Recarga","rápida","#0f7d8c"],["Onda","frena rivales","#a01464"],["Escudo","aguanta 1 onda","#41505e"]],KEEP=[0,2,3,4,6,8],RNG=15000;
 /* Circuito cerrado: un polígono al azar con las puntas redondeadas según el tipo de curva. Medidas en metros. */
 function trazado(R){const LM=LN*SL*U;for(let it=0;it<900;it++){const n=9+(R()*4|0),es=1.25+R()*.7,V=[];for(let i=0;i<n;i++){const a=(i+(R()-.5)*.75)/n*2*Math.PI,ra=R()<.34?.28+R()*.25:.62+R()*.5;V.push([Math.cos(a)*ra*es,Math.sin(a)*ra])}
   const giro=R()*6.283,cs=Math.cos(giro),sn=Math.sin(giro),inv=R()<.5?-1:1;V.forEach(v=>{const x=v[0]*inv;v[0]=x*cs-v[1]*sn;v[1]=x*sn+v[1]*cs});if(inv<0)V.reverse();
@@ -192,7 +194,10 @@ function track(day){const R=rng(dnum(day)*7919+13),geo=trazado(R),seg=[],th=TH[d
  /* velocidad máxima: la que aguanta cada curva (3,4 g de costado) y la distancia que hace falta para frenar */
  const vc=[];for(let i=0;i<LN;i++)vc.push(Math.min(VMAX,Math.sqrt(33/Math.max(1e-4,Math.abs(geo.k[i])))/U));const lim=vc.map((_,i)=>{let m=VMAX;for(let q=0;q<60;q++)m=Math.min(m,Math.sqrt(vc[(i+q)%LN]**2+2*FREN*Math.max(0,q-1)*SL));return m/VMAX});
  const frenadas=[];for(let i=0;i<LN;i++){const a=(i-1+LN)%LN,v=vc[i]/VMAX;if(lim[i]<.97&&lim[a]>=.97){let j=i,m=1;while(j<i+60){m=Math.min(m,vc[j%LN]/VMAX);j++}if(m<.62){let e=i;while(vc[e%LN]/VMAX>m+.12&&e<i+60)e++;frenadas.push(e%LN)}}}
- return{day,th,seg,cars,gates,lim,geo,frenadas,S0,SL,VMAX,R:rng(dnum(day)*31+5),cajones:Array.from({length:NR+1},(_,i)=>[slotZ(i)/SL,LX[i%3]])}}
+ /* zonas de DRS: los dos tramos más largos a fondo, uno por zona. i = segmento donde empieza, n = largo */
+ const rectas=[];for(let i=0;i<LN;i++)if(lim[i]>=.999&&lim[(i-1+LN)%LN]<.999){let n=0;while(lim[(i+n)%LN]>=.999&&n<LN)n++;rectas.push({i,n})}
+ const drs=rectas.sort((a,b)=>b.n-a.n).slice(0,2).map(q=>{const c=Math.max(Math.min(26,q.n*.16|0),q.n-240);let i=(q.i+c)%LN;if(i<S0)i+=LN;return{i,n:q.n-c}}).sort((a,b)=>a.i-b.i);
+ return{day,th,seg,cars,gates,lim,geo,frenadas,drs,S0,SL,VMAX,R:rng(dnum(day)*31+5),cajones:Array.from({length:NR+1},(_,i)=>[slotZ(i)/SL,LX[i%3]])}}
 let MP=[];function shape(T){const g=T.geo,p=[];for(let i=0;i<LN;i+=6)p.push([g.x[(S0+i)%LN],g.z[(S0+i)%LN]]);
  const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]),x0=Math.min(...xs),y0=Math.min(...ys),k=84/Math.max(Math.max(...xs)-x0,Math.max(...ys)-y0),ox=(100-(Math.max(...xs)-x0)*k)/2,oy=(100-(Math.max(...ys)-y0)*k)/2;
  MP=p.map(v=>[(v[0]-x0)*k+ox,(v[1]-y0)*k+oy]);const q=MP.map(v=>v[0].toFixed(1)+","+v[1].toFixed(1)),l=q[0].split(",");
@@ -202,7 +207,7 @@ let MP=[];function shape(T){const g=T.geo,p=[];for(let i=0;i<LN;i+=6)p.push([g.x
 const CC=["#c4140f","#1347b8","#e9e7e2","#128a43","#f07a12","#5c1fa3","#1b1a1c"],C2=["#e9e4da","#f5a81a","#c4140f","#ecc62a","#1b1a1c","#17b5b5","#f0a51c"],CNAME=["Rojo","Azul","Blanco","Verde","Naranja","Violeta","Negro"];
 let ready=false,want="",W3=null;
 /* el mundo 3D vive en pista3d.js */
-const mundo=import("./pista3d.js?v=2").then(m=>m.crear($("cv")));mundo.then(w=>{W3=w;size()},()=>{$("tload").textContent="Este navegador no puede mostrar el juego en 3D. Probá con Chrome o Safari actualizados."});
+const mundo=import("./pista3d.js?v=3").then(m=>m.crear($("cv")));mundo.then(w=>{W3=w;size()},()=>{$("tload").textContent="Este navegador no puede mostrar el juego en 3D. Probá con Chrome o Safari actualizados."});
 let fila=Promise.resolve();function art(){const t=T,me=want=t.day;ready=false;fila=fila.then(async()=>{if(want!=me)return;const w=await mundo;try{await w.pista(t,TH.indexOf(t.th),p=>{if(want==me)$("tload").textContent=`Cargando pista ${Math.round(p*100)} %`});if(want!=me)return;w.reset();ready=true;$("tload").textContent=""}catch(e){console.error(e);if(want==me){$("tload").textContent="No se pudo cargar la pista. Reintentando…";setTimeout(()=>want==me&&art(),4000)}}}).catch(()=>{})}
 
 /* ---------- motor ---------- */
@@ -211,12 +216,16 @@ function size(){const r=cv.parentElement.getBoundingClientRect();if(!r.width||!r
 function setTrack(day){T=track(day);art()}
 /* ln: carril. slot: lugar en la grilla. */
 const slotZ=i=>S0*SL-600-520*(NR-i);
-function newRun(mode,H=[],my=0){const bots=NR+1-Math.max(1,H.length+1);G={mode,ln:my%3,z:slotZ(my),x:LX[my%3],v:0,st:0,t:0,step:0,px:LX[my%3],bg:0,nit:1,nt:0,slip:0,hd:0,hold:0,pos:1,pk:PERK.map(()=>0),slow:0,ghost:0,gi:0,sp:[],end:false,H,cars:[]};G.pz=G.z;
+function newRun(mode,H=[],my=0){const bots=NR+1-Math.max(1,H.length+1);G={mode,ln:my%3,z:slotZ(my),x:LX[my%3],v:0,st:0,t:0,step:0,px:LX[my%3],bg:0,bat:50,on:0,drs:0,hab:0,nt:0,slip:0,hd:0,hold:0,pos:1,pk:PERK.map(()=>0),slow:0,ghost:0,gi:0,sp:[],end:false,H,cars:[]};G.pz=G.z;
  let k=0;for(const c of T.cars)if(!c.riv)G.cars.push({...c,z:c.z0});else if(c&&k<bots){const sl=(H.length+1)+k++;G.cars.push({...c,ln:sl%3,x:LX[sl%3],z:slotZ(sl)})}
  for(const h of H){h.hum=1;h.z=h.ez=slotZ(h.slot);h.x=LX[h.slot%3];h.ln=h.slot%3;h.v=0;h.age=0;h.cd=0;G.cars.push(h)}
  if(mode=="demo"){G.z+=9000}W3?.reset()}
 
-const addNit=q=>{const o=G.nit|0;G.nit=Math.min(3,G.nit+q);if((G.nit|0)>o&&G.mode!="demo")beep(880,.12,"sine",.07)};
+/* zona de DRS en la que está esa distancia (null si no hay). En la recta de largada recién vale desde la segunda pasada */
+const zona=z=>{const q=z/SL;for(const d of T.drs){const k=((q-d.i)%LN+LN)%LN;if(k<d.n&&q>=d.i)return d}return null};
+/* ¿viene a menos de 1 segundo de alguien? */
+const cerca=me=>{const z0=me===G?G.z:me.z,lim=Math.max(me.v,VMAX*.3);for(const c of todos(me))if(c!==me&&solid(c)){const d=c.z-z0;if(d>0&&d<lim)return true}return false};
+const abrir=()=>{G.drs=1;if(G.mode!="demo"&&G.mode!="sim"){beep(1200,.07,"square",.05);setTimeout(()=>beep(1700,.09,"square",.05),60)}};
 const segAt=z=>T.seg[Math.min(Math.max(0,z/SL|0),T.seg.length-1)];
 /* carril de adentro: más rápido */
 const inner=(x,z,m=1)=>{const k=Math.max(-.04,Math.min(.04,x*segAt(z).c*.0075));return m>1?Math.abs(k)*1.1+.004*Math.min(1,Math.abs(segAt(z).c)):k};
@@ -238,9 +247,9 @@ function best(z,x0,ln,me){let t=ln,bs=-1e9;for(const l of[ln-1,ln,ln+1]){if(l<0|
 function rivals(dt){const g=G;for(const c of g.cars){c.lean??=0;c.sx??=c.x;
   if(c.hum){if(c.slow>0)c.slow-=dt;c.age+=dt;c.ez+=c.v*dt;c.z+=c.v*dt+(c.ez-c.z)*Math.min(1,dt*5);c.x+=((c.tx??c.x)-c.x)*Math.min(1,dt*10);c.sx+=(c.x-c.sx)*Math.min(1,dt*7);c.lean+=((Math.abs((c.tx??c.x)-c.x)>.08?Math.sign(c.tx-c.x):0)-c.lean)*Math.min(1,dt*12);continue}
   if(!c.riv){c.z+=c.v*dt;continue}if(g.step<13+c.ph*2.4)continue;
-  const lead=c.z-g.z,t=g.step/60,burst=(t+c.ph*3)%17<1.7&&t>4;let top=c.top*(1+.012*Math.sin(c.ph*5+t*.13)+inner(c.x,c.z))*(burst?1.11:1)*(c.up||1)*bend(c.z)*(c.slow>0?.68:1);if(c.slow>0)c.slow-=dt;
-  const gt=T.gates[c.gi||0];if(gt&&c.z>=gt.z){c.gi=(c.gi||0)+1;const p=gt.o[c.ln];if(p==0)c.up=(c.up||1)*1.008;if(p==6)c.v*=1.12;if(p==7&&g.step>300&&!g.end&&g.mode!="live")wave(c)}
-  if(lead>26000)top*=.96;else if(lead>14000)top*=.985;else if(lead<-9000)top*=1.17;else if(lead<-2000)top*=1.13;
+  const zn=zona(c.z);if(!zn||bend(c.z)<.985)c.drs=0;if(zn&&c.zn!==zn)c.drs=cerca(c)?1:0;c.zn=zn;const lead=c.z-g.z,t=g.step/60,burst=(t+c.ph*3)%13<2.2&&t>4;c.bt=burst&&bend(c.z)>.985;let top=c.top*(1+.012*Math.sin(c.ph*5+t*.13)+inner(c.x,c.z))*(burst&&bend(c.z)>.985?1.14:1)*(c.drs?1.1:1)*(c.up||1)*bend(c.z)*(c.slow>0?.68:1);if(c.slow>0)c.slow-=dt;
+  const gt=T.gates[c.gi||0];if(gt&&c.z>=gt.z){c.gi=(c.gi||0)+1;const p=gt.o[c.ln];if(p==0)c.up=(c.up||1)*1.008;if(p==6)c.up=(c.up||1)*1.006;if(p==7&&g.step>300&&!g.end&&g.mode!="live")wave(c)}
+  if(lead>26000)top*=.96;else if(lead>14000)top*=.985;else if(lead<-9000)top*=1.21;else if(lead<-1500)top*=1.17;
   c.emp=0;let pide=null;if(g.ghost>0&&!g.end&&cruza(g,c.x,c.x)&&c.z>g.z&&c.z-g.z<7000)pide=g;for(const h of g.H)if(solid(h)&&h.age<1.3&&cruza(h,lo(c),hi(c))){const d=c.z-h.z;if(d>-500&&d<4500&&h.v>c.v*.97)pide=h;if(d>-500&&d<LARGO*1.3)c.emp=h.v*(d<LARGO?1.06:1.02)}
   if(pide){if((g.step+(c.ph*40|0))%6==0)for(const l of c.ph>4.5?[c.ln-1,c.ln+1]:[c.ln+1,c.ln-1])if(l>=0&&l<3&&!cruza(pide,LX[l],LX[l])&&free(l,c.z,c)){c.ln=l;break}}
   else if((g.step+(c.ph*40|0))%26==0&&Math.abs(c.x-LX[c.ln])<.1){const l=best(c.z,c.x,c.ln,c);if(l!=c.ln)c.ln=l}
@@ -250,22 +259,23 @@ function rivals(dt){const g=G;for(const c of g.cars){c.lean??=0;c.sx??=c.x;
  for(const c of g.cars)if(c.riv&&c.fr){const[b,d]=c.fr;if(b)c.v=Math.max(0,Math.min(c.v,tope(b,d)));if(c.emp)c.v=Math.max(c.v,c.emp);c.z+=c.v*dt;c.fr=0}}
 function step(dt){const g=G;g.lean??=0;g.sx??=g.x;g.pz=g.z;g.px=g.x;const seg=segAt(g.z),demo=g.mode=="demo",real=!demo&&g.mode!="sim";
  if((demo||g.auto)&&g.step%20==0)g.hd=best(g.z,g.x,g.ln,g)-1
- if(g.auto&&g.nit>=1&&g.nt<=0&&g.step>200)fire();
+ const zn=g.end?null:zona(g.z),nf=bend(g.z)>.985;if(!zn)g.hab=g.zn=0;else if(g.zn!==zn){g.zn=zn;g.hab=cerca(g)?1:0;if(g.hab&&real){show("DRS habilitado",900);beep(990,.1,"sine",.07)}}if(g.drs&&(!zn||!nf))g.drs=g.hab=0;
+ if(g.auto){if(g.hab&&!g.drs)abrir();if(!g.on&&g.bat>32&&bend(g.z+2400)>.99&&g.v>VMAX*.4&&g.step>200)g.on=1;else if(g.on&&!nf)g.on=0}
+ if(g.on&&(g.bat<=0||g.end)){g.on=0;g.bat=Math.max(0,g.bat)}
  /* apretado: carril de ese lado. Suelto: vuelve al medio. Si está ocupado, espera a que se libere */
  const go=1+(g.hd||0);if(go!=g.ln){const l=g.ln+Math.sign(go-g.ln);if(free(l,g.z,g)){if(Math.abs(LX[g.ln]-g.x)<.3){g.ln=l;g.no=0}}else if(real&&g.hd&&!g.no){g.no=1;show("Ocupado",450)}}else g.no=0;
  ease(g,dt);g.sx+=(g.x-g.sx)*Math.min(1,dt*7);const cur=Math.abs(seg.c)>3.4?Math.sign(seg.c):0;g.st+=((Math.abs(g.lean)>.3?g.lean:cur*.75)-g.st)*Math.min(1,dt*10);
- const s=g.v/VMAX,[c,d]=ahead(lo(g),hi(g),g.z,g),sl=c&&d<5200&&!g.end;g.slip+=((sl&&s>.5?1:0)-g.slip)*Math.min(1,dt*5);const sr=1+g.pk[2]*.8;if(g.slip>.5&&!g.end)addNit(dt*.17*sr);
- const top=VMAX*(1+(g.nt>0?.2:0)+.035*sr*g.slip+g.pk[0]*.014+inner(g.x,g.z))*bend(g.z,Math.max(.6,1-g.pk[3]*.14))*(g.slow>0?.68:1);if(g.slow>0)g.slow-=dt;
- if(g.hold>0){g.hold-=dt;if(real&&g.hold<=0&&!react){react=9;lar("")}}else if(g.end&&g.v>top*.62)g.v-=VMAX*.3*dt;else if(g.v<top*(g.end?.6:1))g.v+=VMAX*(g.nt>0?.7:.36*(1.16-Math.min(1.08,s)))*dt;else g.v-=Math.min(g.v-top,FREN*1.15*dt);g.brk=bend(g.z+300)<bend(g.z)-.004||g.v>top*1.01&&bend(g.z)<.97;
+ const s=g.v/VMAX,[c,d]=ahead(lo(g),hi(g),g.z,g),sl=c&&d<5200&&!g.end;g.slip+=((sl&&s>.5?1:0)-g.slip)*Math.min(1,dt*5);const sr=1+g.pk[2]*.8,usa=(g.on&&g.v<=VMAX*bend(g.z)*1.3)||g.nt>0;if(g.on&&nf)g.bat-=dt*27/(1+.35*g.pk[4]);
+ const top=VMAX*(1+(nf?(usa?.13:0)+(g.drs?.1:0):0)+.035*sr*g.slip+g.pk[0]*.014+inner(g.x,g.z))*bend(g.z,Math.max(.6,1-g.pk[3]*.14))*(g.slow>0?.68:1);if(g.slow>0)g.slow-=dt;
+ if(g.hold>0){g.hold-=dt;if(real&&g.hold<=0&&!react){react=9;lar("")}}else if(g.end&&g.v>top*.62)g.v-=VMAX*.3*dt;else if(g.v<top*(g.end?.6:1))g.v+=VMAX*((usa?.62:.36*(1.16-Math.min(1.08,s)))+(g.drs?.12:0))*dt;else{if(!g.end)g.bat=Math.min(100,g.bat+dt*22*(1+.35*g.pk[6])*Math.min(1,(g.v-top)/300));g.v-=Math.min(g.v-top,FREN*1.15*dt)}g.brk=bend(g.z+300)<bend(g.z)-.004||g.v>top*1.01&&bend(g.z)<.97;
  g.v=Math.max(0,Math.min(g.v,VMAX*1.35));if(g.nt>0)g.nt-=dt;if(g.ghost>0)g.ghost-=dt;
  if(c)g.v=Math.max(0,Math.min(g.v,tope(c,d)));
  g.z+=g.v*dt;g.bg+=seg.c*s*dt*.045;rivals(dt);
- if(!demo&&!g.end)for(const c of g.cars){const d=c.z-g.z,o=c.pd??d;if(o>0&&d<=0&&(c.riv||c.hum)){addNit(.16);feed(("Pasaste a "+(c.n||c.name)).replace("a el ","al "),"#128a43")}else if(o<=0&&d>0&&c.hum)feed("Te pasó "+c.n,"#a01464");c.pd=d}
- const gt=T.gates[g.gi];if(gt&&g.z>=gt.z&&!g.end){g.gi++;const P=gt.o[g.ln];g.pk[P]++;if(P==1)addNit(2);if(P==5)g.ghost=8;if(P==6)g.nt=3;if(P==7)wave(g);if(real){show(PERK[P][0]+" "+PERK[P][1],1100);beep(523,.12,"sine",.08);setTimeout(()=>beep(784,.2,"sine",.08),110)}}
+ if(!demo&&!g.end)for(const c of g.cars){const d=c.z-g.z,o=c.pd??d;if(o>0&&d<=0&&(c.riv||c.hum)){feed(("Pasaste a "+(c.n||c.name)).replace("a el ","al "),"#128a43")}else if(o<=0&&d>0&&c.hum)feed("Te pasó "+c.n,"#a01464");c.pd=d}
+ const gt=T.gates[g.gi];if(gt&&g.z>=gt.z&&!g.end){g.gi++;const P=gt.o[g.ln];g.pk[P]++;if(P==1)g.bat=100;if(P==5)g.ghost=8;if(P==7)wave(g);if(real){show(PERK[P][0]+" "+PERK[P][1],1100);beep(523,.12,"sine",.08);setTimeout(()=>beep(784,.2,"sine",.08),110)}}
  const riv=g.H.length?g.H:g.cars.filter(c=>c.riv);g.pos=1+riv.filter(c=>c.done||c.z>g.z).length;g.of=riv.length+1;
  g.step++;if(!g.end){const L=N*SL,done=g.z-S0*SL;if(done>=L){g.end=true;g.fin=g.pos;g.ms=Math.round(tms(FIN*SL));if(real)finish()}}
  if(demo&&!g.auto&&g.z>(FIN-20)*SL)newRun("demo")}
-const fire=()=>{G.nit--;G.nt=1.8+G.pk[4]*.8};
 /* onda: frena a los que van adelante y cerca */
 function wave(a){const g=G,me=a===g,hit=[];a.wv=.6;for(const c of g.cars)if(c!==a&&(c.riv||c.hum)&&!c.done){const d=c.z-a.z;if(d>0&&d<RNG){if(c.riv||c.sim)c.slow=1.8;hit.push(c.n||c.name)}}
  if(me){g.atk=+((now()-(g.mode=="live"?goAt():0))/1e3).toFixed(2);feed(hit.length?`Frenaste a ${hit.length==1?hit[0]:hit.length+" rivales"}`.replace("a el ","al "):"Onda sin nadie cerca","#a01464");beep(140,.5,"sawtooth",.09)}
@@ -278,8 +288,8 @@ function separar(dt){const g=G,l=[g,...g.cars.filter(solid)].sort((a,b)=>b.z+(b.
  for(const c of g.cars)c.off=(c.off||0)+((c.mt||0)-(c.off||0))*Math.min(1,dt*14)}
 /* pasa el estado de la simulación al mundo 3D */
 let tv=0;function draw(a){if(!ready||!W3)return;const t=performance.now(),dt=(t-tv)/1e3;tv=t;const g=G,fr=c=>bend(c.z+300)<bend(c.z)-.003&&c.v>VMAX*.25,pal=CC.map((_,q)=>q).filter(q=>q!=col);
- const yo={z:g.pz+(g.z-g.pz)*a,x:g.px+(g.x-g.px)*a,v:g.v,lean:g.lean||0,brk:g.brk&&!g.end,nitro:g.nt>0,slow:g.slow,wv:g.wv,fant:0,c:col},ot=[];
- separar(dt);for(const c of g.cars){const z=c.z-c.v*(1-a)/60+(c.off||0),d=z-yo.z;if(d>60000||d<-9000)continue;ot.push({id:g.cars.indexOf(c)+1,z,x:c.x,v:c.v,lean:c.lean||0,brk:fr(c),nitro:0,slow:c.slow,wv:c.wv,fant:c.hum&&!solid(c),c:c.hum?c.c:pal[c.k],n:c.hum?c.n:""})}
+ const yo={z:g.pz+(g.z-g.pz)*a,x:g.px+(g.x-g.px)*a,v:g.v,lean:g.lean||0,brk:g.brk&&!g.end,nitro:(g.on||g.nt>0)&&!g.brk,drs:g.drs,slow:g.slow,wv:g.wv,fant:0,c:col},ot=[];
+ separar(dt);for(const c of g.cars){const z=c.z-c.v*(1-a)/60+(c.off||0),d=z-yo.z;if(d>60000||d<-9000)continue;ot.push({id:g.cars.indexOf(c)+1,z,x:c.x,v:c.v,lean:c.lean||0,brk:fr(c),drs:c.hum?(c.v>VMAX*1.06&&!!zona(c.z)):c.drs,nitro:c.hum?c.v>VMAX*1.06&&!zona(c.z):c.bt,slow:c.slow,wv:c.wv,fant:c.hum&&!solid(c),c:c.hum?c.c:pal[c.k],n:c.hum?c.n:""})}
  W3.cuadro(yo,ot,dt,{demo:g.mode=="demo",t:g.t,laps:LAPS,perk:PERK})}
 
 /* ---------- sonido ---------- */
@@ -296,17 +306,19 @@ async function motor(){try{const B={};await Promise.all(Object.keys(REC).map(asy
  const voz=(k,to)=>{const n=ac.createBufferSource(),g=ac.createGain();n.buffer=B[k];n.loop=true;g.gain.value=0;n.connect(g).connect(to);n.start(0,Math.random()*.5);return{n,g,b:REC[k]}};
  const g=ac.createGain();g.gain.value=0;g.connect(out);const me={g};for(const k in REC)me[k]=voz(k,g);
  const otros=[0,1].map(()=>{const p=ac.createStereoPanner?ac.createStereoPanner():ac.createGain(),l=ac.createBiquadFilter();l.type="lowpass";l.frequency.value=5000;l.connect(p).connect(out);const v=voz("hi",l);v.p=p.pan;v.l=l;return v});
- V={me,otros,gear:0,rpm:6000,cut:0}}catch{}}
+ const eo=ac.createOscillator(),eg=ac.createGain();eo.type="triangle";eg.gain.value=0;eo.connect(eg).connect(out);eo.start();
+ V={me,otros,el:{o:eo,g:eg},gear:0,rpm:6000,cut:0}}catch{}}
 function beep(f,d=.15,t="square",v=.06){if(mute||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(out);o.start();o.stop(ac.currentTime+d)}
 /* explosión del escape */
 let nz;function pop(v){if(mute||!ac)return;if(!nz){nz=ac.createBuffer(1,6000,ac.sampleRate);const d=nz.getChannelData(0);for(let i=0;i<6000;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/900)}const n=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();n.buffer=nz;n.playbackRate.value=.7+Math.random()*.6;f.type="bandpass";f.frequency.value=700+Math.random()*900;f.Q.value=.8;g.gain.value=v;n.connect(f).connect(g).connect(out);n.start()}
-let lv_=0;function engine(on){if(!V||!ac)return;const T_=ac.currentTime,S=(p,v,k=.025)=>p.setTargetAtTime(v,T_,k);if(!on||mute){S(V.me.g.gain,0,.05);for(const o of V.otros)S(o.g.gain,0,.05);return}
+let lv_=0;function engine(on){if(!V||!ac)return;const T_=ac.currentTime,S=(p,v,k=.025)=>p.setTargetAtTime(v,T_,k);if(!on||mute){S(V.me.g.gain,0,.05);S(V.el.g.gain,0,.05);for(const o of V.otros)S(o.g.gain,0,.05);return}
  const s=G.v/VMAX,acel=G.v>lv_-6&&!G.brk&&!(G.slow>0);lv_=G.v;let q=V.gear;
  if(s/GEAR[q]>1&&q<5){V.gear=++q;V.cut=T_+.07;pop(.12)}else if(q>0&&s/GEAR[q-1]<.86){V.gear=--q;if(s>.2){V.cut=T_+.05;for(let i=0;i<3;i++)setTimeout(()=>pop(.16),i*55+Math.random()*40)}}
- const want=G.step<1?6200+Math.sin(T_*9)*900:Math.min(17200,Math.max(5600,15600*s/GEAR[q]*(G.nt>0?1.04:1)));V.rpm+=(want-V.rpm)*.35;const R=V.rpm,m=V.me;
+ const want=G.step<1?6200+Math.sin(T_*9)*900:Math.min(17200,Math.max(5600,15600*s/GEAR[q]*(G.drs?1.05:1)));V.rpm+=(want-V.rpm)*.35;const R=V.rpm,m=V.me;
  for(const k in REC)S(m[k].n.playbackRate,R/REC[k],.015);
  const tri=(a,b,c)=>Math.max(0,Math.min((R-a)/(b-a),(c-R)/(c-b))),ld=acel?1:.25;S(m.lo.g.gain,(R<7000?1:tri(0,7000,10200))*ld);S(m.mi.g.gain,tri(7000,10500,14000)*ld);S(m.hi.g.gain,(R>14500?1:Math.max(0,(R-10500)/4000))*ld);S(m.off.g.gain,acel?0:.9);
- S(m.g.gain,(T_<V.cut?.18:G.step<1?.5:.85)*(G.nt>0?1.15:1),.012);
+ S(m.g.gain,(T_<V.cut?.18:G.step<1?.5:.85)*(G.on||G.nt>0?1.08:1),.012);
+ if(V.el){const e=(G.on||G.nt>0)&&acel&&G.step>0;S(V.el.g.gain,e?.035:0,.06);S(V.el.o.frequency,900+R*.11,.03)}
  const c=G.cars.filter(c=>(c.riv||c.hum)&&solid(c)).map(c=>[Math.abs(c.z-G.z),c]).sort((a,b)=>a[0]-b[0]);
  V.otros.forEach((o,i)=>{const[d,x]=c[i]||[9e9];if(d>22000||!x){S(o.g.gain,0,.1);return}const z=x.z-G.z,vr=(x.v-G.v)/VMAX,dop=1-Math.sign(z)*vr*.5;S(o.n.playbackRate,Math.max(.4,Math.min(1.5,(.55+.45*x.v/VMAX)*dop*(i?.97:1.02))),.05);S(o.g.gain,.5/(1+(d/2600)**2),.05);S(o.l.frequency,Math.max(900,6500-d*.25),.05);if(o.p)S(o.p,Math.max(-1,Math.min(1,(x.x-G.x)*.9)),.05)})}
 
@@ -405,9 +417,10 @@ let gap=1;const lar=(t,c="")=>{const b=$("lar");b.textContent=t;b.className=c;b.
 function tap(){if($("lar").hidden||react)return;if(phase=="count"||phase=="live"&&G.step==0){react=-1;lar("Muy pronto","m");beep(120,.35,"sawtooth",.1);return}
  if(phase=="run"||phase=="live"){react=Math.max(.001,G.step/60);launch()}}
 const hold=new Map,steer=()=>{const v=[...hold.values()];if(!G.auto)G.hd=v.length?v.at(-1):0},letgo=()=>{hold.clear();steer()};
-function launch(){if(react>8){G.hold=0;return lar("")}lar("");G.hold=react<0?1:0;if(react<0)return show("Te adelantaste",1000);const q=react.toFixed(2).replace(".",",")+" s";if(react<.3){G.nt=1.6;show("¡Largada perfecta! "+q,1300)}else if(react<.48){G.nt=.7;show("Buena largada "+q,1200)}else show("Largaste en "+q,1100)}
-function ui(){$("nit").lastChild.textContent=G.nit|0;$("nit").style.opacity=G.nit>=1?1:.6;$("mute").classList.toggle("off",mute)}
-function nitro(){if((phase=="run"||phase=="live")&&G.step>30&&G.nit>=1&&G.nt<=0&&!G.end){fire();beep(240,.5,"sawtooth",.07);ui()}}
+function launch(){if(react>8){G.hold=0;return lar("")}lar("");G.hold=react<0?1:0;if(react<0)return show("Te adelantaste",1000);const q=react.toFixed(2).replace(".",",")+" s";if(react<.3){G.nt=1.6;G.bat=Math.min(100,G.bat+25);show("¡Largada perfecta! "+q,1300)}else if(react<.48){G.nt=.7;G.bat=Math.min(100,G.bat+10);show("Buena largada "+q,1200)}else show("Largaste en "+q,1100)}
+function ui(){const b=$("nit"),d=G.hab&&!G.drs,t=d?"DRS":Math.round(G.bat)+"%",k=d?"drs":G.on?"on":"";if(b.lastChild.textContent!=t)b.lastChild.textContent=t;if(b.className!=k)b.className=k;b.style.setProperty("--c",G.bat+"%");b.style.opacity=d||G.on||G.bat>=8?1:.6;$("mute").classList.toggle("off",mute)}
+/* un solo botón: DRS si está habilitado; si no, prende y apaga la batería */
+function boton(){if(phase!="run"&&phase!="live"||G.end||G.step<30)return;if(G.hab&&!G.drs)abrir();else if(G.on)G.on=0;else if(G.bat>=8){G.on=1;beep(420,.12,"sine",.07)}ui()}
 async function finish(){phase="end";engine(false);[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.25),i*130));$("hT").textContent=fmt(G.ms);$("nit").hidden=$("quit").hidden=true;$("hM").textContent=$("hG").innerHTML="";ui();
  if(G.mode=="live"){const f={n:me_.n,ms:G.ms};sendPos(true);const F=at("fin")+"/"+myS();const put=async()=>{try{await net.set(F,f)}catch(e){if(/permission/i.test(e.code+e.message))return;setTimeout(put,3000)}};put();if(am);else if(net.live)net.set("mes/"+today.slice(0,7)+"/"+today.slice(8)+"/"+myS(),f).catch(()=>{});else if(!simT0)net.set("mes/"+today.slice(0,7)+"/"+today.slice(8)+"/"+myS(),f)}
  result();setTimeout(()=>{if(phase=="end")$("res").hidden=false},700)}
@@ -435,9 +448,9 @@ function frame(t){requestAnimationFrame(frame);const dt=Math.min(.1,(t-lt)/1000|
  else if(demo||phase=="run"||phase=="end"){acc+=dt;while(acc>=1/60){step(1/60);acc-=1/60}al=acc*60}
  if(phase=="lobby"||phase=="count")engine(phase=="count");draw(al);if(demo)return;
  if(phase=="run"||phase=="live"){$("hT").textContent=fmt(G.step*1000/60);engine(true)}
- $("hQ").innerHTML=phase=="lobby"||!G.step?"":(G.fin||G.pos)+"°<small> de "+(G.of||NR+1)+" · Vuelta "+Math.max(1,Math.min(LAPS,Math.ceil((G.z/SL-S0)/LN)))+"/"+LAPS+"</small>";$("hR").style.opacity=G.slip>.5?1:0;$("nit").style.setProperty("--c",(G.nit>=3?100:G.nit%1*100)+"%");if($("nit").lastChild.textContent!=(G.nit|0))ui();
+ $("hQ").innerHTML=phase=="lobby"||!G.step?"":(G.fin||G.pos)+"°<small> de "+(G.of||NR+1)+" · Vuelta "+Math.max(1,Math.min(LAPS,Math.ceil((G.z/SL-S0)/LN)))+"/"+LAPS+"</small>";$("hR").style.opacity=G.slip>.5?1:0;ui();
  if(phase=="lobby"||G.end||!G.step){if(G.bk!=1){G.bk=1;$("hL").innerHTML=$("hV").innerHTML=""}}else if((G.bt=(G.bt||0)+dt)>.25||G.bk!=2){G.bt=0;G.bk=2;board()}
- $("hS").firstChild.textContent=Math.round(G.v/VMAX*310);$("hP").firstChild.style.width=Math.max(0,Math.min(100,(G.z/SL-S0)/N*100))+"%";const kk=G.end?"":(G.ghost>0?`<span style="background:${PERK[5][2]}">Bandera azul ${Math.ceil(G.ghost)}</span>`:"")+(G.slow>0?`<span style="background:#a01464">Frenado</span>`:"")+KEEP.filter(i=>G.pk[i]).map(i=>`<span style="background:${PERK[i][2]}">${i==2?"Rebufo":i==4?"Nitro largo":PERK[i][0]}${G.pk[i]>1?" ×"+G.pk[i]:""}</span>`).join("");if(G.kk!==kk){G.kk=kk;$("hK").innerHTML=kk}
+ $("hS").firstChild.textContent=Math.round(G.v/VMAX*310);$("hP").firstChild.style.width=Math.max(0,Math.min(100,(G.z/SL-S0)/N*100))+"%";const kk=G.end?"":(G.drs?`<span style="background:#17a845">DRS abierto</span>`:"")+(G.ghost>0?`<span style="background:${PERK[5][2]}">Bandera azul ${Math.ceil(G.ghost)}</span>`:"")+(G.slow>0?`<span style="background:#a01464">Frenado</span>`:"")+KEEP.filter(i=>G.pk[i]).map(i=>`<span style="background:${PERK[i][2]}">${i==2?"Rebufo":i==4?"Batería larga":i==6?"Recarga rápida":PERK[i][0]}${G.pk[i]>1?" ×"+G.pk[i]:""}</span>`).join("");if(G.kk!==kk){G.kk=kk;$("hK").innerHTML=kk}
  const gt=T.gates[G.gi],near=gt&&!G.end&&gt.z-G.z<48000&&G.step>0,key=near?G.gi+"-"+G.ln:"";if(G.gk!=key){G.gk=key;$("hG").innerHTML=near?gt.o.map((p,i)=>`<span class="${i==G.ln?"on":""}" style="background:${PERK[p][2]}">${PERK[p][0]}<br>${PERK[p][1]}</span>`).join(""):""}
  let c=0;if(G.step>0&&!G.end)for(let q=4;q<70;q+=4){const w=T.seg[Math.min((G.z/SL|0)+q,T.seg.length-1)].c;if(Math.abs(w)>Math.abs(c))c=w}const H_=$("hC"),on=Math.abs(c)>3;H_.style.opacity=on?.9:0;if(on){H_.textContent=c>0?"»":"«";H_.style.left=c>0?"auto":"18px";H_.style.right=c>0?"18px":"auto"}}
 
@@ -447,7 +460,7 @@ function board(){const g=G,mine={me:1,n:me_?.n||"Vos",z:g.z,c:col},cs=g.H.length
  const l=[mine,...cs].sort((a,b)=>(b.done?1:0)-(a.done?1:0)||b.z-a.z),m=l.indexOf(mine),top=l[0],pick=l.length<=7?l.map((_,i)=>i):[...new Set([0,...[-2,-1,0,1,2].map(q=>Math.max(1,Math.min(l.length-1,Math.max(3,Math.min(l.length-3,m))+q)))])];
  $("hL").innerHTML=pick.map(i=>{const c=l[i];return`<li class="${c.me?"me":""}"><i style="background:${cc(c)}"></i><span>${i+1}</span><b>${esc(nm(c))}</b><span>${c.done?"Llegó":i?"+"+(Math.max(0,top.z-c.z)/VMAX).toFixed(1).replace(".",","):"Líder"}</span></li>`}).join("");
  const at=z=>MP[Math.floor(((z/SL-S0)%LN+LN)%LN/6)%MP.length],dot=(c,r,w)=>{const p=at(c.z);return`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="${cc(c)}" stroke="#fff" stroke-width="${w}"/>`},pts=MP.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" "),e=MP[0];
- $("hV").innerHTML=`<polygon points="${pts}" fill="none" stroke="#1b1512" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><polygon points="${pts}" fill="none" stroke="#fff" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>${T.gates.slice(0,2).map(q=>{const p=at(q.z);return`<rect x="${p[0]-3}" y="${p[1]-3}" width="6" height="6" fill="#ffd21f" stroke="#1b1512"/>`}).join("")}<rect x="${e[0]-4}" y="${e[1]-4}" width="8" height="8" fill="#1b1512" stroke="#fff" stroke-width="1.5"/>${[...l].reverse().filter(c=>!c.me).map(c=>dot(c,3.2,1)).join("")}${dot(mine,5.5,2)}`}
+ $("hV").innerHTML=`<polygon points="${pts}" fill="none" stroke="#1b1512" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><polygon points="${pts}" fill="none" stroke="#fff" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>${T.drs.map(q=>`<polyline points="${Array.from({length:Math.max(2,q.n/6|0)},(_,i)=>at((q.i+i*6)*SL).map(v=>v.toFixed(1)).join()).join(" ")}" fill="none" stroke="#1fd15a" stroke-width="4.5"/>`).join("")}${T.gates.slice(0,2).map(q=>{const p=at(q.z);return`<rect x="${p[0]-3}" y="${p[1]-3}" width="6" height="6" fill="#ffd21f" stroke="#1b1512"/>`}).join("")}<rect x="${e[0]-4}" y="${e[1]-4}" width="8" height="8" fill="#1b1512" stroke="#fff" stroke-width="1.5"/>${[...l].reverse().filter(c=>!c.me).map(c=>dot(c,3.2,1)).join("")}${dot(mine,5.5,2)}`}
 
 /* ---------- voz ---------- */
 /* Audio directo entre celulares; Firebase solo los presenta. Todos escuchan; habla quien activa el micrófono. */
@@ -477,8 +490,8 @@ for(const n of["pointerup","pointercancel"])addEventListener(n,e=>{if(hold.delet
 const KD={ArrowLeft:-1,a:-1,ArrowRight:1,d:1};addEventListener("keyup",e=>{if(hold.delete(e.key))steer()});addEventListener("blur",letgo);
 $("race").addEventListener("touchmove",e=>{if(!e.target.closest(".sheet"))e.preventDefault()},{passive:false});$("race").addEventListener("contextmenu",e=>e.preventDefault());
 $("lar").addEventListener("pointerdown",e=>{e.preventDefault();tap()});
-$("nit").addEventListener("pointerdown",e=>{e.preventDefault();nitro()});
-addEventListener("keydown",e=>{if($("race").hidden||e.repeat||e.target.closest("input"))return;const d=KD[e.key];if(d){e.preventDefault();hold.set(e.key,d);steer()}else if((e.key==" "||e.key=="Enter")&&!e.target.closest("button:not(#nit):not(#lar)")){e.preventDefault();$("lar").hidden?nitro():tap()}else if(e.key=="Escape")pausar()});
+$("nit").addEventListener("pointerdown",e=>{e.preventDefault();boton()});
+addEventListener("keydown",e=>{if($("race").hidden||e.repeat||e.target.closest("input"))return;const d=KD[e.key];if(d){e.preventDefault();hold.set(e.key,d);steer()}else if((e.key==" "||e.key=="Enter")&&!e.target.closest("button:not(#nit):not(#lar)")){e.preventDefault();$("lar").hidden?boton():tap()}else if(e.key=="Escape")pausar()});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){letgo();if(phase!="live")pausar();engine(false);hush?.pause()}else if(lock||phase=="live"||phase=="lobby")wake(true)});
 const day_=()=>{const d=dayOf(now());if(d!=today&&!phase){const m=today.slice(0,7);today=d;if(mon==m){mon=d.slice(0,7);watchMonth()}watchDay();home()}};
 $("run").onclick=()=>$("run").textContent=="Entrar"?enter():practice();$("prac").onclick=practice;$("sim").onclick=simulate;$("again").onclick=()=>{if(am){leaveLive();home();amistosa()}else practice()};$("amb").onclick=amistosa;$("lgo").onclick=amGo;
