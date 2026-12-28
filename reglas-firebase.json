@@ -4,7 +4,7 @@
     ".write": false,
     "claves": {
       "$s": {
-        ".write": "auth != null && !data.exists() && newData.exists()",
+        ".write": "auth != null && !data.exists() && newData.exists() && root.child('config/cerrado').val() != true",
         ".validate": "newData.isString() && newData.val().length == 64 && $s.length >= 1 && $s.length <= 20"
       }
     },
@@ -23,10 +23,24 @@
       }
     },
     "config": {
-      ".read": "auth != null"
+      ".read": "auth != null",
+      "min": {
+        ".write": "auth != null && root.child('accesos/' + auth.uid + '/s').val() == 'santi'",
+        ".validate": "newData.isNumber() && newData.val() >= 5 && newData.val() <= 1425"
+      },
+      "cerrado": {
+        ".write": "auth != null && root.child('accesos/' + auth.uid + '/s').val() == 'santi'",
+        ".validate": "newData.isBoolean()"
+      }
     },
     "premios": {
-      ".read": "auth != null"
+      ".read": "auth != null",
+      "$m": {
+        ".write": "auth != null && root.child('accesos/' + auth.uid + '/s').val() == 'santi'",
+        "$p": {
+          ".validate": "($p == '1' || $p == '2' || $p == '3') && newData.isString() && newData.val().length <= 60"
+        }
+      }
     },
     "sala": {
       "$d": {
@@ -121,7 +135,7 @@
       "$g": {
         "claves": {
           "$s": {
-            ".write": "auth != null && !data.exists() && newData.exists() && root.child('g/' + $g + '/info').exists()",
+            ".write": "auth != null && !data.exists() && newData.exists() && root.child('g/' + $g + '/info').exists() && root.child('g/' + $g + '/config/cerrado').val() != true",
             ".validate": "newData.isString() && newData.val().length == 64 && $s.length >= 1 && $s.length <= 20"
           }
         },
@@ -142,14 +156,18 @@
         "config": {
           ".read": "auth != null",
           "min": {
-            ".write": "auth != null && root.child('g/' + $g + '/info/by').val() == auth.uid",
+            ".write": "auth != null && root.child('accesos/' + auth.uid + '/s').val() == 'santi'",
             ".validate": "newData.isNumber() && newData.val() >= 5 && newData.val() <= 1425"
+          },
+          "cerrado": {
+            ".write": "auth != null && root.child('accesos/' + auth.uid + '/s').val() == 'santi'",
+            ".validate": "newData.isBoolean()"
           }
         },
         "premios": {
           ".read": "auth != null",
           "$m": {
-            ".write": "auth != null && root.child('g/' + $g + '/info/by').val() == auth.uid",
+            ".write": "auth != null && root.child('accesos/' + auth.uid + '/s').val() == 'santi'",
             "$p": {
               ".validate": "($p == '1' || $p == '2' || $p == '3') && newData.isString() && newData.val().length <= 60"
             }
@@ -246,7 +264,7 @@
         },
         "info": {
           ".read": "auth != null",
-          ".write": "auth != null && !data.exists() && newData.exists()",
+          ".write": "auth != null && root.child('accesos/' + auth.uid + '/s').val() == 'santi' && !data.exists() && newData.exists()",
           ".validate": "$g.matches(/^[a-z0-9-]{6,40}$/) && newData.hasChildren(['n','by','t']) && newData.child('n').isString() && newData.child('n').val().length >= 2 && newData.child('n').val().length <= 24 && newData.child('by').val() == auth.uid && newData.child('t').val() == now"
         }
       }

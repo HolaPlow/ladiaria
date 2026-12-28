@@ -69,8 +69,8 @@ ul{padding-left:20px;margin:8px 0}
  <section><h2>Hoy</h2><p class="sub" id="dsub"></p><div id="day"></div>
   <div id="bar"><a class="btn wa" id="wa" target="_blank" rel="noopener" hidden>Mandar al grupo</a><button class="out" id="prac">Practicar solo</button><button class="out" id="rec">Recordarme todos los días</button><button class="red" id="sim" hidden>Simular una carrera en vivo</button></div></section>
  <section><div id="mnav"><button id="mp" aria-label="Mes anterior">‹</button><h2 id="mname"></h2><button id="mn" aria-label="Mes siguiente">›</button></div><p class="sub" id="msub"></p><div id="month"></div><div id="prz" hidden></div></section>
- <section><h2>Tu auto</h2><p class="sub" id="who"></p><div id="cols"></div></section>
- <section id="grs"><h2>Grupos</h2><p class="sub" id="gsub"></p><div id="gl"></div><div id="gb"><a class="btn wa" id="ginv" target="_blank" rel="noopener">Invitar al grupo</a><button class="out" id="gnew">Crear otro grupo</button><button class="out" id="gset" hidden>Horario y premios</button></div></section>
+ <section><h2>Tu auto</h2><p class="sub" id="who"></p><div id="cols"></div><button class="out" id="ing" hidden style="margin-top:14px">Poner mi nombre y PIN</button></section>
+ <section id="grs"><h2>Grupos</h2><p class="sub" id="gsub"></p><div id="gl"></div><p class="sub" id="gcl" hidden style="margin-top:10px">🔒 Entrada cerrada: no se suma nadie nuevo.</p><div id="gb"><a class="btn wa" id="ginv" target="_blank" rel="noopener">Invitar al grupo</a><button class="out" id="gnew" hidden>Crear otro grupo</button><button class="out" id="gset" hidden>Ajustes del grupo</button></div></section>
  <section><h2>Cómo se juega</h2><ul>
   <li>Todos los días hay una sola carrera, en vivo y a la misma hora. La sala abre 5 minutos antes. El que no está en la largada se pierde la fecha.</li>
   <li><b>Amistosa:</b> cualquiera la abre a cualquier hora y los demás se suman. Larga a los 3 minutos o cuando toquen "Largar ya". La pista es sorpresa y no suma puntos.</li>
@@ -135,7 +135,7 @@ select{width:100%;font:600 18px Saira,sans-serif;padding:11px;border:2px solid v
 <dialog id="gd"><form id="gf"><h2>Crear un grupo</h2><p style="margin:8px 0 0">Tiene su propia tabla, sus carreras y su horario. Solo entra el que tenga el link.</p>
  <label for="gname">Nombre del grupo</label><input id="gname" maxlength="24" autocomplete="off" required><label for="gh">Hora de la carrera diaria</label><select id="gh"></select>
  <p id="gerr" class="err" role="alert"></p><div class="dl"><button class="red" id="gok">Crear grupo</button><button type="button" class="out" data-x>Cancelar</button></div></form></dialog>
-<dialog id="gs"><form id="gsf"><h2>Horario y premios</h2><label for="gh2">Hora de la carrera diaria</label><select id="gh2"></select><p id="gpm" style="margin:16px 0 0;font-weight:800"></p>
+<dialog id="gs"><form id="gsf"><h2>Ajustes del grupo</h2><label for="gh2">Hora de la carrera diaria</label><select id="gh2"></select><label style="display:flex;gap:10px;align-items:center;margin-top:16px"><input type="checkbox" id="gce" style="width:24px;height:24px;margin:0;flex:none"><span>Cerrar la entrada: solo juegan los que ya están</span></label><p id="gpm" style="margin:16px 0 0;font-weight:800"></p>
  <label for="g1">Primero</label><input id="g1" maxlength="60" autocomplete="off"><label for="g2">Segundo</label><input id="g2" maxlength="60" autocomplete="off"><label for="g3">Tercero</label><input id="g3" maxlength="60" autocomplete="off">
  <p id="gserr" class="err" role="alert"></p><div class="dl"><button class="red">Guardar</button><button type="button" class="out" data-x>Cancelar</button></div></form></dialog>
 <dialog id="rd"><h2>Que te avise el celular</h2><p id="rdt"></p><div class="dl"><a class="btn red" id="rda">iPhone</a><a class="btn" id="rdg" target="_blank" rel="noopener">Android</a><button type="button" class="out" data-x>Cerrar</button></div><p class="sub" style="margin-top:14px">En Android, antes de guardar, elegí el aviso "A la hora del evento".</p></dialog>
@@ -380,7 +380,7 @@ let lv_=0;function engine(on){if(!V||!ac)return;const T_=ac.currentTime,S=(p,v,k
 
 /* ---------- red ---------- */
 /* Grupos: cada uno tiene su propia rama de la base (g/id/...). Sin ?g= es el grupo original, en la raíz. */
-const GID=(new URLSearchParams(location.search).get("g")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,40),GP=GID?"g/"+GID+"/":"",MK=GID?"me2-"+GID:"me2";let GI=null,sinG=false;
+const GID=(new URLSearchParams(location.search).get("g")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,40),GP=GID?"g/"+GID+"/":"",MK=GID?"me2-"+GID:"me2";let GI=null,sinG=false,DU=false,CE=false;
 let me_=LS.get(MK,null),col=LS.get("col",0),off=0;const now=()=>Date.now()+off;
 const slug=n=>n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
@@ -388,12 +388,12 @@ const sha=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new T
 const demoNet=()=>{let t=LS.get("db",{});const w=[],ch=self.BroadcastChannel?new BroadcastChannel("ld"):null;
  const at=p=>p.split("/").reduce((o,k)=>o?.[k],t),put=(p,v)=>{const k=p.split("/"),l=k.pop();let o=t;for(const q of k)o=o[q]||={};o[l]=v;for(const[q,f]of w)if(p.startsWith(q)||q.startsWith(p))f(at(q)??null);if(!/(^|\/)pos\//.test(p))LS.set("db",{...t,pos:{}})};
  if(ch)ch.onmessage=e=>put(...e.data);
- return{live:false,async init(){},async login(n){return n},uid:()=>"demo",async crear(id,n,m){put("g/"+id+"/info",{n,by:"demo",t:Date.now()});put("g/"+id+"/config/min",m)},async get(p){return at(GP+p)??null},watch(p,f){p=GP+p;const e=[p,f];w.push(e);f(at(p)??null);return()=>w.splice(w.indexOf(e),1)},async set(p,v){p=GP+p;put(p,v);ch?.postMessage([p,v])}}};
+ return{live:false,async init(){},async login(n){return n},async dueno(){return at("accesos/demo/s")=="santi"||!!LS.get("dueno",0)},async crear(id,n,m){put("g/"+id+"/info",{n,by:"demo",t:Date.now()});put("g/"+id+"/config/min",m)},async get(p){return at(GP+p)??null},watch(p,f){p=GP+p;const e=[p,f];w.push(e);f(at(p)??null);return()=>w.splice(w.indexOf(e),1)},async set(p,v){p=GP+p;put(p,v);ch?.postMessage([p,v])}}};
 const fireNet=()=>{let db,D_,au;return{live:true,async init(){const V="https://www.gstatic.com/firebasejs/11.1.0/firebase-",[A,U,Q]=await Promise.all(["app","auth","database"].map(m=>import(V+m+".js")));const app=A.initializeApp(FB);D_=Q;db=Q.getDatabase(app);au=U.getAuth(app);await U.signInAnonymously(au);Q.onValue(Q.ref(db,".info/serverTimeOffset"),s=>off=s.val()||0)},
  async login(n,p){const s=slug(n),h=await sha("ladiaria|"+s+"|"+p),deny=e=>/permission/i.test(e.code+e.message);try{await this.set("claves/"+s,h)}catch(e){if(!deny(e))throw e}
-  try{await this.set("accesos/"+au.currentUser.uid,{s,p:h})}catch(e){if(deny(e))throw Object.assign(Error("Ese nombre ya está usado y el PIN no coincide."),{srv:1});throw e}
+  try{await this.set("accesos/"+au.currentUser.uid,{s,p:h})}catch(e){if(deny(e))throw Object.assign(Error(CE?"La entrada está cerrada. Si ya jugabas, revisá nombre y PIN; si sos nuevo, pedile a Santi que la abra.":"Ese nombre ya está usado y el PIN no coincide."),{srv:1});throw e}
   const v=await this.get("nombres/"+s);if(!v)await this.set("nombres/"+s,n);return v||n},
- uid:()=>au?.currentUser?.uid,async crear(id,n,m){const k="g/"+id;await D_.set(D_.ref(db,k+"/info"),{n,by:au.currentUser.uid,t:D_.serverTimestamp()});await D_.set(D_.ref(db,k+"/config/min"),m)},async get(p){return(await D_.get(D_.ref(db,GP+p))).val()},watch(p,f){return D_.onValue(D_.ref(db,GP+p),s=>f(s.val()),()=>f(null))},set(p,v){return D_.set(D_.ref(db,GP+p),v)}}};
+ async dueno(){try{return(await D_.get(D_.ref(db,"accesos/"+au.currentUser.uid+"/s"))).val()=="santi"}catch{return false}},async crear(id,n,m){const k="g/"+id;await D_.set(D_.ref(db,k+"/info"),{n,by:au.currentUser.uid,t:D_.serverTimestamp()});await D_.set(D_.ref(db,k+"/config/min"),m)},async get(p){return(await D_.get(D_.ref(db,GP+p))).val()},watch(p,f){return D_.onValue(D_.ref(db,GP+p),s=>f(s.val()),()=>f(null))},set(p,v){return D_.set(D_.ref(db,GP+p),v)}}};
 const net=FB?fireNet():demoNet();let ok=false;
 
 /* ---------- fecha y puntos ---------- */
@@ -432,7 +432,7 @@ function paint(){if(!T0||am)return;const m=mon,D1=dayRank(today),cur=today.slice
  $("month").innerHTML=M.length?M.map((r,i)=>row(i+1,r,`${pl(r.days,"carrera","carreras")}, ${pl(r.win,"ganada","ganadas")}`,pl(r.pts,"punto","puntos"))).join(""):`<div class="empty">Sin carreras este mes.</div>`;
  $("mn").disabled=m>=cur;const P=[1,2,3].map(i=>prem?.[i]);$("prz").hidden=!P.some(Boolean);$("prz").innerHTML="<b>Premios del mes</b>"+P.map((p,i)=>p?`<p>${i+1}°: ${esc(p)}</p>`:"").join("");
  $("wa").hidden=false;$("wa").textContent=D1.length?"Mandar el resultado al grupo":"Avisar al grupo";$("wa").href=wa(dayMsg());
- $("who").innerHTML=me_?`Corrés como <b>${esc(me_.n)}</b>.`:"Elegí el color.";
+ $("who").innerHTML=me_?`Corrés como <b>${esc(me_.n)}</b>.`:"Elegí el color.";$("ing").hidden=!net.live||!!me_;
  $("cols").innerHTML=CC.map((c,i)=>`<button data-c="${i}" aria-pressed="${i==col}" aria-label="${CNAME[i]}" style="background:linear-gradient(135deg,${c} 58%,${C2[i]} 58%)"></button>`).join("");
  $("note").hidden=net.live&&ok;$("note").textContent=net.live?"Conectando con la sala…":"Modo prueba: todavía no está conectado con tus amigos. Podés practicar o simular una carrera en vivo.";$("sim").hidden=net.live}
 function home(){phase="";vozOff();amEnd();engine(false);hush?.pause();$("race").hidden=true;document.body.style.overflow="";$("hero").prepend(cv);setTrack(today);T0=T;shape(T);newRun("demo");G.pz=G.z;G.v=VMAX*.8;wake(false);paint();size()}
@@ -574,21 +574,23 @@ $("cols").onclick=e=>{const b=e.target.closest("[data-c]");if(b){col=+b.dataset.
 const mv=n=>{const d=new Date(+mon.slice(0,4),+mon.slice(5)-1+n,1);mon=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");prem=null;watchMonth();paint()};$("mp").onclick=()=>mv(-1);$("mn").onclick=()=>mv(1);
 $("lno").onclick=()=>$("login").close();
 $("lf").onsubmit=async e=>{e.preventDefault();const n=$("nm").value.trim().replace(/\s+/g," "),p=$("pin").value;if(!/^[\p{L}\p{N} .\-]{2,14}$/u.test(n)||!slug(n))return $("err").textContent="El nombre va con letras o números, de 2 a 14.";if(!/^\d{4}$/.test(p))return $("err").textContent="El PIN son 4 números.";
- $("lok").disabled=true;$("err").textContent="";try{me_={n:await net.login(n,p)};LS.set(MK,me_);$("pin").value="";$("login").close();paint();after?.()}catch(x){$("err").textContent=x.srv?x.message:"No hay conexión. Probá de nuevo."}$("lok").disabled=false};
+ $("lok").disabled=true;$("err").textContent="";try{me_={n:await net.login(n,p)};LS.set(MK,me_);$("pin").value="";$("login").close();paint();verDueno();after?.()}catch(x){$("err").textContent=x.srv?x.message:"No hay conexión. Probá de nuevo."}$("lok").disabled=false};
 new ResizeObserver(size).observe($("race"));new ResizeObserver(size).observe($("hero"));home();requestAnimationFrame(frame);
 /* ---------- grupos y recordatorio ---------- */
 const hm=m=>String(m/60|0).padStart(2,"0")+":"+String(m%60).padStart(2,"0"),MIS=()=>LS.get("grs",[]);
 for(const i of["gh","gh2"])$(i).innerHTML=Array.from({length:95},(_,i)=>(i+1)*15).map(m=>`<option value="${m}">${hm(m)}</option>`).join("");
 function grupos(){const l=MIS(),raiz=LS.get("raiz",!GID);$("gn").hidden=!GID;$("gn").textContent=sinG?"Este grupo no existe. Revisá el link.":GI?"Grupo: "+GI.n:"";
  $("gl").innerHTML=(raiz?[{id:"",n:"Grupo original"}]:[]).concat(l).map(g=>`<a href="${base()+(g.id?"?g="+g.id:"")}" ${g.id==GID?'aria-current="true"':""}><span>${esc(g.n)}</span><small>${g.id==GID?"Estás acá":"Entrar"}</small></a>`).join("");
- $("gsub").textContent="Cada grupo tiene su tabla, sus premios y su horario. En cada uno elegís nombre y PIN.";$("ginv").href=wa(`🏎️ *La Diaria*${GI?" · "+GI.n:""}\nCarrera de F1 entre nosotros, todos los días a las ${hora()}. Se abre y se juega, no hay que bajar nada.`);$("ginv").hidden=sinG;$("gset").hidden=!(GI&&GI.by==net.uid())}
+ $("gsub").textContent=DU?"Sos el dueño: solo vos creás grupos y cambiás horarios, premios y entrada.":"Cada grupo tiene su tabla, sus premios y su horario.";$("ginv").href=wa(`🏎️ *La Diaria*${GI?" · "+GI.n:""}\nCarrera de F1 entre nosotros, todos los días a las ${hora()}. Se abre y se juega, no hay que bajar nada.`);$("ginv").hidden=sinG||!DU;$("gset").hidden=!DU||sinG;$("gnew").hidden=!DU;$("gcl").hidden=!CE;$("grs").hidden=!DU&&(raiz?1:0)+l.length<2}
+const verDueno=async()=>{const d=ok&&await net.dueno();if(d!=DU){DU=d}grupos()};
 if(!GID)LS.set("raiz",true);
+$("ing").onclick=()=>{after=null;$("err").textContent="";$("login").showModal()};
 $("gnew").onclick=()=>{$("gname").value="";$("gh").value=1290;$("gerr").textContent="";$("gd").showModal()};
 document.querySelectorAll("dialog [data-x]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
 $("gf").onsubmit=async e=>{e.preventDefault();const n=$("gname").value.trim().replace(/\s+/g," ");if(n.length<2)return $("gerr").textContent="Poné un nombre de al menos 2 letras.";if(!ok)return $("gerr").textContent="Sin conexión. Probá en unos segundos.";$("gok").disabled=true;
  try{const a=crypto.getRandomValues(new Uint8Array(6)),id=((slug(n).slice(0,18)||"grupo")+"-"+[...a].map(b=>"abcdefghjkmnpqrstuvwxyz23456789"[b%31]).join("")).replace(/^-+/,"");await net.crear(id,n,+$("gh").value);LS.set("grs",[...MIS(),{id,n}]);location.href=base()+"?g="+id}catch{$("gerr").textContent="No se pudo crear. Probá de nuevo.";$("gok").disabled=false}};
-$("gset").onclick=()=>{$("gh2").value=MIN;for(const i of[1,2,3])$("g"+i).value=prem?.[i]||"";$("gpm").textContent="Premios de "+MES[+mon.slice(5)-1].toLowerCase();$("gserr").textContent="";$("gs").showModal()};
-$("gsf").onsubmit=async e=>{e.preventDefault();try{const h=+$("gh2").value,o={};for(const i of[1,2,3]){const v=$("g"+i).value.trim();if(v)o[i]=v}if(h&&h!=MIN){if(["sala","corre"].includes(st()))return $("gserr").textContent="Están por correr. Cambiá el horario después de la carrera.";await net.set("config/min",h)}await net.set("premios/"+mon,Object.keys(o).length?o:null);$("gs").close()}catch{$("gserr").textContent="No se pudo guardar. Probá de nuevo."}};
+$("gset").onclick=()=>{$("gh2").value=MIN;$("gce").checked=CE;for(const i of[1,2,3])$("g"+i).value=prem?.[i]||"";$("gpm").textContent="Premios de "+MES[+mon.slice(5)-1].toLowerCase();$("gserr").textContent="";$("gs").showModal()};
+$("gsf").onsubmit=async e=>{e.preventDefault();try{const h=+$("gh2").value,o={};for(const i of[1,2,3]){const v=$("g"+i).value.trim();if(v)o[i]=v}if(h&&h!=MIN){if(["sala","corre"].includes(st()))return $("gserr").textContent="Están por correr. Cambiá el horario después de la carrera.";await net.set("config/min",h)}if($("gce").checked!=CE)await net.set("config/cerrado",$("gce").checked);await net.set("premios/"+mon,Object.keys(o).length?o:null);$("gs").close()}catch{$("gserr").textContent="No se pudo guardar. Probá de nuevo."}};
 /* evento diario, 5 minutos antes. iPhone: archivo de calendario; Android: Google Calendar */
 $("rec").onclick=()=>{const m=MIN-5,d=realDay(now()+(((MIN*6e4)<(now()-108e5)%864e5)?864e5:0)).replace(/-/g,""),f=q=>d+"T"+hm(q).replace(":","")+"00";$("rdt").textContent=`Se agrega un evento diario a las ${hm(m)}, justo cuando abre la sala. Lo podés borrar cuando quieras.`;$("rda").href="aviso/"+MIN+".ics";$("rda").hidden=MIN%15>0;
  $("rdg").href="https://calendar.google.com/calendar/render?"+new URLSearchParams({action:"TEMPLATE",text:"🏎️ La Diaria: abrió la sala"+(GI?" ("+GI.n+")":""),dates:f(m)+"/"+f(MIN),ctz:TZ,recur:"RRULE:FREQ=DAILY",details:"Entrá a correr: "+base()+(GID?"?g="+GID:"")});
@@ -596,6 +598,6 @@ $("rec").onclick=()=>{const m=MIN-5,d=realDay(now()+(((MIN*6e4)<(now()-108e5)%86
 grupos();
 setInterval(()=>{if(!phase){day_();clock()}if(phase=="end"&&am&&!am.c&&amOpen()&&ami.id!=am.id)$("again").textContent="Entrar a la revancha, larga en "+left(ami.t-now());const c1=st()=="sala"&&!sala[myS()],c2=amOpen();$("call").hidden=!(phase&&G.mode=="prac"&&net.live&&(c1||c2));$("call").textContent=c1?"La sala está abierta. ¡Entrá a correr!":`${ami?.n} abrió una amistosa. ¡Sumate!`;CA=c1?enter:()=>amistosa()},1000);let CA=enter;
 $("call").onclick=()=>{$("call").hidden=true;home();CA()};
-const boot=async()=>{try{await net.init();ok=true;grupos();if(GID)net.watch("info",v=>{GI=v;sinG=!v;if(v){const l=MIS().filter(g=>g.id!=GID);LS.set("grs",[...l,{id:GID,n:v.n}])}grupos();if(!phase)paint()});watchDay();watchMonth();net.watch("amis/actual",v=>{ami=v;if(am&&v&&v.id==am.id&&phase=="lobby")am.t=v.t;/* la copa sigue: entran todos los que estaban */if(am?.c&&phase=="end"&&G.end&&v?.c&&v.c.id==am.c.id&&v.c.k>am.c.k&&v.s!=myS()&&v.t>now()+1500)seguir();if(!phase)amBtn()});net.watch("config/min",v=>{if(v>=0&&v<1430&&v!==null){MIN=+v;paint();grupos()}})}catch{setTimeout(boot,5000)}paint()};boot();
+const boot=async()=>{try{await net.init();ok=true;verDueno();net.watch("config/cerrado",v=>{CE=v===true;grupos()});if(GID)net.watch("info",v=>{GI=v;sinG=!v;if(v){const l=MIS().filter(g=>g.id!=GID);LS.set("grs",[...l,{id:GID,n:v.n}])}grupos();if(!phase)paint()});watchDay();watchMonth();net.watch("amis/actual",v=>{ami=v;if(am&&v&&v.id==am.id&&phase=="lobby")am.t=v.t;/* la copa sigue: entran todos los que estaban */if(am?.c&&phase=="end"&&G.end&&v?.c&&v.c.id==am.c.id&&v.c.k>am.c.k&&v.s!=myS()&&v.t>now()+1500)seguir();if(!phase)amBtn()});net.watch("config/min",v=>{if(v>=0&&v<1430&&v!==null){MIN=+v;paint();grupos()}})}catch{setTimeout(boot,5000)}paint()};boot();
 
 }</script></body></html>
