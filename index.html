@@ -230,8 +230,9 @@ const cv=$("cv");let W=0,Q=1,T,G;
 function size(){const r=cv.parentElement.getBoundingClientRect();if(!r.width||!r.height)return;W=r.width;W3?.tam(r.width,r.height,Math.min(devicePixelRatio||1,1.75)*Q)}
 function setTrack(day){T=track(day);art()}
 /* ln: carril. slot: lugar en la grilla. */
-const slotZ=i=>S0*SL-600-520*(NR-i);
-function newRun(mode,H=[],my=0){const bots=NR+1-Math.max(1,H.length+1);G={mode,ln:my%3,z:slotZ(my),x:LX[my%3],v:0,st:0,t:0,step:0,px:LX[my%3],bg:0,bat:50,on:0,drs:0,hab:0,nt:0,slip:0,hd:0,hold:0,pos:1,pk:PERK.map(()=>0),slow:0,ghost:0,gi:0,sp:[],end:false,H,cars:[]};G.pz=G.z;
+/* CG: autos en la grilla. Con más de 12 se juntan un poco para que entren todos detrás de la línea */
+let CG=NR+1;const slotZ=i=>S0*SL-600-Math.min(520,8300/(CG-1))*(CG-1-i);
+function newRun(mode,H=[],my=0){CG=Math.max(NR+1,H.length+1);const bots=NR+1-Math.max(1,H.length+1);G={mode,ln:my%3,z:slotZ(my),x:LX[my%3],v:0,st:0,t:0,step:0,px:LX[my%3],bg:0,bat:50,on:0,drs:0,hab:0,nt:0,slip:0,hd:0,hold:0,pos:1,pk:PERK.map(()=>0),slow:0,ghost:0,gi:0,sp:[],end:false,H,cars:[]};G.pz=G.z;
  let k=0;for(const c of T.cars)if(!c.riv)G.cars.push({...c,z:c.z0});else if(c&&k<bots){const sl=(H.length+1)+k++;G.cars.push({...c,ln:sl%3,x:LX[sl%3],z:slotZ(sl)})}
  for(const h of H){h.hum=1;h.z=h.ez=slotZ(h.slot);h.x=LX[h.slot%3];h.ln=h.slot%3;h.v=0;h.age=0;h.cd=0;G.cars.push(h)}
  if(mode=="demo"){G.z+=9000}RB=[];rep=null;GH=mode=="prac"?LS.get("gh",null):null;if(GH&&(GH.d!=T.day||GH.l!=LN))GH=null;W3?.reset()}
