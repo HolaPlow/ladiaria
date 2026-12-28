@@ -76,6 +76,7 @@ ul{padding-left:20px;margin:8px 0}
   <li>El auto acelera y dobla solo. Mantené apretado el costado izquierdo o el derecho para ir a ese carril. Cuando soltás, volvés al del medio.</li>
   <li><b>Largada:</b> tocá el botón <b>LARGAR</b> apenas se pone verde. El auto no sale hasta que lo tocás: cuanto más rápido, mejor salís. Si te adelantás, quedás clavado un segundo.</li>
   <li>Son tres vueltas al circuito, unos dos minutos.</li><li><b>Curvas:</b> como en la F1: el auto llega a fondo y frena fuerte solo. En una horquilla baja de 310 a unos 85 km/h. El carril de adentro es más rápido y la flecha te avisa la que viene.</li>
+  <li><b>Contacto:</b> podés moverte siempre, aunque tengas un auto al lado. Si lo tocás, se rozan y no se rompe nada. Si vas adelante y te le tirás, el de atrás tiene que frenar: así se bloquea.</li>
   <li><b>Batería:</b> se carga sola cuando frenás. Tocá el botón para usarla en las rectas y tocalo de nuevo para guardar lo que queda.</li>
   <li><b>DRS:</b> hay dos zonas por vuelta, marcadas en verde. Si llegás a menos de 1 segundo del auto de adelante, el botón se pone verde: tocalo y se abre el alerón. Se cierra solo al frenar. El que va primero no lo tiene.</li>
   <li><b>Rebufo:</b> pegado atrás de otro auto vas más rápido.</li>
@@ -207,7 +208,7 @@ let MP=[];function shape(T){const g=T.geo,p=[];for(let i=0;i<LN;i+=6)p.push([g.x
 const CC=["#c4140f","#1347b8","#e9e7e2","#128a43","#f07a12","#5c1fa3","#1b1a1c"],C2=["#e9e4da","#f5a81a","#c4140f","#ecc62a","#1b1a1c","#17b5b5","#f0a51c"],CNAME=["Rojo","Azul","Blanco","Verde","Naranja","Violeta","Negro"];
 let ready=false,want="",W3=null;
 /* el mundo 3D vive en pista3d.js */
-const mundo=import("./pista3d.js?v=3").then(m=>m.crear($("cv")));mundo.then(w=>{W3=w;size()},()=>{$("tload").textContent="Este navegador no puede mostrar el juego en 3D. Probá con Chrome o Safari actualizados."});
+const mundo=import("./pista3d.js?v=4").then(m=>m.crear($("cv")));mundo.then(w=>{W3=w;size()},()=>{$("tload").textContent="Este navegador no puede mostrar el juego en 3D. Probá con Chrome o Safari actualizados."});
 let fila=Promise.resolve();function art(){const t=T,me=want=t.day;ready=false;fila=fila.then(async()=>{if(want!=me)return;const w=await mundo;try{await w.pista(t,TH.indexOf(t.th),p=>{if(want==me)$("tload").textContent=`Cargando pista ${Math.round(p*100)} %`});if(want!=me)return;w.reset();ready=true;$("tload").textContent=""}catch(e){console.error(e);if(want==me){$("tload").textContent="No se pudo cargar la pista. Reintentando…";setTimeout(()=>want==me&&art(),4000)}}}).catch(()=>{})}
 
 /* ---------- motor ---------- */
@@ -239,10 +240,13 @@ const todos=me=>me===G?G.cars:[...G.cars,G],zde=(c,me)=>c===G&&me!==G?G.pz:c.z;
 /* ¿hay lugar para cambiarse? cuenta también la diferencia de velocidad */
 function free(ln,z,me){for(const c of todos(me))if(c!==me&&solid(c)&&cruza(c,LX[ln],LX[ln])){const d=zde(c,me)-z,dv=me.v-c.v;if(d>=0?d<LARGO+60+Math.max(0,dv)*.3:-d<LARGO+40+Math.max(0,-dv)*.45)return false}return true}
 /* el primero que tiene adelante en una franja */
-function ahead(a,b,z,me){let q=null,bd=1e9;for(const c of todos(me))if(c!==me&&solid(c)&&cruza(c,a,b)){const d=zde(c,me)-z;if((d>0||d==0&&c!==G&&me!==G&&G.cars.indexOf(c)<G.cars.indexOf(me))&&d<bd){bd=d;q=c}}return[q,bd]}
+function ahead(a,b,z,me){let q=null,bd=1e9;for(const c of todos(me))if(c!==me&&solid(c)&&cruza(c,a,b)){const d=zde(c,me)-z;if((c===G||c.hum)&&me!==G&&d<VENT)continue;if((d>0||d==0&&c!==G&&me!==G&&G.cars.indexOf(c)<G.cars.indexOf(me))&&d<bd){bd=d;q=c}}return[q,bd]}
+/* contacto de costado: ANCHO es lo más cerca que pueden quedar dos autos a la par; JUNTO, el largo en que se tocan */
+const ANCHO=.36,JUNTO=LARGO-50,VENT=120;
+function roce(me,nx,l){me.toca=null;for(const c of l){if(c===me||!solid(c))continue;const d=zde(c,me)-me.z,dx=me.x-c.x;if(Math.abs(d)>JUNTO||Math.abs(dx)<.12)continue;const s=Math.sign(dx),t=c.x+s*ANCHO;if((nx-t)*s<0){me.toca=c;me.lado=-s;nx=Math.abs(dx)<ANCHO-.02?me.x+s*Math.min(.02,ANCHO-Math.abs(dx)):t}}return Math.max(-.8,Math.min(.8,nx))}
 /* velocidad máxima para no tocar al de adelante */
-const tope=(c,d)=>d<LARGO?c.v*Math.max(.55,1-(LARGO-d)/900):c.v+(d-LARGO)*4;
-const ease=(c,dt)=>{const e=LX[c.ln]-c.x,w=Math.max(-2.7,Math.min(2.7,e*11));c.x+=Math.abs(w*dt)>Math.abs(e)?e:w*dt;c.lean+=((Math.abs(e)>.05?Math.sign(e):0)-c.lean)*Math.min(1,dt*14)};
+const tope=(c,d)=>d<LARGO?c.v*Math.max(c===G||c.hum?.87:.55,1-(LARGO-d)/900):c.v+(d-LARGO)*4;
+const ease=(c,dt)=>{const e=LX[c.ln]-c.x,w=Math.max(-2.7,Math.min(2.7,e*11));c.x=roce(c,c.x+(Math.abs(w*dt)>Math.abs(e)?e:w*dt),c===G?G.cars:[G,...G.H]);c.lean+=((Math.abs(e)>.05?Math.sign(e):0)-c.lean)*Math.min(1,dt*14)};
 function best(z,x0,ln,me){let t=ln,bs=-1e9;for(const l of[ln-1,ln,ln+1]){if(l<0||l>2||(l!=ln&&!free(l,z,me)))continue;const[c,d]=ahead(LX[l],LX[l],z,me);let q=Math.min(d,11000)+(c?Math.min(0,(c.v-(me.v||0)))*1.2:0);q+=LX[l]*segAt(z+4500).c*240-(l!=ln?900:0);if(q>bs){bs=q;t=l}}return t}
 function rivals(dt){const g=G;for(const c of g.cars){c.lean??=0;c.sx??=c.x;
   if(c.hum){if(c.slow>0)c.slow-=dt;c.age+=dt;c.ez+=c.v*dt;c.z+=c.v*dt+(c.ez-c.z)*Math.min(1,dt*5);c.x+=((c.tx??c.x)-c.x)*Math.min(1,dt*10);c.sx+=(c.x-c.sx)*Math.min(1,dt*7);c.lean+=((Math.abs((c.tx??c.x)-c.x)>.08?Math.sign(c.tx-c.x):0)-c.lean)*Math.min(1,dt*12);continue}
@@ -250,26 +254,32 @@ function rivals(dt){const g=G;for(const c of g.cars){c.lean??=0;c.sx??=c.x;
   const zn=zona(c.z);if(!zn||bend(c.z)<.985)c.drs=0;if(zn&&c.zn!==zn)c.drs=cerca(c)?1:0;c.zn=zn;const lead=c.z-g.z,t=g.step/60,burst=(t+c.ph*3)%13<2.2&&t>4;c.bt=burst&&bend(c.z)>.985;let top=c.top*(1+.012*Math.sin(c.ph*5+t*.13)+inner(c.x,c.z))*(burst&&bend(c.z)>.985?1.14:1)*(c.drs?1.1:1)*(c.up||1)*bend(c.z)*(c.slow>0?.68:1);if(c.slow>0)c.slow-=dt;
   const gt=T.gates[c.gi||0];if(gt&&c.z>=gt.z){c.gi=(c.gi||0)+1;const p=gt.o[c.ln];if(p==0)c.up=(c.up||1)*1.008;if(p==6)c.up=(c.up||1)*1.006;if(p==7&&g.step>300&&!g.end&&g.mode!="live")wave(c)}
   if(lead>26000)top*=.96;else if(lead>14000)top*=.985;else if(lead<-9000)top*=1.21;else if(lead<-1500)top*=1.17;
-  c.emp=0;let pide=null;if(g.ghost>0&&!g.end&&cruza(g,c.x,c.x)&&c.z>g.z&&c.z-g.z<7000)pide=g;for(const h of g.H)if(solid(h)&&h.age<1.3&&cruza(h,lo(c),hi(c))){const d=c.z-h.z;if(d>-500&&d<4500&&h.v>c.v*.97)pide=h;if(d>-500&&d<LARGO*1.3)c.emp=h.v*(d<LARGO?1.06:1.02)}
+  c.emp=0;if(c.toca){const k=Math.max(0,Math.min(2,Math.round(c.x/.64)+1));if(Math.sign(c.ln-1-c.x/.64)==c.lado&&c.ln!=k)c.ln=k}else if(g.toca===c&&Math.abs(c.x-LX[c.ln])<.1){const k=c.ln+g.lado;if(k>=0&&k<3&&free(k,c.z,c))c.ln=k}let pide=null;if(g.ghost>0&&!g.end&&cruza(g,c.x,c.x)&&c.z>g.z&&c.z-g.z<7000)pide=g;for(const h of g.H)if(solid(h)&&h.age<1.3&&cruza(h,lo(c),hi(c))){const d=c.z-h.z;if(d>-500&&d<4500&&h.v>c.v*.97)pide=h;if(d>-500&&d<LARGO*1.3)c.emp=h.v*(d<LARGO?1.06:1.02)}
   if(pide){if((g.step+(c.ph*40|0))%6==0)for(const l of c.ph>4.5?[c.ln-1,c.ln+1]:[c.ln+1,c.ln-1])if(l>=0&&l<3&&!cruza(pide,LX[l],LX[l])&&free(l,c.z,c)){c.ln=l;break}}
   else if((g.step+(c.ph*40|0))%26==0&&Math.abs(c.x-LX[c.ln])<.1){const l=best(c.z,c.x,c.ln,c);if(l!=c.ln)c.ln=l}
   ease(c,dt);c.sx+=(c.x-c.sx)*Math.min(1,dt*7);c.v+=(c.v<top?VMAX*.36*(1.16-c.v/VMAX):-FREN*1.15)*dt;c.fr=ahead(lo(c),hi(c),c.z,c)}
  /* primero todos miran, después todos avanzan: si no, dos autos a la par se frenan entre sí */
  if(g.H.length){const q=g.cars.filter(c=>c.riv).sort((a,b)=>a.z-b.z);for(let i=0;i<q.length;i++)if(q[i].emp)for(let j=i+1;j<q.length&&q[j].z-q[i].z<LARGO*1.3;j++)if(cruza(q[j],lo(q[i]),hi(q[i])))q[j].emp=Math.max(q[j].emp,q[i].emp*1.01)}
  for(const c of g.cars)if(c.riv&&c.fr){const[b,d]=c.fr;if(b)c.v=Math.max(0,Math.min(c.v,tope(b,d)));if(c.emp)c.v=Math.max(c.v,c.emp);c.z+=c.v*dt;c.fr=0}}
+/* a quién sigo: el que está de verdad en mi línea, o el que tengo adelante donde me estoy metiendo. Al que va a la par lo rozo, no freno */
+function delante(){let q=null,bd=1e9;const a=lo(G),b=hi(G);for(const c of G.cars){if(!solid(c))continue;const d=c.z-G.z;if(d<=0||d>=bd)continue;if(d<JUNTO?Math.abs(c.x-G.x)<ANCHO-.08:cruza(c,a,b)){q=c;bd=d}}return[q,bd]}
 function step(dt){const g=G;g.lean??=0;g.sx??=g.x;g.pz=g.z;g.px=g.x;const seg=segAt(g.z),demo=g.mode=="demo",real=!demo&&g.mode!="sim";
  if((demo||g.auto)&&g.step%20==0)g.hd=best(g.z,g.x,g.ln,g)-1
  const zn=g.end?null:zona(g.z),nf=bend(g.z)>.985;if(!zn)g.hab=g.zn=0;else if(g.zn!==zn){g.zn=zn;g.hab=cerca(g)?1:0;if(g.hab&&real){show("DRS habilitado",900);beep(990,.1,"sine",.07)}}if(g.drs&&(!zn||!nf))g.drs=g.hab=0;
  if(g.auto){if(g.hab&&!g.drs)abrir();if(!g.on&&g.bat>32&&bend(g.z+2400)>.99&&g.v>VMAX*.4&&g.step>200)g.on=1;else if(g.on&&!nf)g.on=0}
  if(g.on&&(g.bat<=0||g.end)){g.on=0;g.bat=Math.max(0,g.bat)}
- /* apretado: carril de ese lado. Suelto: vuelve al medio. Si está ocupado, espera a que se libere */
- const go=1+(g.hd||0);if(go!=g.ln){const l=g.ln+Math.sign(go-g.ln);if(free(l,g.z,g)){if(Math.abs(LX[g.ln]-g.x)<.3){g.ln=l;g.no=0}}else if(real&&g.hd&&!g.no){g.no=1;show("Ocupado",450)}}else g.no=0;
+ /* apretado: carril de ese lado. Suelto: vuelve al medio. Siempre se puede mover; si hay un auto al lado, lo roza */
+ const go=1+(g.hd||0);if(go!=g.ln&&Math.abs(LX[g.ln]-g.x)<.3||g.toca&&Math.sign(go-g.ln)==-g.lado)g.ln+=Math.sign(go-g.ln);
  ease(g,dt);g.sx+=(g.x-g.sx)*Math.min(1,dt*7);const cur=Math.abs(seg.c)>3.4?Math.sign(seg.c):0;g.st+=((Math.abs(g.lean)>.3?g.lean:cur*.75)-g.st)*Math.min(1,dt*10);
- const s=g.v/VMAX,[c,d]=ahead(lo(g),hi(g),g.z,g),sl=c&&d<5200&&!g.end;g.slip+=((sl&&s>.5?1:0)-g.slip)*Math.min(1,dt*5);const sr=1+g.pk[2]*.8,usa=(g.on&&g.v<=VMAX*bend(g.z)*1.3)||g.nt>0;if(g.on&&nf)g.bat-=dt*27/(1+.35*g.pk[4]);
- const top=VMAX*(1+(nf?(usa?.13:0)+(g.drs?.1:0):0)+.035*sr*g.slip+g.pk[0]*.014+inner(g.x,g.z))*bend(g.z,Math.max(.6,1-g.pk[3]*.14))*(g.slow>0?.68:1);if(g.slow>0)g.slow-=dt;
+ const s=g.v/VMAX,[c,d]=delante(),sl=c&&d<5200&&!g.end;g.slip+=((sl&&s>.5?1:0)-g.slip)*Math.min(1,dt*5);const sr=1+g.pk[2]*.8,usa=(g.on&&g.v<=VMAX*bend(g.z)*1.3)||g.nt>0;if(g.on&&nf)g.bat-=dt*27/(1+.35*g.pk[4]);
+ const top=VMAX*(1+(nf?(usa?.13:0)+(g.drs?.1:0):0)+.035*sr*g.slip+g.pk[0]*.014+inner(g.x,g.z))*bend(g.z,Math.max(.6,1-g.pk[3]*.14))*(g.slow>0?.68:1)*(g.toca?.965:1);if(g.slow>0)g.slow-=dt;
  if(g.hold>0){g.hold-=dt;if(real&&g.hold<=0&&!react){react=9;lar("")}}else if(g.end&&g.v>top*.62)g.v-=VMAX*.3*dt;else if(g.v<top*(g.end?.6:1))g.v+=VMAX*((usa?.62:.36*(1.16-Math.min(1.08,s)))+(g.drs?.12:0))*dt;else{if(!g.end)g.bat=Math.min(100,g.bat+dt*22*(1+.35*g.pk[6])*Math.min(1,(g.v-top)/300));g.v-=Math.min(g.v-top,FREN*1.15*dt)}g.brk=bend(g.z+300)<bend(g.z)-.004||g.v>top*1.01&&bend(g.z)<.97;
  g.v=Math.max(0,Math.min(g.v,VMAX*1.35));if(g.nt>0)g.nt-=dt;if(g.ghost>0)g.ghost-=dt;
  if(c)g.v=Math.max(0,Math.min(g.v,tope(c,d)));
+ for(const h of g.H)if(solid(h)){const e=h.z-g.z;if(e>VENT&&e<JUNTO&&Math.abs(h.x-g.x)<ANCHO+.05&&Math.sign((h.tx??h.x)-h.x||0)!=Math.sign(h.x-g.x)&&g.toca!==h)g.v=Math.min(g.v,h.v*.9)}
+ /* apretar contra uno que va adelante, sin batería ni DRS, me hace caer atrás y meterme en su línea */
+ if(g.toca&&g.hd&&!usa&&!g.drs&&g.toca.z>=g.z-30)g.v=Math.min(g.v,Math.max(g.v-VMAX*.5*dt,g.toca.v*.94));
+ if(g.toca&&!demo){g.rz=Math.min(1,(g.rz||0)+dt*9);if(real&&!(g.rt>0)&&g.v>VMAX*.1){g.rt=.35;golpe()}}else g.rz=Math.max(0,(g.rz||0)-dt*6);if(g.rt>0)g.rt-=dt;
  g.z+=g.v*dt;g.bg+=seg.c*s*dt*.045;rivals(dt);
  if(!demo&&!g.end)for(const c of g.cars){const d=c.z-g.z,o=c.pd??d;if(o>0&&d<=0&&(c.riv||c.hum)){feed(("Pasaste a "+(c.n||c.name)).replace("a el ","al "),"#128a43")}else if(o<=0&&d>0&&c.hum)feed("Te pasó "+c.n,"#a01464");c.pd=d}
  const gt=T.gates[g.gi];if(gt&&g.z>=gt.z&&!g.end){g.gi++;const P=gt.o[g.ln];g.pk[P]++;if(P==1)g.bat=100;if(P==5)g.ghost=8;if(P==7)wave(g);if(real){show(PERK[P][0]+" "+PERK[P][1],1100);beep(523,.12,"sine",.08);setTimeout(()=>beep(784,.2,"sine",.08),110)}}
@@ -284,11 +294,11 @@ function struck(n){if(G.end||G.mode=="demo")return;if(G.pk[8]>0){G.pk[8]--;feed(
 function feed(t,c){if(G.mode=="demo"||G.mode=="sim")return;const e=document.createElement("li");e.textContent=t;e.style.background=c;$("hF").prepend(e);while($("hF").children.length>3)$("hF").lastChild.remove();setTimeout(()=>e.remove(),2600)}
 const tms=z=>(G.step-1+(z-G.pz)/Math.max(1,G.z-G.pz))/60*1000;
 /* la posición de los amigos llega con demora: si en pantalla quedaran encimados, se corre a uno de los dos */
-function separar(dt){const g=G,l=[g,...g.cars.filter(solid)].sort((a,b)=>b.z+(b.riv?500:0)-a.z-(a.riv?500:0));for(const c of l)c.mt=0;if(g.H.length)for(let i=1;i<l.length;i++)for(let j=i-1;j>=0;j--){const a=l[j],b=l[i];if(a.z-b.z>5000)break;if(!cruza(a,lo(b),hi(b)))continue;const f=LARGO-20-(a.z+a.mt-b.z-b.mt);if(f>0){if(b===g)a.mt+=f;else b.mt-=f}}
+function separar(dt){const g=G,l=[g,...g.cars.filter(solid)].sort((a,b)=>b.z+(b.riv?500:0)-a.z-(a.riv?500:0));for(const c of l)c.mt=0;if(g.H.length)for(let i=1;i<l.length;i++)for(let j=i-1;j>=0;j--){const a=l[j],b=l[i];if(a.z-b.z>5000)break;if(!cruza(a,lo(b),hi(b))||!a.riv&&!b.riv&&Math.abs(a.x-b.x)>=ANCHO-.07||(a===g||b===g)&&(a.riv||b.riv))continue;const f=LARGO-20-(a.z+a.mt-b.z-b.mt);if(f>0){if(b===g)a.mt+=f;else b.mt-=f}}
  for(const c of g.cars)c.off=(c.off||0)+((c.mt||0)-(c.off||0))*Math.min(1,dt*14)}
 /* pasa el estado de la simulación al mundo 3D */
 let tv=0;function draw(a){if(!ready||!W3)return;const t=performance.now(),dt=(t-tv)/1e3;tv=t;const g=G,fr=c=>bend(c.z+300)<bend(c.z)-.003&&c.v>VMAX*.25,pal=CC.map((_,q)=>q).filter(q=>q!=col);
- const yo={z:g.pz+(g.z-g.pz)*a,x:g.px+(g.x-g.px)*a,v:g.v,lean:g.lean||0,brk:g.brk&&!g.end,nitro:(g.on||g.nt>0)&&!g.brk,drs:g.drs,slow:g.slow,wv:g.wv,fant:0,c:col},ot=[];
+ const yo={z:g.pz+(g.z-g.pz)*a,x:g.px+(g.x-g.px)*a,v:g.v,lean:g.lean||0,brk:g.brk&&!g.end,roce:(g.rz||0)>.3?g.lado:0,nitro:(g.on||g.nt>0)&&!g.brk,drs:g.drs,slow:g.slow,wv:g.wv,fant:0,c:col},ot=[];
  separar(dt);for(const c of g.cars){const z=c.z-c.v*(1-a)/60+(c.off||0),d=z-yo.z;if(d>60000||d<-9000)continue;ot.push({id:g.cars.indexOf(c)+1,z,x:c.x,v:c.v,lean:c.lean||0,brk:fr(c),drs:c.hum?(c.v>VMAX*1.06&&!!zona(c.z)):c.drs,nitro:c.hum?c.v>VMAX*1.06&&!zona(c.z):c.bt,slow:c.slow,wv:c.wv,fant:c.hum&&!solid(c),c:c.hum?c.c:pal[c.k],n:c.hum?c.n:""})}
  W3.cuadro(yo,ot,dt,{demo:g.mode=="demo",t:g.t,laps:LAPS,perk:PERK})}
 
@@ -308,6 +318,7 @@ async function motor(){try{const B={};await Promise.all(Object.keys(REC).map(asy
  const otros=[0,1].map(()=>{const p=ac.createStereoPanner?ac.createStereoPanner():ac.createGain(),l=ac.createBiquadFilter();l.type="lowpass";l.frequency.value=5000;l.connect(p).connect(out);const v=voz("hi",l);v.p=p.pan;v.l=l;return v});
  const eo=ac.createOscillator(),eg=ac.createGain();eo.type="triangle";eg.gain.value=0;eo.connect(eg).connect(out);eo.start();
  V={me,otros,el:{o:eo,g:eg},gear:0,rpm:6000,cut:0}}catch{}}
+const golpe=()=>{beep(95,.13,"sawtooth",.12);pop(.22);try{navigator.vibrate?.(25)}catch{}};
 function beep(f,d=.15,t="square",v=.06){if(mute||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(out);o.start();o.stop(ac.currentTime+d)}
 /* explosión del escape */
 let nz;function pop(v){if(mute||!ac)return;if(!nz){nz=ac.createBuffer(1,6000,ac.sampleRate);const d=nz.getChannelData(0);for(let i=0;i<6000;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/900)}const n=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();n.buffer=nz;n.playbackRate.value=.7+Math.random()*.6;f.type="bandpass";f.frequency.value=700+Math.random()*900;f.Q.value=.8;g.gain.value=v;n.connect(f).connect(g).connect(out);n.start()}
@@ -428,7 +439,7 @@ function result(){const lv=G.mode=="live";$("rt").textContent=fmt(G.ms);$("rwa")
  if(!lv){$("rl").textContent=`Práctica. Terminaste ${G.fin}° de ${G.of}`;$("rp").textContent="No suma puntos.";$("rk").innerHTML=$("pod").innerHTML="";return}
  const l=rank(rf()),k=l.find(r=>r.s==myS()),f=G.H.filter(h=>!rf()[h.s]&&solid(h));$("rl").textContent=k?(k.pos==1?(am?"¡Ganaste la amistosa!":"¡Ganaste la fecha!"):`Terminaste ${k.pos}°`):"Guardando tu tiempo…";$("rp").textContent=k?`${am?"Amistosa, no suma puntos.":`Sumás ${pl(k.pts,"punto","puntos")}.`}${f.length?" Falta que lleguen "+f.map(h=>h.n).join(", ")+".":""}${simT0?" Es una simulación, no cuenta para el campeonato.":""}`:"";$("rk").innerHTML=rankHTML(l,!!am);const C=x=>x.s==myS()?col:G.H.find(h=>h.s==x.s)?.c??0;$("pod").innerHTML=l.length>1?[1,0,2].map(i=>l[i]?`<div><i style="background-image:url(img/p${C(l[i])}a_day.webp)"></i>${esc(l[i].n)}<b style="height:${[62,46,34][i]}px;background:${["#ffd21f","#cfd3d8","#d99a66"][i]}">${i+1}</b></div>`:"<div></div>").join(""):"";$("rwa").href=wa(am?`🏎️ *Amistosa en La Diaria*\n${T.th.n}\n`+l.map(r=>`${r.pos}° ${r.n} ${fmt(r.ms)}`).join("\n"):dayMsg())}
 function pausar(){if(phase!="run"&&phase!="count"&&phase!="live")return;const lv=phase=="live";$("pt").textContent=lv?"¿Abandonar la carrera?":"Práctica en pausa";$("pp").textContent=lv?"La carrera en vivo no se frena. Si te vas, podés volver a entrar mientras dure.":"";$("pause").hidden=false;if(!lv){phase="pause";engine(false)}}
-function sendPos(f){const t=performance.now();if(!f&&t-lastTx<140)return;lastTx=t;net.set(at("pos")+"/"+myS(),{z:Math.round(G.z),x:+LX[G.ln].toFixed(2),v:Math.round(G.v),t:+((now()-goAt())/1e3).toFixed(2),...(G.atk?{a:G.atk}:{})}).catch(()=>{})}
+function sendPos(f){const t=performance.now();if(!f&&t-lastTx<140)return;lastTx=t;net.set(at("pos")+"/"+myS(),{z:Math.round(G.z),x:+(G.toca?G.x:LX[G.ln]).toFixed(2),v:Math.round(G.v),t:+((now()-goAt())/1e3).toFixed(2),...(G.atk?{a:G.atk}:{})}).catch(()=>{})}
 /* amigos simulados, solo en modo prueba */
 let simI;function simulate(){if(!need(simulate))return;leaveLive();simT0=now()+9000;const n=["Amigo 1","Amigo 2","Amigo 3","Amigo 4"];net.set("fin/"+today,null);net.set("pos/"+today,null);net.set("sala/"+today,Object.fromEntries(n.map((x,i)=>[slug(x),{n:x,c:(col+1+i)%7}])));enter()}
 function simFriends(H){for(const h of H){h.sim=1;h.q=1.0+Math.random()*.028;h.r=Math.random()*9;h.z=h.ez=slotZ(h.slot);h.age=0}clearInterval(simI);simI=setInterval(()=>{const t=(now()-goAt())/1e3;if(phase=="")return clearInterval(simI);for(const h of H){h.age=0;if(t<0||h.done)continue;if(t>8&&Math.random()<.004){h.wv=.6;const d=G.z-h.z;if(d>0&&d<RNG)struck(h.n)}h.v=VMAX*h.q*bend(h.z)*(h.slow>0?.68:1)*(1-Math.exp(-t/1.9))*(1+.02*Math.sin(t*.4+h.r)+((t+h.r*3)%15<1.8?.17:0));if(Math.random()<.07){const l=best(h.z,h.x,h.ln,h);h.ln=l;h.tx=LX[l]}if(h.z>=FIN*SL){h.done=1;net.set("fin/"+today+"/"+h.s,{n:h.n,ms:Math.round(t*1e3)})}}},100)}
