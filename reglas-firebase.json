@@ -1,0 +1,30 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "claves": { "$s": {
+      ".write": "auth != null && !data.exists() && newData.exists()",
+      ".validate": "newData.isString() && newData.val().length == 64 && $s.length >= 1 && $s.length <= 20" } },
+    "accesos": { "$u": {
+      ".read": "auth != null && auth.uid == $u",
+      ".write": "auth != null && auth.uid == $u",
+      ".validate": "newData.hasChildren(['s','p']) && newData.child('p').val() == root.child('claves/' + newData.child('s').val()).val()" } },
+    "nombres": { ".read": "auth != null", "$s": {
+      ".write": "auth != null && !data.exists() && root.child('accesos/' + auth.uid + '/s').val() == $s",
+      ".validate": "newData.isString() && newData.val().length <= 14" } },
+    "config": { ".read": "auth != null" },
+    "premios": { ".read": "auth != null" },
+    "sala": { "$d": { ".read": "auth != null", "$s": {
+      ".write": "auth != null && !data.exists() && root.child('accesos/' + auth.uid + '/s').val() == $s && (now - 10800000) % 86400000 >= (root.child('config/min').exists() ? root.child('config/min').val() : 1290) * 60000 - 605000 && (now - 10800000) % 86400000 <= (root.child('config/min').exists() ? root.child('config/min').val() : 1290) * 60000",
+      ".validate": "newData.hasChildren(['n','c']) && newData.child('n').isString() && newData.child('n').val().length <= 14 && newData.child('c').isNumber()" } } },
+    "pos": { "$d": { ".read": "auth != null", "$s": {
+      ".write": "auth != null && root.child('accesos/' + auth.uid + '/s').val() == $s && root.child('sala/' + $d + '/' + $s).exists()",
+      ".validate": "newData.hasChildren(['z','x','v','t']) && newData.child('z').isNumber() && newData.child('x').isNumber() && newData.child('v').isNumber() && newData.child('t').isNumber()" } } },
+    "fin": { "$d": { ".read": "auth != null", "$s": {
+      ".write": "auth != null && !data.exists() && root.child('accesos/' + auth.uid + '/s').val() == $s && root.child('sala/' + $d + '/' + $s).exists() && (now - 10800000) % 86400000 >= (root.child('config/min').exists() ? root.child('config/min').val() : 1290) * 60000 + 95000 && (now - 10800000) % 86400000 <= (root.child('config/min').exists() ? root.child('config/min').val() : 1290) * 60000 + 420000",
+      ".validate": "newData.hasChildren(['n','ms']) && newData.child('n').isString() && newData.child('n').val().length <= 14 && newData.child('ms').isNumber() && newData.child('ms').val() >= 95000 && newData.child('ms').val() <= 420000" } } },
+    "mes": { "$m": { ".read": "auth != null", "$dd": { "$s": {
+      ".write": "auth != null && !data.exists() && root.child('accesos/' + auth.uid + '/s').val() == $s && root.child('fin/' + $m + '-' + $dd + '/' + $s).exists()",
+      ".validate": "newData.child('ms').val() == root.child('fin/' + $m + '-' + $dd + '/' + $s + '/ms').val() && newData.child('n').val() == root.child('fin/' + $m + '-' + $dd + '/' + $s + '/n').val()" } } } }
+  }
+}
