@@ -370,7 +370,7 @@ const left=ms=>{const s=Math.max(0,Math.ceil(ms/1e3)),h=s/3600|0,m=(s/60|0)%60;r
 const rankHTML=l=>l.map(r=>row(r.pos,r,r.pos==1?"Ganador":"+"+((r.ms-l[0].ms)/1e3).toFixed(3).replace(".",",")+" s",fmt(r.ms)+`<small>${pl(r.pts,"punto","puntos")}</small>`)).join("");
 function clock(){const s=st(),n=Object.keys(sala).length;$("tleft").textContent=s=="fin"?"La carrera de hoy ya se corrió":"Largada a las "+hora();
  $("big").textContent=s=="antes"?"Faltan "+left(goAt()-now()):s=="sala"?"Sala abierta":s=="corre"?"Están corriendo":"Fecha cerrada";
- $("left").textContent=s=="sala"?`Larga en ${left(goAt()-now())}, ${pl(n,"anotado","anotados")}`:s=="antes"?"La sala abre 10 minutos antes. Mientras, practicá solo":s=="corre"?(sala[myS()]?"Tu carrera sigue, volvé a entrar":"El que no entró se pierde la fecha"):`Próxima carrera: mañana a las ${hora()}`;
+ $("left").textContent=s=="sala"?`Larga en ${left(goAt()-now())}, ${pl(n,"anotado","anotados")}`:s=="antes"?"La sala abre 10 minutos antes. Mientras, practicá solo":s=="corre"?(fins[today]?.[myS()]?"Ya llegaste. Faltan los demás":sala[myS()]?"Tu carrera sigue, volvé a entrar":"El que no entró se pierde la fecha"):`Próxima carrera: mañana a las ${hora()}`;
  $("run").textContent=s=="sala"||s=="corre"&&sala[myS()]&&!fins[today]?.[myS()]?"Entrar":"Practicar solo"}
 function paint(){if(!T0)return;const m=mon,D1=dayRank(today),cur=today.slice(0,7);clock();$("tname").textContent=T0.th.n;
  $("dsub").textContent=D1.length?"Resultado de la fecha":"Una sola carrera, a las "+hora()+".";
