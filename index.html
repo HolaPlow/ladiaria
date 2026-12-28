@@ -61,22 +61,26 @@ h2{font-size:32px}
 #note{background:var(--ink);color:#fff;padding:12px max(16px,4vw);margin:0}
 #cols{display:flex;gap:10px;flex-wrap:wrap}#cols button{width:48px;padding:0;border-radius:50%;box-shadow:inset 0 0 0 2px #0003}#cols button[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
 ul{padding-left:20px;margin:8px 0}
+#ams{background:var(--yel);padding:14px max(16px,5vw);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}#ams p{margin:0;font-weight:600;flex:1 1 220px}#ams:has(#amb[hidden]){display:none}
 </style>
 <p id="note" hidden></p>
+<section id="ams"><p id="amt"></p><button id="amb" hidden>Abrir una carrera amistosa</button></section>
 <main>
  <section><h2>Hoy</h2><p class="sub" id="dsub"></p><div id="day"></div>
   <div id="bar"><a class="btn wa" id="wa" target="_blank" rel="noopener" hidden>Mandar al grupo</a><button class="out" id="prac">Practicar solo</button><button class="red" id="sim" hidden>Simular una carrera en vivo</button></div></section>
  <section><div id="mnav"><button id="mp" aria-label="Mes anterior">‹</button><h2 id="mname"></h2><button id="mn" aria-label="Mes siguiente">›</button></div><p class="sub" id="msub"></p><div id="month"></div><div id="prz" hidden></div></section>
  <section><h2>Tu auto</h2><p class="sub" id="who"></p><div id="cols"></div></section>
  <section><h2>Cómo se juega</h2><ul>
-  <li>Todos los días hay una sola carrera, en vivo y a la misma hora. La sala abre 10 minutos antes. El que no está en la largada se pierde la fecha.</li>
+  <li>Todos los días hay una sola carrera, en vivo y a la misma hora. La sala abre 5 minutos antes. El que no está en la largada se pierde la fecha.</li>
+  <li><b>Amistosa:</b> cualquiera la abre a cualquier hora y los demás se suman. Larga a los 3 minutos o cuando toquen "Largar ya". La pista es sorpresa y no suma puntos.</li>
   <li>El auto acelera y dobla solo. Mantené apretado el costado izquierdo o el derecho para ir a ese carril. Cuando soltás, volvés al del medio.</li>
   <li><b>Largada:</b> tocá la pantalla justo cuando se ponen verdes las luces y salís con turbo. Si te adelantás, largás tarde.</li>
-  <li>Son tres vueltas al circuito, unos dos minutos.</li><li><b>Curvas:</b> el auto frena solo en las cerradas. El carril de adentro es más rápido y la flecha te avisa la que viene.</li>
+  <li>Son tres vueltas al circuito, unos dos minutos.</li><li><b>Curvas:</b> como en la F1: el auto llega a fondo y frena fuerte solo. En una horquilla baja de 310 a unos 85 km/h. El carril de adentro es más rápido y la flecha te avisa la que viene.</li>
   <li><b>Rebufo:</b> yendo atrás de otro auto cargás nitro. Usalo para salir y pasarlo.</li>
   <li><b>Portales:</b> hay dos por vuelta. Cada carril da una mejora distinta y se van sumando: elegí por cuál pasar.</li>
   <li><b>Onda:</b> frena a los que tenés adelante. El <b>Escudo</b> te salva de una.</li>
   <li>Los autos de la compu completan la grilla, pero no suman puntos.</li>
+  <li><b>Voz:</b> desde la sala se escuchan entre todos. Tocá el micrófono para hablar y otra vez para callarte. Con auriculares anda mucho mejor.</li>
   <li>En la compu: mantené la flecha para ir a un carril y usá espacio para la largada y el nitro.</li>
   <li>Puntos por puesto entre los amigos: 25, 18, 15, 12, 10, 8, 6, 4, 2 y 1. Del décimo para abajo, llegar a la meta siempre suma 1.</li></ul></section>
 </main>
@@ -100,8 +104,7 @@ ul{padding-left:20px;margin:8px 0}
 #hM{top:35%;left:0;right:0;text-align:center;font-size:clamp(25px,7.5vw,46px)}
 #lights{top:32%;left:50%;transform:translateX(-50%);background:var(--ink);padding:12px;border-radius:14px;display:flex;gap:10px}
 #lights i{width:46px;height:46px;border-radius:50%;background:#46302c}#lights i.r{background:#ff2a1c}#lights.g i{background:#25d058}
-#quit{position:absolute;top:10px;right:12px;background:#000a;min-height:44px;padding:8px 14px}
-#mute{position:absolute;top:10px;right:96px;background:#000a;min-height:44px;padding:8px 14px}
+.ic{position:absolute;top:10px;width:46px;min-height:46px;padding:0;background:#000a}.ic .no,.ic.off .on{display:none}.ic.off .no{display:inline}#quit{right:10px}#mute{right:62px}#mic{right:114px}#mic:not(.off){background:var(--red);box-shadow:0 0 0 3px #fff}
 #call{position:absolute;left:16px;right:16px;margin:auto;max-width:380px;top:45%;z-index:3;min-height:58px;box-shadow:0 0 0 4px #fff}
 #nit{position:absolute;bottom:22px;right:16px;width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--yel) var(--c,0%),#fff 0);color:var(--ink);flex-direction:column;padding:0;border:5px solid var(--ink);touch-action:none}#nit span{font-size:26px}
 .sheet{position:absolute;inset:auto 0 0;background:#fff;color:var(--ink);padding:22px max(18px,5vw) 26px;border-top:8px solid var(--red);max-width:560px;margin:auto;touch-action:auto}
@@ -114,10 +117,10 @@ label{display:block;font-weight:600;margin-top:12px}input{width:100%;font:600 18
 <div id="race" hidden>
  <div class="hud d" id="hT">0:00,000</div><div class="hud" id="hP"><i></i></div><div class="hud d" id="hQ"></div><div class="hud" id="hR">Rebufo</div><div class="hud" id="hG"></div><ol class="hud" id="hL"></ol><ul class="hud" id="hF"></ul><svg class="hud" id="hV" viewBox="0 0 100 100" aria-hidden="true"></svg><div class="hud d" id="hC"></div><div class="hud" id="hK"></div><div class="hud d" id="hS"><span>0</span> <small>km/h</small></div><div class="hud d" id="hM"></div>
  <div class="hud" id="lights"><i></i><i></i><i></i></div>
- <button id="nit" aria-label="Nitro">Nitro<span>3</span></button><button id="mute">Sonido</button><button id="quit">Salir</button>
+ <button id="nit" aria-label="Nitro">Nitro<span>3</span></button><button id="mic" class="ic" aria-label="Micrófono" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/><path class="no" d="M4 4l16 16"/></svg></button><button id="mute" class="ic" aria-label="Sonido"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/><path class="no" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="quit" class="ic" aria-label="Salir"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
  <div class="sheet" id="res" hidden><div id="rl"></div><div class="d big" id="rt"></div><p id="rp"></p><div id="pod"></div><div id="rk"></div><div class="a"><a class="btn wa" id="rwa" target="_blank" rel="noopener">Mandar al grupo</a><button class="red" id="again">Correr de nuevo</button><button class="out" id="home">Ver la tabla</button></div></div>
  <button id="call" class="red" hidden>La sala está abierta. ¡Entrá a correr!</button>
- <div class="sheet" id="lobby" hidden><h2>Sala de largada</h2><div class="d cd" id="lcd"></div><p id="ltx"></p><ul id="lls"></ul><div class="a"><button class="out" id="lout">Volver al inicio</button></div></div>
+ <div class="sheet" id="lobby" hidden><h2 id="lti">Sala de largada</h2><div class="d cd" id="lcd"></div><p id="ltx"></p><ul id="lls"></ul><div class="a"><button id="lmic">Activar micrófono</button><a class="btn wa" id="lwa" target="_blank" rel="noopener" hidden>Avisar al grupo</a><button class="red" id="lgo" hidden>Largar ya</button><button class="out" id="lout">Volver al inicio</button></div></div>
  <div class="sheet" id="pause" hidden><h2 id="pt">Carrera en pausa</h2><p id="pp"></p><div class="a"><button class="red" id="cont">Seguir</button><button class="out" id="leave">Abandonar</button></div></div>
 </div>
 <dialog id="login"><form id="lf"><h2>¿Quién corre?</h2><p style="margin:8px 0 0">La primera vez elegí un nombre y un PIN de 4 números. Con esos mismos datos entrás desde otro celular. No uses el PIN del banco.</p>
@@ -157,19 +160,22 @@ const TH=[
 {n:"Camino de los Siete Lagos",l:"day",f:"#c3d3e0",g:"#526f2a",o:["pino","pino","rocag","pino"]},
 {n:"Ruta 11, a la costa",l:"day",f:"#d3e4ea",g:"#dcc598",o:["sombri","palma","sombri"]}];
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const SL=200,DRAW=170,PZ=900,CH=1000,VMAX=12000,LAPS=3,LN=2200,N=LAPS*LN,LX=[-.64,0,.64],S0=12,FIN=S0+N,LANE=[-.62,0,.62],NR=11,A0=.975,A1=.055,NAMES=["el Pelado","Cacho","Beto","el Flaco","Pocho","Lalo","el Colo","Rulo","Toto","Quique","el Tano"];
+const SL=200,DRAW=170,PZ=900,CH=1000,VMAX=12000,LAPS=3,LN=1780,N=LAPS*LN,LX=[-.64,0,.64],S0=12,FIN=S0+N,LANE=[-.62,0,.62],NR=11,A0=.99,A1=.058,NAMES=["el Pelado","Cacho","Beto","el Flaco","Pocho","Lalo","el Colo","Rulo","Toto","Quique","el Tano"];
+const FREN=VMAX*1.05;
 const PERK=[["Motor","+ velocidad","#c4140f"],["2 nitros","de regalo","#a8780a"],["Súper","rebufo","#1347b8"],["Curvero","frena menos","#128a43"],["Nitro","largo","#c2570a"],["Fantasma","atraviesa autos","#5c1fa3"],["Empujón","turbo ya","#0f7d8c"],["Onda","frena rivales","#a01464"],["Escudo","aguanta 1 onda","#41505e"]],KEEP=[0,2,3,4,8],RNG=5200;
 function track(day){
  const R=rng(dnum(day)*7919+13);let seg=[],y=0;const DIR=R()<.5?-1:1;
  const add=(a,h,b,c,dy)=>{const n=a+h+b,y0=y;for(let i=0;i<n;i++){const k=i<a?(1-Math.cos(Math.PI*i/a))/2:i<a+h?1:(1+Math.cos(Math.PI*(i-a-h)/b))/2;const t=(i+1)/n;seg.push({c:c*k,y:y0,y1:y0+dy*(1-Math.cos(Math.PI*t))/2});}y=y0+dy;
   for(let i=seg.length-n+1;i<seg.length;i++)seg[i].y=seg[i-1].y1};
  add(10,60,10,0,0);let last=1;
- while(seg.length<LN-215){const r=R(),s=R()<.7?DIR:-DIR;let dy=R()<.6?(R()-.5)*9000:0;if(Math.abs(y+dy)>7000)dy=-dy;
-  if(r<.18)add(15,20+R()*35|0,15,0,dy);
-  else if(r<.5){add(25,25+R()*40|0,25,s*(2+R()*1.6),dy);last=s}
-  else if(r<.78){add(22,22+R()*30|0,22,s*(4+R()*.9),dy);last=s}
-  else if(r<.9){add(18,18+R()*14|0,18,s*(5.6+R()*.8),dy*.4);last=s}
-  else{for(let i=0;i<3;i++){add(14,10,14,s*(i%2?-3.6:3.6),0)}last=s}}
+ /* circuito tipo F1: rectas largas que terminan en frenadas fuertes, horquillas, chicanas y curvas rápidas */
+ let hp=0,rec=1;while(seg.length<LN-215){const r=R(),s=R()<.72?DIR:-DIR;let dy=R()<.5?(R()-.5)*7000:0;if(Math.abs(y+dy)>5500)dy=-dy;
+  if(!rec&&r<.42){add(12,45+R()*50|0,12,0,dy);rec=1;continue}rec=0;
+  if(r<.24||!hp&&seg.length>LN*.3){add(14,16+R()*9|0,16,s*(10.5+R()*2.5),0);hp++;rec=0}          /* horquilla */
+  else if(r<.5)add(14,18+R()*12|0,16,s*(6.8+R()*1.8),dy*.3);                                    /* curva lenta */
+  else if(r<.62){const q=5.6+R()*1.6;add(9,7,9,s*q,0);add(9,7,9,-s*q,0)}                        /* chicana */
+  else if(r<.86)add(18,20+R()*18|0,18,s*(4.2+R()*1.2),dy*.6);                                   /* curva media */
+  else add(24,28+R()*26|0,24,s*(2+R()*1),dy)}                                                   /* curva a fondo */
  add(30,LN-60-seg.length,30,0,-y);
  const th=TH[dnum(day)%7];
  seg.forEach((g,i)=>{g.o=[];if(i>16&&i%(th.l=="night"?9:7)==0){const side=R()<.5?-1:1;g.o.push([th.o[R()*th.o.length|0],side*((th.l=="night"?2.35:1.85)+R()*2)]);if(R()<.45)g.o.push([th.o[R()*th.o.length|0],-side*((th.l=="night"?2.4:1.9)+R()*2.8)])}
@@ -180,7 +186,9 @@ function track(day){
  const cars=[];
  for(let i=0;i<NR;i++){const f=(i+R()*.8)/NR;cars.push({riv:1,name:NAMES[i],v:0,top:VMAX*(A0+A1*f**.8),ln:(i+1)%3,ph:R()*9,k:"rv"+i%6})}
  let t=9;while(t<112){const l=R()*3|0,v=(.6+R()*.1)*VMAX;cars.push({ln:l,x:LX[l],v,z0:S0*SL+t*VMAX*.95-t*v,k:R()<.5?"camion":"van"});t+=8+R()*7}
- const gates=[];for(let q=0;q<LAPS;q++)for(const f of[.3,.68]){const i=S0+q*LN+Math.round(LN*f),pool=PERK.map((_,q)=>q),o=[];while(o.length<3)o.push(pool.splice(R()*pool.length|0,1)[0]);seg[i].g=o;gates.push({z:i*SL,o})}return{day,th,seg,cars,gates}}
+ const gates=[];for(let q=0;q<LAPS;q++)for(const f of[.3,.68]){const i=S0+q*LN+Math.round(LN*f),pool=PERK.map((_,q)=>q),o=[];while(o.length<3)o.push(pool.splice(R()*pool.length|0,1)[0]);seg[i].g=o;gates.push({z:i*SL,o})}/* velocidad máxima en cada punto: la de la curva y la distancia que hace falta para frenar */
+ const vc=seg.map(g=>{const c=Math.abs(g.c);return VMAX*(c<3?1:Math.max(.27,1/(1+(c-3)*.27)))}),lim=vc.map((_,i)=>{let m=VMAX;for(let q=0;q<36&&i+q<vc.length;q++)m=Math.min(m,Math.sqrt(vc[i+q]**2+2*FREN*Math.max(0,q-1)*SL));return m/VMAX});
+ return{day,th,seg,cars,gates,lim}}
 let MP=[];function shape(T){let sum=0;for(let i=S0;i<S0+LN;i++)sum+=T.seg[i].c;const k0=Math.max(.0035,Math.min(.013,6.283/Math.max(1,Math.abs(sum)))),res=(Math.sign(sum)*6.283-sum*k0)/LN;let a=-Math.PI/2,x=0,y=0,p=[];for(let i=0;i<LN;i++){a+=T.seg[S0+i].c*k0+res;x+=Math.cos(a);y+=Math.sin(a);if(i%6==0)p.push([x,y])}p=p.map((q,i)=>[q[0]-x*i/p.length,q[1]-y*i/p.length]);
  const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]),x0=Math.min(...xs),y0=Math.min(...ys),k=84/Math.max(Math.max(...xs)-x0,Math.max(...ys)-y0),ox=(100-(Math.max(...xs)-x0)*k)/2,oy=(100-(Math.max(...ys)-y0)*k)/2;
  MP=p.map(v=>[(v[0]-x0)*k+ox,(v[1]-y0)*k+oy]);const q=p.map(v=>((v[0]-x0)*k+ox).toFixed(1)+","+((v[1]-y0)*k+oy).toFixed(1)),l=q[0].split(",");
@@ -217,9 +225,9 @@ function newRun(mode,H=[],my=0){const bots=NR+1-Math.max(1,H.length+1);G={mode,l
 const addNit=q=>{const o=G.nit|0;G.nit=Math.min(3,G.nit+q);if((G.nit|0)>o&&G.mode!="demo")beep(880,.12,"sine",.07)};
 const segAt=z=>T.seg[Math.min(Math.max(0,z/SL|0),T.seg.length-1)];
 /* carril de adentro: más rápido */
-const inner=(x,z,m=1)=>{const k=x*segAt(z).c*.0085;return m>1?Math.abs(k)*1.1+.004*Math.min(1,Math.abs(segAt(z).c)):k};
+const inner=(x,z,m=1)=>{const k=Math.max(-.04,Math.min(.04,x*segAt(z).c*.0075));return m>1?Math.abs(k)*1.1+.004*Math.min(1,Math.abs(segAt(z).c)):k};
 /* las curvas cerradas obligan a frenar */
-const bend=(z,k=1)=>{let c=0;for(let q=0;q<9;q+=2)c=Math.max(c,Math.abs(segAt(z+q*SL).c));return 1-Math.max(0,c-2.6)*.062*k};
+const bend=(z,k=1)=>1-(1-T.lim[Math.min(T.lim.length-1,Math.max(0,z/SL|0))])*k;
 const solid=c=>!(c.hum&&(c.age>1.3||c.done));
 function free(ln,z,me){for(const c of G.cars)if(c!==me&&solid(c)&&Math.abs(c.x-LX[ln])<.42){const d=c.z-z;if(d>-335&&d<345)return false}if(me!==G&&!G.end&&Math.abs(G.x-LX[ln])<.42){const d=G.z-z;if(d>-335&&d<345)return false}return true}
 function ahead(x,z,me){let b=null,bd=1e9;for(const c of G.cars)if(c!==me&&solid(c)&&Math.abs(c.x-x)<.42){const d=c.z-z;if(d>0&&d<bd){bd=d;b=c}}if(me!==G&&!G.end&&Math.abs(G.x-x)<.42){const d=G.z-z;if(d>0&&d<bd){bd=d;b=G}}return[b,bd]}
@@ -232,7 +240,7 @@ function rivals(dt){const g=G;for(const c of g.cars){c.lean??=0;
   const gt=T.gates[c.gi||0];if(gt&&c.z>=gt.z){c.gi=(c.gi||0)+1;const p=gt.o[c.ln];if(p==0)c.up=(c.up||1)*1.008;if(p==6)c.v*=1.12;if(p==7&&g.step>300&&!g.end&&g.mode!="live")wave(c)}
   if(lead>14000)top*=.96;else if(lead>8000)top*=.985;else if(lead<-5000)top*=1.045;else if(lead<-900)top*=1.03;
   if((g.step+(c.ph*40|0))%26==0){const l=best(c.z,c.x,c.ln,c);if(l!=c.ln)c.ln=l}
-  ease(c,dt);c.v+=(c.v<top?VMAX*.42*(1.14-c.v/VMAX):-VMAX*.5)*dt;const[b,d]=ahead(c.x,c.z,c);if(b&&d<345){c.v=Math.min(c.v,b.v);c.z=Math.min(c.z,b.z-338)}c.z+=c.v*dt}}
+  ease(c,dt);c.v+=(c.v<top?VMAX*.42*(1.14-c.v/VMAX):-FREN*1.15)*dt;const[b,d]=ahead(c.x,c.z,c);if(b&&d<345){c.v=Math.min(c.v,b.v);c.z=Math.min(c.z,b.z-338)}c.z+=c.v*dt}}
 function step(dt){const g=G;g.lean??=0;g.pz=g.z;g.px=g.x;const seg=segAt(g.z),demo=g.mode=="demo",real=!demo&&g.mode!="sim";
  if((demo||g.auto)&&g.step%20==0)g.hd=best(g.z,g.x,g.ln,g)-1
  if(g.auto&&g.nit>=1&&g.nt<=0&&g.step>200)fire();
@@ -240,8 +248,8 @@ function step(dt){const g=G;g.lean??=0;g.pz=g.z;g.px=g.x;const seg=segAt(g.z),de
  const go=1+(g.hd||0);if(go!=g.ln){const l=g.ln+Math.sign(go-g.ln);if(g.ghost>0||free(l,g.z,g)){if(Math.abs(LX[g.ln]-g.x)<.3){g.ln=l;g.no=0}}else if(real&&g.hd&&!g.no){g.no=1;show("Ocupado",450)}}else g.no=0;
  ease(g,dt);const cur=Math.abs(seg.c)>3.4?Math.sign(seg.c):0;g.st+=((Math.abs(g.lean)>.3?g.lean:cur*.75)-g.st)*Math.min(1,dt*10);
  const s=g.v/VMAX,[c,d]=g.ghost>0?[null,1e9]:ahead(g.x,g.z,g),sl=c&&d<1500&&!g.end;g.slip+=((sl&&s>.5?1:0)-g.slip)*Math.min(1,dt*5);const sr=1+g.pk[2]*.8;if(g.slip>.5&&!g.end)addNit(dt*.17*sr);
- const top=VMAX*(1+(g.nt>0?.2:0)+.035*sr*g.slip+g.pk[0]*.014+inner(g.x,g.z))*bend(g.z,Math.max(.3,1-g.pk[3]*.35))*(g.slow>0?.68:1);if(g.slow>0)g.slow-=dt;
- if(g.hold>0){g.hold-=dt}else if(g.end)g.v=Math.max(0,g.v-VMAX*.5*dt);else if(g.v<top)g.v+=VMAX*(g.nt>0?.8:.42*(1.14-Math.min(1.08,s)))*dt;else g.v-=VMAX*.5*dt;g.brk=g.v>top*1.01&&bend(g.z)<.97;
+ const top=VMAX*(1+(g.nt>0?.2:0)+.035*sr*g.slip+g.pk[0]*.014+inner(g.x,g.z))*bend(g.z,Math.max(.6,1-g.pk[3]*.14))*(g.slow>0?.68:1);if(g.slow>0)g.slow-=dt;
+ if(g.hold>0){g.hold-=dt}else if(g.end)g.v=Math.max(0,g.v-VMAX*.5*dt);else if(g.v<top)g.v+=VMAX*(g.nt>0?.8:.42*(1.14-Math.min(1.08,s)))*dt;else g.v-=Math.min(g.v-top,FREN*1.15*dt);g.brk=bend(g.z+260)<bend(g.z)-.004||g.v>top*1.01&&bend(g.z)<.97;
  g.v=Math.max(0,Math.min(g.v,VMAX*1.35));if(g.nt>0)g.nt-=dt;if(g.ghost>0)g.ghost-=dt;
  if(c&&d<345&&!g.end&&g.v>c.v){g.v=Math.max(c.v,g.v-VMAX*2.2*dt);if(d<336){g.v=Math.min(g.v,c.v);g.z=c.z-337;g.pz=Math.min(g.pz,g.z)}}
  g.z+=g.v*dt;g.bg+=seg.c*s*dt*.045;rivals(dt);
@@ -309,7 +317,7 @@ const REC={lo:7000,mi:10500,hi:14500,off:10500},GEAR=[.16,.28,.41,.56,.74,1.07];
 function snd(){if(mute)return;try{
  if(!ac){ac=new(window.AudioContext||webkitAudioContext);const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=5;out=ac.createGain();out.gain.value=1;out.connect(c).connect(ac.destination);motor()}
  /* iPhone: que suene aunque esté en silencio */
- try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch{}
+ try{if(navigator.audioSession)navigator.audioSession.type=mics?"play-and-record":"playback"}catch{}
  if(!hush){const n=4410,b=new Uint8Array(44+n*2),d=new DataView(b.buffer),w=(o,t)=>[...t].forEach((x,q)=>b[o+q]=x.charCodeAt(0));w(0,"RIFF");d.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,44100,true);d.setUint32(28,88200,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,"data");d.setUint32(40,n*2,true);hush=new Audio(URL.createObjectURL(new Blob([b],{type:"audio/wav"})));hush.loop=true;hush.setAttribute("playsinline","")}
  hush.play().catch(()=>{});if(ac.state!="running")ac.resume()}catch{}}
 async function motor(){try{const B={};await Promise.all(Object.keys(REC).map(async k=>{const a=await(await fetch("snd/"+k+".wav")).arrayBuffer();B[k]=await new Promise((y,n)=>ac.decodeAudioData(a,y,n))}));
@@ -351,28 +359,32 @@ const net=FB?fireNet():demoNet();let ok=false;
 /* #prueba: ensayo en una fecha aparte, no toca el campeonato */
 const PR=location.hash=="#prueba",realDay=t=>new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(t));
 const dayOf=t=>PR?"2000-01-01":realDay(t);let today=dayOf(now()),mon=today.slice(0,7),MIN=21*60+30,fins={},prem=null,sala={},simT0=0,un=[],unM=null;
-const OPEN=10*60e3,LATE=5*60e3;
-const goAt=()=>simT0||Date.parse((PR?realDay(now()):today)+"T00:00:00-03:00")+MIN*6e4+rng(dnum(today)*31)()*1600;/* el verde tiene una pizca de azar, igual para todos */
+const OPEN=5*60e3,LATE=5*60e3;
+/* Amistosa: am es la que estoy corriendo, ami la que está abierta para el grupo. No toca el campeonato. */
+let am=null,ami=null,amS={},amU=null;
+const amDay=id=>addDay("2030-01-01",Math.floor(id/1000)%3650),rs=()=>am?am.sala:sala,rf=()=>am?am.fin:fins[today]||{},rd=()=>am?am.day:today,at=k=>am?"amis/"+k[0]+"/"+am.id:k+"/"+today;
+const goAt=()=>am?am.t+rng(am.id%99991)()*1600:lgAt();
+const lgAt=()=>simT0||Date.parse((PR?realDay(now()):today)+"T00:00:00-03:00")+MIN*6e4+rng(dnum(today)*31)()*1600;/* el verde tiene una pizca de azar, igual para todos */
 const hora=()=>String(MIN/60|0).padStart(2,"0")+":"+String(MIN%60).padStart(2,"0");
 const myS=()=>me_?slug(me_.n):"";
-function dayRank(d){const l=Object.entries(fins[d]||{}).map(([s,f])=>({s,n:f.n,ms:+f.ms})).filter(r=>r.ms>0).sort((a,b)=>a.ms-b.ms);let p=0;return l.map((r,i)=>{if(!i||l[i-1].ms!=r.ms)p=i;return{...r,pos:p+1,pts:PTS[p]||1}})}
+const rank=o=>{const l=Object.entries(o||{}).map(([s,f])=>({s,n:f.n,ms:+f.ms})).filter(r=>r.ms>0).sort((a,b)=>a.ms-b.ms);let p=0;return l.map((r,i)=>{if(!i||l[i-1].ms!=r.ms)p=i;return{...r,pos:p+1,pts:PTS[p]||1}})},dayRank=d=>rank(fins[d]);
 function monthRank(m){const t={};for(const d in fins)if(d.startsWith(m))for(const r of dayRank(d)){const o=t[r.s]||={s:r.s,n:r.n,pts:0,win:0,days:0};o.pts+=r.pts;o.days++;if(r.pos==1)o.win++}return Object.values(t).sort((a,b)=>b.pts-a.pts||b.win-a.win)}
-function watchDay(){un.forEach(f=>f());sala={};un=[net.watch("sala/"+today,v=>{sala=v||{};lobbyList();paint()}),net.watch("fin/"+today,v=>{if(v)fins[today]=v;else delete fins[today];if(phase=="end"&&G.mode=="live")result();paint()})]}
+function watchDay(){un.forEach(f=>f());sala={};un=[net.watch("sala/"+today,v=>{sala=v||{};lobbyList();paint()}),net.watch("fin/"+today,v=>{if(v)fins[today]=v;else delete fins[today];if(phase=="end"&&G.mode=="live"&&!am)result();paint()})]}
 function watchMonth(){unM?.();const a=net.watch("mes/"+mon,v=>{for(const d in fins)if(d.startsWith(mon)&&d!=today)delete fins[d];for(const d in v||{}){const k=mon+"-"+d;if(k!=today)fins[k]=v[d]}paint()}),b=net.watch("premios/"+mon,v=>{prem=v;paint()});unM=()=>{a();b()}}
 
 /* ---------- pantalla ---------- */
 const pl=(n,a,b)=>n+" "+(n==1?a:b);
 const row=(i,r,sub,v)=>`<div class="row p${i}${r.s==myS()?" me":""}"><span class="d">${i}</span><span><b>${esc(r.n)}</b><small>${sub}</small></span><span class="v">${v}</span></div>`;
 const url=()=>net.live?"\n"+location.href.split(/[?#]/)[0]:"",wa=t=>"https://wa.me/?text="+encodeURIComponent(t+url());
-const dayMsg=()=>{const l=dayRank(today);return l.length?`🏁 *La Diaria* ${shortDay(today)}\n${T0.th.n}\n`+l.map(r=>`${r.pos}° ${r.n} ${fmt(r.ms)} (+${r.pts})`).join("\n"):`🏁 *La Diaria*: hoy se corre a las ${hora()} en ${T0.th.n}. La sala abre 10 minutos antes. El que no entra se pierde la fecha.`};
-let T0;const st=()=>{const t=now(),g=goAt();return t<g-OPEN?"antes":t<g?"sala":t<g+LATE?"corre":"fin"};
+const dayMsg=()=>{const l=dayRank(today);return l.length?`🏁 *La Diaria* ${shortDay(today)}\n${T0.th.n}\n`+l.map(r=>`${r.pos}° ${r.n} ${fmt(r.ms)} (+${r.pts})`).join("\n"):`🏁 *La Diaria*: hoy se corre a las ${hora()} en ${T0.th.n}. La sala abre 5 minutos antes. El que no entra se pierde la fecha.`};
+let T0;const st=()=>{const t=now(),g=lgAt();return t<g-OPEN?"antes":t<g?"sala":t<g+LATE?"corre":"fin"};
 const left=ms=>{const s=Math.max(0,Math.ceil(ms/1e3)),h=s/3600|0,m=(s/60|0)%60;return h?`${h} h ${m} min`:m?`${m}:${String(s%60).padStart(2,"0")}`:s+" s"};
-const rankHTML=l=>l.map(r=>row(r.pos,r,r.pos==1?"Ganador":"+"+((r.ms-l[0].ms)/1e3).toFixed(3).replace(".",",")+" s",fmt(r.ms)+`<small>${pl(r.pts,"punto","puntos")}</small>`)).join("");
+const rankHTML=(l,np)=>l.map(r=>row(r.pos,r,r.pos==1?"Ganador":"+"+((r.ms-l[0].ms)/1e3).toFixed(3).replace(".",",")+" s",fmt(r.ms)+(np?"":`<small>${pl(r.pts,"punto","puntos")}</small>`))).join("");
 function clock(){const s=st(),n=Object.keys(sala).length;$("tleft").textContent=s=="fin"?"La carrera de hoy ya se corrió":"Largada a las "+hora();
- $("big").textContent=s=="antes"?"Faltan "+left(goAt()-now()):s=="sala"?"Sala abierta":s=="corre"?"Están corriendo":"Fecha cerrada";
- $("left").textContent=s=="sala"?`Larga en ${left(goAt()-now())}, ${pl(n,"anotado","anotados")}`:s=="antes"?"La sala abre 10 minutos antes. Mientras, practicá solo":s=="corre"?(fins[today]?.[myS()]?"Ya llegaste. Faltan los demás":sala[myS()]?"Tu carrera sigue, volvé a entrar":"El que no entró se pierde la fecha"):`Próxima carrera: mañana a las ${hora()}`;
- $("run").textContent=s=="sala"||s=="corre"&&sala[myS()]&&!fins[today]?.[myS()]?"Entrar":"Practicar solo"}
-function paint(){if(!T0)return;const m=mon,D1=dayRank(today),cur=today.slice(0,7);clock();$("tname").textContent=T0.th.n;
+ $("big").textContent=s=="antes"?"Faltan "+left(lgAt()-now()):s=="sala"?"Sala abierta":s=="corre"?"Están corriendo":"Fecha cerrada";
+ $("left").textContent=s=="sala"?`Larga en ${left(lgAt()-now())}, ${pl(n,"anotado","anotados")}`:s=="antes"?"La sala abre 5 minutos antes. Mientras, practicá solo":s=="corre"?(fins[today]?.[myS()]?"Ya llegaste. Faltan los demás":sala[myS()]?"Tu carrera sigue, volvé a entrar":"El que no entró se pierde la fecha"):`Próxima carrera: mañana a las ${hora()}`;
+ $("run").textContent=s=="sala"||s=="corre"&&sala[myS()]&&!fins[today]?.[myS()]?"Entrar":"Practicar solo";amBtn()}
+function paint(){if(!T0||am)return;const m=mon,D1=dayRank(today),cur=today.slice(0,7);clock();$("tname").textContent=T0.th.n;
  $("dsub").textContent=D1.length?"Resultado de la fecha":"Una sola carrera, a las "+hora()+".";
  $("day").innerHTML=D1.length?rankHTML(D1):`<div class="empty">${ok?"Todavía no se corrió la fecha de hoy.":"Conectando…"}</div>`;
  $("mname").textContent=MES[+m.slice(5)-1]+" "+m.slice(0,4);const M=monthRank(m);$("msub").textContent=m==cur?"Campeonato en curso":M.length?"Campeón: "+M[0].n:"Mes cerrado";
@@ -382,7 +394,7 @@ function paint(){if(!T0)return;const m=mon,D1=dayRank(today),cur=today.slice(0,7
  $("who").innerHTML=me_?`Corrés como <b>${esc(me_.n)}</b>.`:"Elegí el color.";
  $("cols").innerHTML=CC.map((c,i)=>`<button data-c="${i}" aria-pressed="${i==col}" aria-label="${CNAME[i]}" style="background:linear-gradient(135deg,${c} 58%,${C2[i]} 58%)"></button>`).join("");
  $("note").hidden=net.live&&ok;$("note").textContent=net.live?"Conectando con la sala…":"Modo prueba: todavía no está conectado con tus amigos. Podés practicar o simular una carrera en vivo.";$("sim").hidden=net.live}
-function home(){phase="";engine(false);hush?.pause();$("race").hidden=true;document.body.style.overflow="";$("hero").prepend(cv);setTrack(today);T0=T;shape(T);newRun("demo");G.pz=G.z;G.v=VMAX*.8;wake(false);paint();size()}
+function home(){phase="";vozOff();amEnd();engine(false);hush?.pause();$("race").hidden=true;document.body.style.overflow="";$("hero").prepend(cv);setTrack(today);T0=T;shape(T);newRun("demo");G.pz=G.z;G.v=VMAX*.8;wake(false);paint();size()}
 
 /* ---------- carrera ---------- */
 let phase="",cnt=0,mt=0,after=null,lastTx=0,react=0,lock=null;
@@ -392,15 +404,28 @@ function stage(){hold.clear();snd();wake(true);$("race").hidden=false;document.b
 const need=f=>{if(me_)return true;after=f;$("login").showModal();return false};
 function practice(){stage();if(T.day!=today)setTrack(today);newRun("prac");phase="count";cnt=-Math.random()*.8;$("lights").hidden=false;$("lights").className="hud";ui();show("Práctica: corrés solo",2200)}
 /* entra a la sala; se puede volver a entrar si se cortó */
+const amOpen=()=>ami&&ami.t>now()&&ami.t<now()+6e5,amOk=()=>net.live&&ok&&st()!="sala"&&st()!="corre"&&!(st()=="antes"&&lgAt()-now()<OPEN+4*6e4);
+function amBtn(){const o=amOpen();$("amb").hidden=!net.live;$("amb").disabled=!o&&!amOk();$("amb").textContent=o?`Entrar a la amistosa, larga en ${left(ami.t-now())}`:"Abrir una carrera amistosa";$("amb").className=o?"red":"";$("amt").textContent=o?`La abrió ${ami.n}. No suma puntos.`:amOk()?"Corran juntos a cualquier hora. No suma puntos.":"Ahora es momento de la carrera del campeonato."}
+function amEnd(){amU?.forEach(f=>f());amU=null;am=null}
+async function amistosa(){if(!need(amistosa))return;snd();$("amb").disabled=true;try{
+ if(!amOpen()){if(!amOk())return;const id=Math.floor(now()),v={id,t:id+18e4,n:me_.n,s:myS()};try{await net.set("amis/actual",v);ami=v}catch(e){const x=await net.get("amis/actual");if(x&&x.t>now())ami=x;else throw e}}
+ am={id:ami.id,t:ami.t,day:amDay(ami.id),sala:{},fin:{}};const me=am;
+ stage();setTrack(am.day);newRun("live");phase="lobby";$("lobby").hidden=false;$("nit").hidden=$("quit").hidden=true;
+ amU=[net.watch("amis/s/"+am.id,v=>{me.sala=v||{};lobbyList()}),net.watch("amis/f/"+am.id,v=>{me.fin=v||{};if(phase=="end"&&am==me)result()})];lobbyList();
+ await net.set("amis/s/"+am.id+"/"+myS(),{n:me_.n,c:col});if(am==me)vozOn()}
+ catch(e){if(/permission/i.test(e.code+e.message)&&!am?.sala[myS()]){me_=null;LS.set("me2",null);home();after=amistosa;$("err").textContent="Confirmá tu nombre y tu PIN para entrar.";$("login").showModal()}else if(am&&!am.sala[myS()])$("ltx").textContent="No te pudimos anotar. Volvé al inicio y entrá otra vez."}
+ if(!phase)amBtn()}
+/* cualquiera de la sala puede adelantar la largada */
+async function amGo(){if(!am)return;$("lgo").disabled=true;try{await net.set("amis/actual",{...ami,t:Math.floor(now())+12e3})}catch{}setTimeout(()=>$("lgo").disabled=false,1500)}
 async function enter(){if(!need(enter))return;const s=st();if(s!="sala"&&!(s=="corre"&&sala[myS()]))return paint();
- stage();if(T.day!=today)setTrack(today);newRun("live");phase="lobby";$("lobby").hidden=false;$("nit").hidden=true;$("quit").hidden=true;lobbyList();
- if(s=="sala"&&!sala[myS()])try{await net.set("sala/"+today+"/"+myS(),{n:me_.n,c:col})}catch(e){if(/permission/i.test(e.code+e.message)&&st()=="sala"){me_=null;LS.set("me2",null);home();after=enter;$("err").textContent="Confirmá tu nombre y tu PIN para entrar.";$("login").showModal()}else $("ltx").textContent="No te pudimos anotar. Volvé al inicio y entrá otra vez."}}
-function lobbyList(){if(phase!="lobby")return;const l=Object.entries(sala);$("ltx").textContent=l.length>1?`${l.length} anotados. No cierres esta pantalla.`:"Sos el primero. No cierres esta pantalla.";$("lls").innerHTML=l.map(([s,p])=>`<li><i style="background:${CC[+p.c]||CC[0]}"></i>${esc(p.n)}</li>`).join("")}
-function grid(){const R=k=>{let h=dnum(today);for(const c of k)h=Math.imul(h^c.charCodeAt(0),16777619);return rng(h)()},l=Object.keys(sala).sort((a,b)=>R(a)-R(b)),me=Math.max(0,l.indexOf(myS()));
- const H=l.map((s,i)=>({s,n:String(sala[s].n).slice(0,14),c:+sala[s].c||0,slot:i})).filter(h=>h.s!=myS());for(const h of H)if(!CC[h.c])h.c=0;
- newRun("live",H,me);G.un=[net.watch("pos/"+today,v=>{for(const h of G.H||[]){const p=v?.[h.s];if(p&&p.t!==h.pt&&!h.sim){h.pt=p.t;if(p.a&&p.a!==h.a){h.a=p.a;if((now()-goAt())/1e3-p.a<3&&!G.end){h.wv=.6;const d=G.z-h.z;if(d>0&&d<RNG)struck(h.n)}}h.v=+p.v||0;h.tx=+p.x||0;h.age=0;h.ez=+p.z+h.v*Math.max(0,Math.min(1.2,(now()-goAt())/1e3-p.t))}}}),net.watch("fin/"+today,v=>{for(const h of G.H||[])if(v?.[h.s])h.done=1})];
+ stage();if(T.day!=today)setTrack(today);newRun("live");phase="lobby";$("lobby").hidden=false;$("nit").hidden=true;$("quit").hidden=true;lobbyList();micUI();if(sala[myS()])vozOn();
+ if(s=="sala"&&!sala[myS()])try{await net.set("sala/"+today+"/"+myS(),{n:me_.n,c:col});if(phase=="lobby"||phase=="live")vozOn()}catch(e){if(/permission/i.test(e.code+e.message)&&st()=="sala"){me_=null;LS.set("me2",null);home();after=enter;$("err").textContent="Confirmá tu nombre y tu PIN para entrar.";$("login").showModal()}else $("ltx").textContent="No te pudimos anotar. Volvé al inicio y entrá otra vez."}}
+function lobbyList(){if(phase!="lobby")return;const l=Object.entries(rs()),A=!!am;$("lti").textContent=A?"Carrera amistosa":"Sala de largada";$("lgo").hidden=$("lwa").hidden=!A;if(A)$("lwa").href=wa(`🏎️ *Amistosa en La Diaria*\n${T.th.n}. Larga en unos minutos, ¡entren!`);$("ltx").textContent=l.length>1?`${l.length} anotados. No cierres esta pantalla.`:A?"Avisale al grupo y esperalos acá. No suma puntos.":"Sos el primero. No cierres esta pantalla.";$("lls").innerHTML=l.map(([s,p])=>`<li><i style="background:${CC[+p.c]||CC[0]}"></i>${esc(p.n)}</li>`).join("")}
+function grid(){const R=k=>{let h=dnum(rd());for(const c of k)h=Math.imul(h^c.charCodeAt(0),16777619);return rng(h)()},l=Object.keys(rs()).sort((a,b)=>R(a)-R(b)),me=Math.max(0,l.indexOf(myS()));
+ const H=l.map((s,i)=>({s,n:String(rs()[s].n).slice(0,14),c:+rs()[s].c||0,slot:i})).filter(h=>h.s!=myS());for(const h of H)if(!CC[h.c])h.c=0;
+ newRun("live",H,me);G.un=[net.watch(at("pos"),v=>{for(const h of G.H||[]){const p=v?.[h.s];if(p&&p.t!==h.pt&&!h.sim){h.pt=p.t;if(p.a&&p.a!==h.a){h.a=p.a;if((now()-goAt())/1e3-p.a<3&&!G.end){h.wv=.6;const d=G.z-h.z;if(d>0&&d<RNG)struck(h.n)}}h.v=+p.v||0;h.tx=+p.x||0;h.age=0;h.ez=+p.z+h.v*Math.max(0,Math.min(1.2,(now()-goAt())/1e3-p.t))}}}),net.watch(at("fin"),v=>{for(const h of G.H||[])if(v?.[h.s])h.done=1})];
  if(simT0)simFriends(H);
- if(now()>goAt()+1500)net.get("pos/"+today+"/"+myS()).then(p=>{if(p&&!G.end&&p.z>G.z){G.z=G.pz=+p.z+0}});
+ if(now()>goAt()+1500)net.get(at("pos")+"/"+myS()).then(p=>{if(p&&!G.end&&p.z>G.z){G.z=G.pz=+p.z+0}});
  steer();$("lobby").hidden=true;$("nit").hidden=$("quit").hidden=false;$("lights").hidden=false;$("lights").className="hud";phase="live";ui()}
 function endSim(){if(simT0){simT0=0;for(const k of["fin/","pos/","sala/"])net.set(k+today,null)}}
 function leaveLive(){G.un?.forEach(f=>f());G.un=null;clearInterval(simI)}
@@ -408,16 +433,16 @@ function tap(d){if(phase=="count"||phase=="live"&&G.step==0){if(!react)react=(ph
  if(phase!="run"&&phase!="live"||G.end)return;if(!react&&G.step<40){react=G.step/60;launch()}}
 const hold=new Map,steer=()=>{const v=[...hold.values()];if(!G.auto)G.hd=v.length?v.at(-1):0},letgo=()=>{hold.clear();steer()};
 function launch(){if(react<0){G.hold=.7}else if(react<.28){G.nt=1.9;show("¡Largada perfecta!",1100)}else if(react<.55){G.nt=.9;show("Buena largada",900)}}
-function ui(){$("nit").lastChild.textContent=G.nit|0;$("nit").style.opacity=G.nit>=1?1:.6;$("mute").textContent=mute?"Sin sonido":"Sonido";$("mute").style.right=($("quit").hidden?12:$("quit").offsetWidth+22)+"px"}
+function ui(){$("nit").lastChild.textContent=G.nit|0;$("nit").style.opacity=G.nit>=1?1:.6;$("mute").classList.toggle("off",mute)}
 function nitro(){if((phase=="run"||phase=="live")&&G.step>30&&G.nit>=1&&G.nt<=0&&!G.end){fire();beep(240,.5,"sawtooth",.07);ui()}else if(G.step<=30)tap(0)}
 async function finish(){phase="end";engine(false);[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.25),i*130));$("hT").textContent=fmt(G.ms);$("nit").hidden=$("quit").hidden=true;$("hM").textContent=$("hG").innerHTML="";ui();
- if(G.mode=="live"){const f={n:me_.n,ms:G.ms};sendPos(true);const put=async()=>{try{await net.set("fin/"+today+"/"+myS(),f)}catch(e){if(/permission/i.test(e.code+e.message))return;setTimeout(put,3000)}};put();if(net.live)net.set("mes/"+today.slice(0,7)+"/"+today.slice(8)+"/"+myS(),f).catch(()=>{});else if(!simT0)net.set("mes/"+today.slice(0,7)+"/"+today.slice(8)+"/"+myS(),f)}
+ if(G.mode=="live"){const f={n:me_.n,ms:G.ms};sendPos(true);const F=at("fin")+"/"+myS();const put=async()=>{try{await net.set(F,f)}catch(e){if(/permission/i.test(e.code+e.message))return;setTimeout(put,3000)}};put();if(am);else if(net.live)net.set("mes/"+today.slice(0,7)+"/"+today.slice(8)+"/"+myS(),f).catch(()=>{});else if(!simT0)net.set("mes/"+today.slice(0,7)+"/"+today.slice(8)+"/"+myS(),f)}
  result();setTimeout(()=>{if(phase=="end")$("res").hidden=false},700)}
-function result(){const lv=G.mode=="live";$("rt").textContent=fmt(G.ms);$("rwa").hidden=!lv;$("again").hidden=lv;$("again").textContent="Practicar otra vez";
+function result(){const lv=G.mode=="live";$("rt").textContent=fmt(G.ms);$("rwa").hidden=!lv;$("again").hidden=lv&&!am;$("again").textContent=am?"Correr otra":"Practicar otra vez";
  if(!lv){$("rl").textContent=`Práctica. Terminaste ${G.fin}° de ${G.of}`;$("rp").textContent="No suma puntos.";$("rk").innerHTML=$("pod").innerHTML="";return}
- const l=dayRank(today),k=l.find(r=>r.s==myS()),f=G.H.filter(h=>!fins[today]?.[h.s]&&solid(h));$("rl").textContent=k?(k.pos==1?"¡Ganaste la fecha!":`Terminaste ${k.pos}°`):"Guardando tu tiempo…";$("rp").textContent=k?`Sumás ${pl(k.pts,"punto","puntos")}.${f.length?" Falta que lleguen "+f.map(h=>h.n).join(", ")+".":""}${simT0?" Es una simulación, no cuenta para el campeonato.":""}`:"";$("rk").innerHTML=rankHTML(l);const C=x=>x.s==myS()?col:G.H.find(h=>h.s==x.s)?.c??0;$("pod").innerHTML=l.length>1?[1,0,2].map(i=>l[i]?`<div><i style="background-image:url(${cache["p"+C(l[i])+"a_"+T.th.l]?SP[C(l[i])==col?"pa":"c"+C(l[i])].m[0].src:""})"></i>${esc(l[i].n)}<b style="height:${[62,46,34][i]}px;background:${["#ffd21f","#cfd3d8","#d99a66"][i]}">${i+1}</b></div>`:"<div></div>").join(""):"";$("rwa").href=wa(dayMsg())}
+ const l=rank(rf()),k=l.find(r=>r.s==myS()),f=G.H.filter(h=>!rf()[h.s]&&solid(h));$("rl").textContent=k?(k.pos==1?(am?"¡Ganaste la amistosa!":"¡Ganaste la fecha!"):`Terminaste ${k.pos}°`):"Guardando tu tiempo…";$("rp").textContent=k?`${am?"Amistosa, no suma puntos.":`Sumás ${pl(k.pts,"punto","puntos")}.`}${f.length?" Falta que lleguen "+f.map(h=>h.n).join(", ")+".":""}${simT0?" Es una simulación, no cuenta para el campeonato.":""}`:"";$("rk").innerHTML=rankHTML(l,!!am);const C=x=>x.s==myS()?col:G.H.find(h=>h.s==x.s)?.c??0;$("pod").innerHTML=l.length>1?[1,0,2].map(i=>l[i]?`<div><i style="background-image:url(${cache["p"+C(l[i])+"a_"+T.th.l]?SP[C(l[i])==col?"pa":"c"+C(l[i])].m[0].src:""})"></i>${esc(l[i].n)}<b style="height:${[62,46,34][i]}px;background:${["#ffd21f","#cfd3d8","#d99a66"][i]}">${i+1}</b></div>`:"<div></div>").join(""):"";$("rwa").href=wa(am?`🏎️ *Amistosa en La Diaria*\n${T.th.n}\n`+l.map(r=>`${r.pos}° ${r.n} ${fmt(r.ms)}`).join("\n"):dayMsg())}
 function pausar(){if(phase!="run"&&phase!="count"&&phase!="live")return;const lv=phase=="live";$("pt").textContent=lv?"¿Abandonar la carrera?":"Práctica en pausa";$("pp").textContent=lv?"La carrera en vivo no se frena. Si te vas, podés volver a entrar mientras dure.":"";$("pause").hidden=false;if(!lv){phase="pause";engine(false)}}
-function sendPos(f){const t=performance.now();if(!f&&t-lastTx<140)return;lastTx=t;net.set("pos/"+today+"/"+myS(),{z:Math.round(G.z),x:+LX[G.ln].toFixed(2),v:Math.round(G.v),t:+((now()-goAt())/1e3).toFixed(2),...(G.atk?{a:G.atk}:{})}).catch(()=>{})}
+function sendPos(f){const t=performance.now();if(!f&&t-lastTx<140)return;lastTx=t;net.set(at("pos")+"/"+myS(),{z:Math.round(G.z),x:+LX[G.ln].toFixed(2),v:Math.round(G.v),t:+((now()-goAt())/1e3).toFixed(2),...(G.atk?{a:G.atk}:{})}).catch(()=>{})}
 /* amigos simulados, solo en modo prueba */
 let simI;function simulate(){if(!need(simulate))return;leaveLive();simT0=now()+9000;const n=["Amigo 1","Amigo 2","Amigo 3","Amigo 4"];net.set("fin/"+today,null);net.set("pos/"+today,null);net.set("sala/"+today,Object.fromEntries(n.map((x,i)=>[slug(x),{n:x,c:(col+1+i)%7}])));enter()}
 function simFriends(H){for(const h of H){h.sim=1;h.q=1.0+Math.random()*.028;h.r=Math.random()*9;h.z=h.ez=slotZ(h.slot);h.age=0}clearInterval(simI);simI=setInterval(()=>{const t=(now()-goAt())/1e3;if(phase=="")return clearInterval(simI);for(const h of H){h.age=0;if(t<0||h.done)continue;if(t>8&&Math.random()<.004){h.wv=.6;const d=G.z-h.z;if(d>0&&d<RNG)struck(h.n)}h.v=VMAX*h.q*bend(h.z)*(h.slow>0?.68:1)*(1-Math.exp(-t/1.9))*(1+.02*Math.sin(t*.4+h.r)+((t+h.r*3)%15<1.8?.17:0));if(Math.random()<.07){const l=best(h.z,h.x,h.ln,h);h.ln=l;h.tx=LX[l]}if(h.z>=FIN*SL){h.done=1;net.set("fin/"+today+"/"+h.s,{n:h.n,ms:Math.round(t*1e3)})}}},100)}
@@ -439,7 +464,7 @@ function frame(t){requestAnimationFrame(frame);const dt=Math.min(.1,(t-lt)/1000|
  if(phase=="run"||phase=="live"){$("hT").textContent=fmt(G.step*1000/60);engine(true)}
  $("hQ").innerHTML=phase=="lobby"||!G.step?"":(G.fin||G.pos)+"°<small> de "+(G.of||NR+1)+" · Vuelta "+Math.max(1,Math.min(LAPS,Math.ceil((G.z/SL-S0)/LN)))+"/"+LAPS+"</small>";$("hR").style.opacity=G.slip>.5?1:0;$("nit").style.setProperty("--c",(G.nit>=3?100:G.nit%1*100)+"%");if($("nit").lastChild.textContent!=(G.nit|0))ui();
  if(phase=="lobby"||G.end||!G.step){if(G.bk!=1){G.bk=1;$("hL").innerHTML=$("hV").innerHTML=""}}else if((G.bt=(G.bt||0)+dt)>.25||G.bk!=2){G.bt=0;G.bk=2;board()}
- $("hS").firstChild.textContent=Math.round(G.v/VMAX*255);$("hP").firstChild.style.width=Math.max(0,Math.min(100,(G.z/SL-S0)/N*100))+"%";const kk=G.end?"":(G.ghost>0?`<span style="background:${PERK[5][2]}">Fantasma ${Math.ceil(G.ghost)}</span>`:"")+(G.slow>0?`<span style="background:#a01464">Frenado</span>`:"")+KEEP.filter(i=>G.pk[i]).map(i=>`<span style="background:${PERK[i][2]}">${i==2?"Rebufo":i==4?"Nitro largo":PERK[i][0]}${G.pk[i]>1?" ×"+G.pk[i]:""}</span>`).join("");if(G.kk!==kk){G.kk=kk;$("hK").innerHTML=kk}
+ $("hS").firstChild.textContent=Math.round(G.v/VMAX*310);$("hP").firstChild.style.width=Math.max(0,Math.min(100,(G.z/SL-S0)/N*100))+"%";const kk=G.end?"":(G.ghost>0?`<span style="background:${PERK[5][2]}">Fantasma ${Math.ceil(G.ghost)}</span>`:"")+(G.slow>0?`<span style="background:#a01464">Frenado</span>`:"")+KEEP.filter(i=>G.pk[i]).map(i=>`<span style="background:${PERK[i][2]}">${i==2?"Rebufo":i==4?"Nitro largo":PERK[i][0]}${G.pk[i]>1?" ×"+G.pk[i]:""}</span>`).join("");if(G.kk!==kk){G.kk=kk;$("hK").innerHTML=kk}
  const gt=T.gates[G.gi],near=gt&&!G.end&&gt.z-G.z<48000&&G.step>0,key=near?G.gi+"-"+G.ln:"";if(G.gk!=key){G.gk=key;$("hG").innerHTML=near?gt.o.map((p,i)=>`<span class="${i==G.ln?"on":""}" style="background:${PERK[p][2]}">${PERK[p][0]}<br>${PERK[p][1]}</span>`).join(""):""}
  let c=0;if(G.step>0&&!G.end)for(let q=4;q<34;q+=3){const w=T.seg[Math.min((G.z/SL|0)+q,T.seg.length-1)].c;if(Math.abs(w)>Math.abs(c))c=w}const H_=$("hC"),on=Math.abs(c)>3;H_.style.opacity=on?.9:0;if(on){H_.textContent=c>0?"»":"«";H_.style.left=c>0?"auto":"18px";H_.style.right=c>0?"18px":"auto"}}
 
@@ -451,8 +476,28 @@ function board(){const g=G,mine={me:1,n:me_?.n||"Vos",z:g.z,c:col},cs=g.H.length
  const at=z=>MP[Math.floor(((z/SL-S0)%LN+LN)%LN/6)%MP.length],dot=(c,r,w)=>{const p=at(c.z);return`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="${cc(c)}" stroke="#fff" stroke-width="${w}"/>`},pts=MP.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" "),e=MP[0];
  $("hV").innerHTML=`<polygon points="${pts}" fill="none" stroke="#1b1512" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><polygon points="${pts}" fill="none" stroke="#fff" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>${T.gates.slice(0,2).map(q=>{const p=at(q.z);return`<rect x="${p[0]-3}" y="${p[1]-3}" width="6" height="6" fill="#ffd21f" stroke="#1b1512"/>`}).join("")}<rect x="${e[0]-4}" y="${e[1]-4}" width="8" height="8" fill="#1b1512" stroke="#fff" stroke-width="1.5"/>${[...l].reverse().filter(c=>!c.me).map(c=>dot(c,3.2,1)).join("")}${dot(mine,5.5,2)}`}
 
+/* ---------- voz ---------- */
+/* Audio directo entre celulares; Firebase solo los presenta. Todos escuchan; habla quien activa el micrófono. */
+let vz=null,mics=null;
+function vozOn(){if(!net.live||!self.RTCPeerConnection||vz)return;const k=(am?"a"+am.id:"d"+today),me=myS(),v=vz={k,me,sid:Math.random().toString(36).slice(2,10),P:{},un:[],ids:{}};
+ const base="voz/"+k,send=(to,o)=>net.set(`${base}/m/${to}/${me}`,o).catch(()=>{});
+ const peer=(o,sid)=>{v.P[o]?.close();const c=new RTCPeerConnection({iceServers:[{urls:["stun:stun.l.google.com:19302","stun:stun1.l.google.com:19302"]}]}),a=new Audio();a.autoplay=true;a.setAttribute("playsinline","");c.ontrack=e=>{a.srcObject=e.streams[0]||new MediaStream([e.track]);a.play().catch(()=>{})};const x={c,a,sid,close(){c.close();a.srcObject=null}};v.P[o]=x;return x};
+ const ice=c=>c.iceGatheringState=="complete"?0:new Promise(y=>{const t=setTimeout(y,2500);c.addEventListener("icegatheringstatechange",()=>{if(c.iceGatheringState=="complete"){clearTimeout(t);y()}})});
+ const track=()=>mics?.getAudioTracks()[0]||null;
+ const offer=async(o,sid)=>{const x=peer(o,sid);x.tx=x.c.addTransceiver("audio",{direction:"sendrecv"});if(track())await x.tx.sender.replaceTrack(track());await x.c.setLocalDescription(await x.c.createOffer());await ice(x.c);if(v.P[o]==x&&vz==v)send(o,{k:"o",s:v.sid,r:sid,d:x.c.localDescription.sdp})};
+ const got=async(o,m)=>{if(!m||m.r!=v.sid)return;if(m.k=="a"){const x=v.P[o];if(x&&x.sid==m.s&&x.c.signalingState=="have-local-offer")await x.c.setRemoteDescription({type:"answer",sdp:m.d})}
+  else if(m.k=="o"&&v.P[o]?.of!=m.d){const x=peer(o,m.s);x.of=m.d;await x.c.setRemoteDescription({type:"offer",sdp:m.d});x.tx=x.c.getTransceivers()[0];x.tx.direction="sendrecv";if(track())await x.tx.sender.replaceTrack(track());await x.c.setLocalDescription(await x.c.createAnswer());await ice(x.c);if(v.P[o]==x&&vz==v)send(o,{k:"a",s:v.sid,r:m.s,d:x.c.localDescription.sdp})}};
+ net.set(`${base}/on/${me}`,v.sid).then(()=>{if(vz!=v)return;v.un=[net.watch(base+"/on",L=>{for(const o in L||{})if(o!=me&&v.ids[o]!=L[o]){v.ids[o]=L[o];if(me<o)offer(o,L[o]).catch(()=>{})}for(const o in v.P)if(!L?.[o]){v.P[o].close();delete v.P[o];delete v.ids[o]}}),net.watch(`${base}/m/${me}`,M=>{for(const o in M||{})got(o,M[o]).catch(()=>{})})]}).catch(()=>{});micUI()}
+function vozOff(){const v=vz;if(!v)return;vz=null;v.un.forEach(f=>f());for(const o in v.P)v.P[o].close();net.set(`voz/${v.k}/on/${v.me}`,null).catch(()=>{});mics?.getTracks().forEach(t=>t.stop());mics=null;micUI()}
+async function micTap(){if(!vz)return;if(mics){for(const o in vz.P)vz.P[o].tx?.sender.replaceTrack(null);mics.getTracks().forEach(t=>t.stop());mics=null}
+ else try{try{if(navigator.audioSession)navigator.audioSession.type="play-and-record"}catch{}mics=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});const t=mics.getAudioTracks()[0];if(!vz){mics.getTracks().forEach(t=>t.stop());mics=null}else for(const o in vz.P)vz.P[o].tx?.sender.replaceTrack(t)}catch{mics=null;const m="Sin permiso para el micrófono. Activalo en los ajustes del navegador.";phase=="lobby"?$("ltx").textContent=m:show("Micrófono sin permiso",1800)}
+ micUI();snd()}
+function micUI(){const o=!!mics;$("mic").hidden=!vz;$("mic").classList.toggle("off",!o);$("mic").setAttribute("aria-pressed",o);$("lmic").hidden=!vz;$("lmic").textContent=o?"Apagar micrófono":"Activar micrófono";$("lmic").className=o?"red":"";if(out)out.gain.setTargetAtTime(o?.4:1,ac.currentTime,.1)}
+const vozPlay=()=>{for(const o in vz?.P)vz.P[o].a.play().catch(()=>{})};
+
 /* ---------- controles ---------- */
-for(const n of["touchend","click","keydown"])addEventListener(n,()=>{if(!$("race").hidden||$("login").open)snd()},{passive:true,capture:true});
+$("mic").onclick=$("lmic").onclick=micTap;addEventListener("pagehide",()=>vozOff());
+for(const n of["touchend","click","keydown"])addEventListener(n,()=>{if(!$("race").hidden||$("login").open){snd();vozPlay()}},{passive:true,capture:true});
 $("race").addEventListener("pointerdown",e=>{if(e.target.closest("button,a,.sheet"))return;e.preventDefault();const d=e.clientX<innerWidth/2?-1:1;hold.set(e.pointerId,d);steer();tap(d)});
 $("race").addEventListener("pointermove",e=>{if(hold.has(e.pointerId)){const d=e.clientX<innerWidth/2?-1:1;if(hold.get(e.pointerId)!=d){hold.set(e.pointerId,d);steer()}}});
 for(const n of["pointerup","pointercancel"])addEventListener(n,e=>{if(hold.delete(e.pointerId))steer()});
@@ -462,7 +507,7 @@ $("nit").addEventListener("pointerdown",e=>{e.preventDefault();nitro()});
 addEventListener("keydown",e=>{if($("race").hidden||e.repeat||e.target.closest("input"))return;const d=KD[e.key];if(d){e.preventDefault();hold.set(e.key,d);steer();tap(d)}else if(e.key==" "&&!e.target.closest("button:not(#nit)")){e.preventDefault();nitro()}else if(e.key=="Escape")pausar()});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){letgo();if(phase!="live")pausar();engine(false);hush?.pause()}else if(lock||phase=="live"||phase=="lobby")wake(true)});
 const day_=()=>{const d=dayOf(now());if(d!=today&&!phase){const m=today.slice(0,7);today=d;if(mon==m){mon=d.slice(0,7);watchMonth()}watchDay();home()}};
-$("run").onclick=()=>$("run").textContent=="Entrar"?enter():practice();$("prac").onclick=practice;$("sim").onclick=simulate;$("again").onclick=practice;
+$("run").onclick=()=>$("run").textContent=="Entrar"?enter():practice();$("prac").onclick=practice;$("sim").onclick=simulate;$("again").onclick=()=>{if(am){leaveLive();home();amistosa()}else practice()};$("amb").onclick=amistosa;$("lgo").onclick=amGo;
 $("home").onclick=()=>{leaveLive();endSim();home()};$("lout").onclick=()=>{endSim();home()};$("quit").onclick=pausar;
 $("cont").onclick=()=>{$("pause").hidden=true;if(phase=="pause"){$("lights").hidden=false;$("lights").className="hud";cnt=0;phase="count"}};$("leave").onclick=()=>{leaveLive();endSim();home()};
 $("mute").onclick=()=>{mute=!mute;LS.set("mute",mute);if(mute){engine(false);hush?.pause()}else snd();ui()};
@@ -472,8 +517,8 @@ $("lno").onclick=()=>$("login").close();
 $("lf").onsubmit=async e=>{e.preventDefault();const n=$("nm").value.trim().replace(/\s+/g," "),p=$("pin").value;if(!/^[\p{L}\p{N} .\-]{2,14}$/u.test(n)||!slug(n))return $("err").textContent="El nombre va con letras o números, de 2 a 14.";if(!/^\d{4}$/.test(p))return $("err").textContent="El PIN son 4 números.";
  $("lok").disabled=true;$("err").textContent="";try{me_={n:await net.login(n,p)};LS.set("me2",me_);$("pin").value="";$("login").close();paint();after?.()}catch(x){$("err").textContent=x.srv?x.message:"No hay conexión. Probá de nuevo."}$("lok").disabled=false};
 new ResizeObserver(size).observe(cv);home();requestAnimationFrame(frame);
-setInterval(()=>{if(!phase){day_();clock()}$("call").hidden=!(phase&&G.mode=="prac"&&st()=="sala"&&net.live&&!(me_&&sala[myS()]))},1000);
-$("call").onclick=()=>{$("call").hidden=true;home();enter()};
-const boot=async()=>{try{await net.init();ok=true;watchDay();watchMonth();net.watch("config/min",v=>{if(v>=0&&v<1430&&v!==null){MIN=+v;paint()}})}catch{setTimeout(boot,5000)}paint()};boot();
+setInterval(()=>{if(!phase){day_();clock()}const c1=st()=="sala"&&!sala[myS()],c2=amOpen();$("call").hidden=!(phase&&G.mode=="prac"&&net.live&&(c1||c2));$("call").textContent=c1?"La sala está abierta. ¡Entrá a correr!":`${ami?.n} abrió una amistosa. ¡Sumate!`;CA=c1?enter:amistosa},1000);let CA=enter;
+$("call").onclick=()=>{$("call").hidden=true;home();CA()};
+const boot=async()=>{try{await net.init();ok=true;watchDay();watchMonth();net.watch("amis/actual",v=>{ami=v;if(am&&v&&v.id==am.id&&phase=="lobby")am.t=v.t;if(!phase)amBtn()});net.watch("config/min",v=>{if(v>=0&&v<1430&&v!==null){MIN=+v;paint()}})}catch{setTimeout(boot,5000)}paint()};boot();
 
 }</script></body></html>
