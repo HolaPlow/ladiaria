@@ -122,7 +122,7 @@ void main(){vec4 c=texture2D(map,u);if(c.a<.55||(u.y<.32&&c.a<.97&&max(c.r,max(c
   /* carteles de frenada */
   T.frenadas.forEach(i=>{for(const d of[150,100,50]){const s=(i-d/dm+N*4)%N,p=panel(1.5,1.9,96,(g,w,h)=>{g.fillStyle="#f4f2ec";g.fillRect(0,0,w,h);g.fillStyle="#c01712";for(let q=0;q<d/50;q++){g.save();g.translate(0,h*.66+q*13);g.fillRect(6,0,w-12,8);g.restore()}letra(g,d,w/2,h*.34,48,"#16130f","900")});for(const q of[-1,1]){const m=q>0?p:p.clone();pone(m,s,9.3*q);m.position.y+=1.7}}});
   T_=T;texP={};cY=null}
- let cv_=false,VW=1,VH=1,portales=[],T_=null,texP={},cY=null,fov=60,temb=0,ck=0,op_=0;
+ let emp_=0,cv_=false,VW=1,VH=1,portales=[],T_=null,texP={},cY=null,fov=60,temb=0,ck=0,op_=0;
  const texPerk=(P_)=>texP[P_[0]]||=lienzo(384,132,(g,w,h)=>{g.fillStyle=P_[2];g.fillRect(0,0,w,h);g.strokeStyle="#fff";g.lineWidth=7;g.strokeRect(4,4,w-8,h-8);letra(g,P_[0],w/2,50,56,"#fff","900");letra(g,P_[1],w/2,100,33,"#fff","700")});
  const ang=(a,b)=>{let d=(b-a)%(2*Math.PI);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;return d};
  /* ---- humo y marcas de goma ---- */
@@ -172,7 +172,7 @@ void main(){vec4 c=texture2D(map,u);if(c.a<.55||(u.y<.32&&c.a<.97&&max(c.r,max(c
   /* portales */
   portales.forEach((p,q)=>{const vu=Math.min(op.laps-1,Math.max(0,Math.ceil((yo.z/T_.SL-T_.gates[q].z/T_.SL)/GE.n)));if(p.v!=vu){p.v=vu;T_.gates[vu*2+q].o.forEach((k,i)=>{const P_=op.perk[k];p.ls[i].c.material.map=texPerk(P_);p.ls[i].v.material.color.set(P_[2])})}});
   /* cámara de persecución: gira con la curva, con un poco de retraso */
-  const v=yo.v/T_.VMAX,s=yo.z/T_.SL,ad=en(s+1+v*4,0,{}),cp=me.g.position;if(cY===null)cY=ad.h;cY+=ang(cY,ad.h)*Math.min(1,dt*6);const port_=cam.aspect<.8,gi=op.demo?Math.sin(op.t*.21)*.95+.35:0,di=op.demo?7.6:(port_?7.4:6.6)+v*.9+(yo.nitro?.4:0)+(yo.drs?.4:0),al=op.demo?1.75:(port_?2.8:2.15)-v*v*.35,h=cY+gi;
+  emp_+=((yo.nitro?.4:0)+(yo.drs?.3:0)-emp_)*Math.min(1,dt*3.5);const v=yo.v/T_.VMAX,s=yo.z/T_.SL,ad=en(s+1+v*4,0,{}),cp=me.g.position;if(cY===null)cY=ad.h;cY+=ang(cY,ad.h)*Math.min(1,dt*6);const port_=cam.aspect<.8,gi=op.demo?Math.sin(op.t*.21)*.95+.35:0,di=op.demo?7.6:(port_?7.4:6.6)+v*.9+emp_,al=op.demo?1.75:(port_?2.8:2.15)-v*v*.35,h=cY+gi;
   fuma(dt);if(sucio){mg_.attributes.position.needsUpdate=mg_.attributes.color.needsUpdate=true;sucio=0}temb=(yo.nitro||yo.drs?.008:v>.85?.005:0)+(me.pia?.024:0)+(yo.roce?.01:0);const tx=(Math.random()-.5)*temb,ty=(Math.random()-.5)*temb;cam.position.set(cp.x-Math.sin(h)*di+tx,cp.y+al+ty,cp.z+Math.cos(h)*di);const mi=op.demo?0:9;cam.up.set(0,1,0);cam.lookAt(cp.x+Math.sin(h)*mi,cp.y+(op.demo?.75:port_?.25:.7),cp.z-Math.cos(h)*mi);
   ck+=((op.demo?0:P_k(s)*(yo.v*U)**2/34)-ck)*Math.min(1,dt*4);if(!op.tv&&!op.cine)cam.rotateZ(-ck*.035);
   /* sala: cámara de televisión recorriendo la grilla. La imagen se sube para que el cartel de abajo no tape los autos */
