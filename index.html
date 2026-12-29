@@ -88,13 +88,13 @@ ul{padding-left:20px;margin:8px 0}
   <li>Son tres vueltas al circuito, unos dos minutos.</li><li><b>Curvas:</b> como en la F1: el auto llega a fondo y frena fuerte solo. En una horquilla baja de 310 a unos 85 km/h. Por adentro de la curva se va más rápido y la flecha te avisa la que viene.</li>
   <li><b>Lluvia:</b> algunos días llueve, igual para todos. Todos andan más lento, hay que frenar bastante antes, el auto patina y tarda más en responder. Movete con anticipación.</li>
   <li><b>Contacto:</b> podés moverte siempre, aunque tengas un auto al lado. Si lo tocás, se rozan y no se rompe nada. Si vas adelante y te le tirás, el de atrás tiene que frenar: así se bloquea.</li>
-  <li><b>Batería:</b> se carga sola cuando frenás. Tocá el botón para usarla en las rectas y tocalo de nuevo para guardar lo que queda.</li>
+  <li><b>Batería:</b> se carga sola cuando frenás. No alcanza para toda la vuelta: elegí dónde gastarla. Tocá el botón para usarla en las rectas y tocalo de nuevo para guardar lo que queda.</li>
   <li><b>DRS:</b> hay dos zonas por vuelta, marcadas en verde. Si llegás a menos de 1 segundo del auto de adelante, el botón se pone verde: tocalo y se abre el alerón. Se cierra solo al frenar. El que va primero no lo tiene.</li>
   <li><b>Rebufo:</b> pegado atrás de otro auto vas más rápido.</li>
   <li><b>Portales:</b> hay dos por vuelta. Cada carril da una mejora distinta y se van sumando: elegí por cuál pasar.</li>
   <li><b>Onda:</b> frena a los que tenés adelante. El <b>Escudo</b> te salva de una.</li>
   <li><b>Autos de la compu:</b> si son 2 o 3, se completa la grilla hasta 4. De 4 en adelante corren solo ustedes. No suman puntos.</li>
-  <li><b>Pasar a un rival</b> te da 12 de batería. Abajo de tu auto, una flecha marca por dónde viene el de atrás.</li>
+  <li><b>Pasar a un rival</b> te da 6 de batería. Abajo de tu auto, una flecha marca por dónde viene el de atrás.</li>
   <li><b>Voz:</b> desde la sala se escuchan entre todos. Tocá el micrófono para hablar y otra vez para callarte. Con auriculares anda mucho mejor.</li>
   <li>En la compu: mantené la flecha para moverte y usá espacio para la largada, la batería y el DRS.</li>
   <li>Puntos por puesto entre los amigos: 25, 18, 15, 12, 10, 8, 6, 4, 2 y 1. Del décimo para abajo, llegar a la meta siempre suma 1.</li></ul></section>
@@ -230,7 +230,7 @@ const TH=[
 {n:"Camino de los Siete Lagos",l:"day",f:"#c3d3e0",g:"#526f2a",o:["pino","pino","rocag","pino"]},
 {n:"Ruta 11, a la costa",l:"day",f:"#d3e4ea",g:"#dcc598",o:["sombri","palma","sombri"]}];
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const SL=200,VMAX=12000,LAPS=3,LN=1860,N=LAPS*LN,LX=[-.64,0,.64],S0=46,FIN=S0+N,NR=11,A0=1.155,A1=.07,NAMES=["el Pelado","Cacho","Beto","el Flaco","Pocho","Lalo","el Colo","Rulo","Toto","Quique","el Tano"];
+const SL=200,VMAX=12000,LAPS=3,LN=1860,N=LAPS*LN,LX=[-.64,0,.64],S0=46,FIN=S0+N,NR=11,A0=1.135,A1=.07,NAMES=["el Pelado","Cacho","Beto","el Flaco","Pocho","Lalo","el Colo","Rulo","Toto","Quique","el Tano"];
 const U=.0065,FREN=50/U;/* metros por unidad; frenada de 5 g */
 const PERK=[["Motor","+ velocidad","#c4140f"],["Carga","completa","#a8780a"],["Súper","rebufo","#1347b8"],["Curvero","frena menos","#128a43"],["Batería","larga","#c2570a"],["Turbo","3 segundos","#5c1fa3"],["Recarga","rápida","#0f7d8c"],["Onda","frena rivales","#a01464"],["Escudo","aguanta 1 onda","#41505e"]],KEEP=[0,2,3,4,6,8],RNG=15000;
 /* Circuito cerrado: un polígono al azar con las puntas redondeadas según el tipo de curva. Medidas en metros. */
@@ -370,9 +370,9 @@ function step(dt){const g=G;g.lean??=0;g.sx??=g.x;g.pz=g.z;g.px=g.x;const seg=se
  if(g.auto){if(g.hab&&!g.drs)abrir();if(!g.on&&g.bat>32&&bend(g.z+2400)>.99&&g.v>VMAX*.4&&g.step>200)g.on=1;else if(g.on&&!nf)g.on=0}
  if(g.on&&(g.bat<=0||g.end)){g.on=0;g.bat=Math.max(0,g.bat)}
  volante(g,dt);g.sx+=(g.x-g.sx)*Math.min(1,dt*7);const cur=Math.abs(seg.c)>3.4?Math.sign(seg.c):0;g.st+=((Math.abs(g.lean)>.3?g.lean:cur*.75)-g.st)*Math.min(1,dt*10);
- const s=g.v/VMAX,[c,d]=delante(),sl=c&&d<5200&&!g.end;g.slip+=((sl&&s>.5?1:0)-g.slip)*Math.min(1,dt*5);const sr=1+g.pk[2]*.8,usa=(g.on&&g.v<=VMAX*bend(g.z)*1.3)||g.nt>0;if(g.on&&nf)g.bat-=dt*27/(1+.35*g.pk[4]);
+ const s=g.v/VMAX,[c,d]=delante(),sl=c&&d<5200&&!g.end;g.slip+=((sl&&s>.5?1:0)-g.slip)*Math.min(1,dt*5);const sr=1+g.pk[2]*.8,usa=(g.on&&g.v<=VMAX*bend(g.z)*1.3)||g.nt>0;if(g.on&&nf)g.bat-=dt*35/(1+.35*g.pk[4]);
  const top=VMAX*T.vm*(1+(nf?(usa?.13:0)+(g.drs?.1:0):0)+.035*sr*g.slip+g.pk[0]*.014+inner(g.x,g.z))*bend(g.z,Math.max(.6,1-g.pk[3]*.14))*(g.slow>0?.68:1),ps=pasto(g.x);if(g.slow>0)g.slow-=dt;
- if(g.hold>0){g.hold-=dt;if(real&&g.hold<=0&&!react){react=9;lar("");g.af=.55;g.ar=1.2;show("Te dormiste en la largada",1500)}}else if(g.end&&g.v>top*.62)g.v-=VMAX*.3*dt;else if(ps>0&&g.v>top*(1-.5*ps))g.v-=Math.min(g.v-top*(1-.5*ps),(g.v>top?FREN*1.15:VMAX*(.25+.45*ps))*dt);else if(g.v<top*(g.end?.6:1))g.v=Math.min(top,g.v+(g.ar>0?g.af:1)*T.am*(1-.45*ps)*VMAX*((usa?.62:.36*(1.16-Math.min(1.08,s)))+(g.drs?.12:0))*dt);else{if(!g.end)g.bat=Math.min(100,g.bat+dt*22*(1+.35*g.pk[6])*Math.min(1,(g.v-top)/300));g.v-=Math.min(g.v-top,(nf&&bend(g.z+500)>.985?VMAX*.13:FREN*(g.v>top*1.04?1.4:1.15))*dt)}g.fb=bend(g.z+300)<bend(g.z)-.006||g.v>top*1.015&&bend(g.z)<.97?.16:(g.fb||0)-dt;g.brk=g.fb>0;
+ if(g.hold>0){g.hold-=dt;if(real&&g.hold<=0&&!react){react=9;lar("");g.af=.55;g.ar=1.2;show("Te dormiste en la largada",1500)}}else if(g.end&&g.v>top*.62)g.v-=VMAX*.3*dt;else if(ps>0&&g.v>top*(1-.5*ps))g.v-=Math.min(g.v-top*(1-.5*ps),(g.v>top?FREN*1.15:VMAX*(.25+.45*ps))*dt);else if(g.v<top*(g.end?.6:1))g.v=Math.min(top,g.v+(g.ar>0?g.af:1)*T.am*(1-.45*ps)*VMAX*((usa?.62:.36*(1.16-Math.min(1.08,s)))+(g.drs?.12:0))*dt);else{if(!g.end)g.bat=Math.min(100,g.bat+dt*20*(1+.35*g.pk[6])*Math.min(1,(g.v-top)/300));g.v-=Math.min(g.v-top,(nf&&bend(g.z+500)>.985?VMAX*.13:FREN*(g.v>top*1.04?1.4:1.15))*dt)}g.fb=bend(g.z+300)<bend(g.z)-.006||g.v>top*1.015&&bend(g.z)<.97?.16:(g.fb||0)-dt;g.brk=g.fb>0;
  g.v=Math.max(0,Math.min(g.v,VMAX*1.35));if(g.toca&&!g.end&&g.v>VMAX*.2&&Math.sign(g.hd)==g.lado)g.v-=VMAX*.04*dt;if(g.ar>0)g.ar-=dt;if(g.nt>0)g.nt-=dt;if(g.ghost>0)g.ghost-=dt;
  if(c){const q=Math.max(0,tope(c,d));if(g.v>q)g.v=Math.max(q,g.v-FREN*(1.6+Math.max(0,LARGO-40-d)/25)*dt)}
  for(const h of g.H)if(solid(h)){const e=h.z-g.z;if(e>JUNTO*.4&&e<JUNTO&&Math.abs(h.x-g.x)<ANCHO+.05&&((h.tx??h.x)-h.x)*Math.sign(g.x-h.x)>.05&&g.toca!==h)g.v=Math.max(Math.min(g.v,h.v*.94),g.v-FREN*1.3*dt)}
@@ -384,7 +384,7 @@ function step(dt){const g=G;g.lean??=0;g.sx??=g.x;g.pz=g.z;g.px=g.x;const seg=se
  if(!demo&&!g.end)for(const c of g.cars){if(!c.riv&&!c.hum)continue;const d=c.z-g.z,o=c.pd??d,nm=c.n||c.name;if(real&&o*d<0&&Math.abs(c.v-g.v)>350)pasa(Math.min(1,Math.abs(c.v-g.v)/2500)*(Math.abs(c.x-g.x)<.8?1:.5));c.pd=d;
   /* cuenta recién cuando hay medio auto de diferencia: a la par no se repite */
   const l=d>420?1:d<-420?-1:c.lad||0,an=c.lad;c.lad=l;if(!an||l==an||!solid(c))continue;
-  if(l<0){const pr=real&&g.step>300&&g.step-(c.pre??-999)>480;if(pr){c.pre=g.step;g.bat=Math.min(100,g.bat+12)}g.pas=(g.pas||0)+1;feed(("Pasaste a "+nm).replace("a el ","al ")+(pr?" +12 🔋":""),"#128a43");}
+  if(l<0){const pr=real&&g.step>300&&g.step-(c.pre??-999)>480;if(pr){c.pre=g.step;g.bat=Math.min(100,g.bat+6)}g.pas=(g.pas||0)+1;feed(("Pasaste a "+nm).replace("a el ","al ")+(pr?" +6 🔋":""),"#128a43");}
   else if(c.hum)feed("Te pasó "+nm,"#a01464")}
  const gt=T.gates[g.gi];if(gt&&g.z>=gt.z&&!g.end&&Math.abs(g.x)>1.02)g.gi++;else if(gt&&g.z>=gt.z&&!g.end){g.gi++;const P=gt.o[g.ln];g.pk[P]++;if(P==1)g.bat=100;if(P==5)g.nt=3;if(P==7)wave(g);if(real){show(PERK[P][0]+" "+PERK[P][1],1100);beep(523,.12,"sine",.08);setTimeout(()=>beep(784,.2,"sine",.08),110)}}
  const riv=g.H.length?g.H:g.cars.filter(c=>c.riv);g.pos=1+riv.filter(c=>c.done||c.z>g.z).length;g.of=riv.length+1;
