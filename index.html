@@ -85,7 +85,7 @@ ul{padding-left:20px;margin:8px 0}
   <li>El auto acelera y dobla solo. Apretá el costado izquierdo o el derecho para moverte hacia ese lado. Cuando soltás, el auto queda donde lo dejaste: elegí tu línea.</li>
   <li><b>Afuera de la pista:</b> podés pisar el piano sin problema. Si te vas al pasto no se rompe nada, pero perdés velocidad hasta que volvés.</li>
   <li><b>Largada:</b> tocá el botón <b>LARGAR</b> apenas se pone verde. El auto no sale hasta que lo tocás: si lo clavás salís disparado, con turbo y más batería. Si tocás tarde, patinan las gomas y te quedás. Si te adelantás, quedás clavado un segundo.</li>
-  <li>Son tres vueltas al circuito, unos dos minutos.</li><li><b>Curvas:</b> como en la F1: el auto llega a fondo y frena fuerte solo. En una horquilla baja de 310 a unos 85 km/h. Por adentro de la curva se va más rápido y la flecha te avisa la que viene.</li>
+  <li>Son tres vueltas al circuito, unos dos minutos.</li><li><b>Curvas:</b> como en la F1: el auto llega a fondo y frena fuerte solo. En una horquilla baja de 310 a unos 85 km/h. <b>Por adentro se pasa:</b> en las cerradas, el que va por adentro es bastante más rápido que el que la toma abierta. La flecha te avisa la que viene.</li>
   <li><b>Lluvia:</b> algunos días llueve, igual para todos. Todos andan más lento, hay que frenar bastante antes, el auto patina y tarda más en responder. Movete con anticipación.</li>
   <li><b>Contacto:</b> podés moverte siempre, aunque tengas un auto al lado. Si lo tocás, se rozan y no se rompe nada. Si vas adelante y te le tirás, el de atrás tiene que frenar: así se bloquea.</li>
   <li><b>Batería:</b> se carga sola cuando frenás. No alcanza para toda la vuelta: elegí dónde gastarla. Tocá el botón para usarla en las rectas y tocalo de nuevo para guardar lo que queda.</li>
@@ -168,6 +168,7 @@ body.corre{background:#111}
 #pig{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}#pig button{flex-direction:column;min-height:0;padding:8px 5px;background:#f3efec;color:var(--ink);border:3px solid #0000;font-size:14px;line-height:1.15;gap:1px}#pig button[aria-pressed=true]{background:var(--yel);border-color:var(--ink)}#pig svg{width:54px;height:54px}#pig .q{font:400 46px/54px "Fugaz One",Impact,sans-serif}#pig small{font-weight:600;font-size:12px;color:var(--mut)}#pig button[aria-pressed=true] small{color:var(--ink)}
 #pia{position:sticky;bottom:0;background:#fff;padding:10px 0 12px;margin-top:4px;gap:8px}#pia button{min-height:44px;padding:8px 14px;font-size:16px}
 body.gir dialog#pi{max-height:calc(100vw - 16px);width:min(720px,calc(100vh - 24px));margin:auto calc(50vw - min(360px,50vh - 12px))}
+body.corre,body.corre *,#app,#app *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 /* menú acostado */
 #app.gira{position:fixed;top:0;left:0;transform-origin:0 0;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--paper)}
 body.acos #hero{height:calc(var(--alto,340px) - 20px);min-height:250px}body.acos #top{padding:12px 22px}body.acos #top h1{font-size:38px}body.acos #go{padding:8px 22px}body.acos #go button{font-size:24px}
@@ -317,7 +318,7 @@ const cerca=me=>{const z0=me===G?G.z:me.z,lim=Math.max(me.v,VMAX*.3);for(const c
 const abrir=()=>{G.drs=1;if(G.mode!="demo"&&G.mode!="sim"){pasa(.7);beep(1500,.05,"sine",.05)}};
 const segAt=z=>T.seg[Math.min(Math.max(0,z/SL|0),T.seg.length-1)];
 /* carril de adentro: más rápido */
-const inner=(x,z,m=1)=>{const k=Math.max(-.04,Math.min(.04,Math.max(-1,Math.min(1,x))*segAt(z).c*.0075));return m>1?Math.abs(k)*1.1+.004*Math.min(1,Math.abs(segAt(z).c)):k};
+const IK=.018,IM=.15,inner=(x,z)=>{const q=Math.max(0,z/SL),i=q|0,n=T.seg.length-1,a=T.seg[Math.min(i,n)].c,c=a+(T.seg[Math.min(i+1,n)].c-a)*(q-i);return Math.max(-IM,Math.min(IM,Math.max(-1,Math.min(1,x))*c*IK))};
 /* las curvas cerradas obligan a frenar */
 const bend=(z,k=1)=>{const q=Math.max(0,z/SL),i=q|0,a=T.lim[i%LN],l=a+(T.lim[(i+1)%LN]-a)*(q-i);return 1-(1-l)*k};
 const solid=c=>!(c.hum&&(c.age>1.3||c.done));
@@ -342,13 +343,13 @@ const pasto=x=>Math.max(0,Math.min(1,(Math.abs(x)-1.07)/.17));
 const ease=(c,dt)=>{const e=LX[c.ln]+linea(c)-c.x,w=Math.max(-2.7,Math.min(2.7,e*11));c.x=roce(c,c.x+(Math.abs(w*dt)>Math.abs(e)?e:w*dt),[G,...G.H]);c.lean+=((Math.abs(e)>.05?Math.sign(e):0)-c.lean)*Math.min(1,dt*14)};
 function best(z,x0,ln,me){let t=ln,bs=-1e9;for(const l of[ln-1,ln,ln+1]){if(l<0||l>2||(l!=ln&&!free(l,z,me)))continue;const[c,d]=ahead(LX[l],LX[l],z,me);let q=Math.min(d,11000)+(c?Math.min(0,(c.v-(me.v||0)))*1.2:0);q+=LX[l]*segAt(z+4500).c*240-(l!=ln?900:0);if(q>bs){bs=q;t=l}}return t}
 /* velocidad probable de un amigo hasta que llega su próximo dato */
-const sigue=(z,v,dt)=>{if(v<VMAX*.05)return v;const l=VMAX*bend(z);return v>l*1.03&&l<VMAX*.985?Math.max(l*1.03,v-FREN*1.15*dt):v<l*.96?Math.min(l*.96,v+VMAX*.36*(1.16-v/VMAX)*dt):v};
+const sigue=(z,v,dt,x=0)=>{if(v<VMAX*.05)return v;const l=VMAX*T.vm*bend(z)*(1+inner(x,z));return v>l*1.03&&l<VMAX*.985?Math.max(l*1.03,v-FREN*1.15*dt):v<l*.96?Math.min(l*.96,v+VMAX*.36*(1.16-v/VMAX)*dt):v};
 const AK=.5,HZ=.3,KZ=4,TK=2600,paso=(z,v,ac,t)=>bend(z)>.985&&v>VMAX*.05?t<HZ?Math.max(0,Math.min(VMAX*1.28,v+ac)):v:null;
-const alcanza=(z,v,t,ac=0)=>{for(let e=0;t>0;t-=1/60,e+=1/60){const d=Math.min(t,1/60);v=paso(z,v,ac*d,e)??sigue(z,v,d);z+=v*d}return[z,v]};
+const alcanza=(z,v,t,ac=0,x=0)=>{for(let e=0;t>0;t-=1/60,e+=1/60){const d=Math.min(t,1/60);v=paso(z,v,ac*d,e)??sigue(z,v,d,x);z+=v*d}return[z,v]};
 /* llegó un dato de un amigo: posición, velocidad, momento en que lo mandó y demora */
-function dato(h,z,v,t,L){if(h.dt!=null&&t>h.dt&&t-h.dt<.6&&bend(z)>.985){const a=(v-h.dv)/(t-h.dt);h.ac=Math.max(-VMAX*.5,Math.min(VMAX*.62,a))*AK}else h.ac=0;h.dt=t;h.dv=v;[h.ez,h.v]=alcanza(z,v,L,h.ac);h.lag=L}
+function dato(h,z,v,t,L){if(h.dt!=null&&t>h.dt&&t-h.dt<.6&&bend(z)>.985){const a=(v-h.dv)/(t-h.dt);h.ac=Math.max(-VMAX*.5,Math.min(VMAX*.62,a))*AK}else h.ac=0;h.dt=t;h.dv=v;[h.ez,h.v]=alcanza(z,v,L,h.ac,h.tx||0);h.lag=L}
 function rivals(dt){const g=G;for(const c of g.cars){c.lean??=0;c.sx??=c.x;
-  if(c.hum){if(c.slow>0)c.slow-=dt;c.age+=dt;c.v=paso(c.ez,c.v,(c.ac||0)*dt,(c.lag||0)+c.age)??sigue(c.ez,c.v,dt);c.ez+=c.v*dt;c.pz=c.z;c.px=c.x;c.z+=c.v*dt+(q=>Math.abs(q)>2500?q*Math.min(1,dt*8):Math.max(-TK*dt,Math.min(TK*dt,q*dt*KZ)))(c.ez-c.z);c.x+=((c.tx??c.x)-c.x)*Math.min(1,dt*10);c.sx+=(c.x-c.sx)*Math.min(1,dt*7);c.lean+=((Math.abs((c.tx??c.x)-c.x)>.08?Math.sign(c.tx-c.x):0)-c.lean)*Math.min(1,dt*12);continue}
+  if(c.hum){if(c.slow>0)c.slow-=dt;c.age+=dt;c.v=paso(c.ez,c.v,(c.ac||0)*dt,(c.lag||0)+c.age)??sigue(c.ez,c.v,dt,c.x);c.ez+=c.v*dt;c.pz=c.z;c.px=c.x;c.z+=c.v*dt+(q=>Math.abs(q)>2500?q*Math.min(1,dt*8):Math.max(-TK*dt,Math.min(TK*dt,q*dt*KZ)))(c.ez-c.z);c.x+=((c.tx??c.x)-c.x)*Math.min(1,dt*10);c.sx+=(c.x-c.sx)*Math.min(1,dt*7);c.lean+=((Math.abs((c.tx??c.x)-c.x)>.08?Math.sign(c.tx-c.x):0)-c.lean)*Math.min(1,dt*12);continue}
   if(!c.riv){c.z+=c.v*dt;continue}if(g.step<13+c.ph*2.4)continue;
   const zn=zona(c.z);if(!zn||bend(c.z)<.985)c.drs=0;if(zn&&c.zn!==zn)c.drs=cerca(c)?1:0;c.zn=zn;const lead=c.z-g.z,t=g.step/60,burst=(t+c.ph*3)%13<2.2&&t>4&&!(lead<0&&lead>-6000);c.bt=burst&&bend(c.z)>.985;let top=c.top*T.vm*(T.llu?.955:1)*(1+.012*Math.sin(c.ph*5+t*.13)+inner(c.x,c.z))*(burst&&bend(c.z)>.985?1.14:1)*(c.drs?1.1:1)*(c.up||1)*bend(c.z)*(c.slow>0?.68:1);if(c.slow>0)c.slow-=dt;
   const gt=T.gates[c.gi||0];if(gt&&c.z>=gt.z){c.gi=(c.gi||0)+1;const p=gt.o[c.ln];if(p==0)c.up=(c.up||1)*1.008;if(p==6)c.up=(c.up||1)*1.006;if(p==7&&g.step>300&&!g.end&&g.mode!="live")wave(c)}
@@ -403,7 +404,7 @@ const tms=z=>(G.step-1+(z-G.pz)/Math.max(1,G.z-G.pz))/60*1000;
 function separar(dt){const g=G;for(const c of g.cars){let mt=0,mx=0;if(g.H.length&&solid(c)&&c.hum){const d=c.z-g.z,dx=c.x-g.x,ax=Math.abs(dx),fa=ANCHO-.04-ax;
   if(Math.abs(d)<LARGO-20&&fa>0){/* mucho largo compartido: se corre de costado. Poco: queda pegado atrás o adelante */
    if(!c.sg||Math.abs(d)>LARGO*.8)c.sg=ax>.04?Math.sign(dx):g.x>0?-1:1;if(Math.abs(d)<LARGO*.72)mx=(c.sg*(ANCHO-.04)-dx);else mt=Math.sign(d)*(LARGO-20-Math.abs(d))}else c.sg=0}
-  const k=Math.min(1,dt*10);c.off=(c.off||0)+(mt-(c.off||0))*k;c.ofx=(c.ofx||0)+(mx-(c.ofx||0))*k}}
+  const k=Math.min(1,dt*17);c.off=(c.off||0)+(mt-(c.off||0))*k;c.ofx=(c.ofx||0)+(mx-(c.ofx||0))*k}}
 /* pasa el estado de la simulación al mundo 3D */
 let tv=0,fdt=null;function draw(a){if(!ready||!W3)return;const t=performance.now(),dt=fdt??(t-tv)/1e3;tv=t;const g=G,fr=c=>bend(c.z+300)<bend(c.z)-.003&&c.v>VMAX*.25,pal=CC.map((_,q)=>q).filter(q=>q!=col);
  const yo={z:g.pz+(g.z-g.pz)*a,x:g.px+(g.x-g.px)*a,v:g.v,lean:g.lean||0,brk:g.brk&&!g.end,roce:(g.rz||0)>.3?g.lado:0,nitro:(g.on&&bend(g.z)>.97||g.nt>0)&&!g.brk,drs:g.drs,slow:g.slow,wv:g.wv,fant:0,c:col},ot=[];
@@ -531,7 +532,7 @@ function home(){phase="";if(out)out.gain.setTargetAtTime(1,ac.currentTime,.1);vo
 let phase="",cnt=0,mt=0,after=null,lastTx=0,react=0,lock=null;
 async function wake(on){try{if(on)lock=await navigator.wakeLock?.request("screen");else{await lock?.release();lock=null}}catch{}}
 function show(t,ms=1600){$("hM").textContent=t;mt=ms/1000}
-function stage(){hold.clear();snd();wake(true);$("race").hidden=false;document.body.style.overflow="hidden";document.body.classList.add("corre");$("race").prepend(cv);acostar();completa();atras();size();for(const i of["res","pause","lobby"])$(i).hidden=true;$("nit").hidden=$("quit").hidden=false;$("boc").hidden=true;$("vi").style.opacity=0;$("lights").hidden=true;lar("");$("hG").innerHTML="";react=0;size()}
+function stage(){document.activeElement?.blur?.();getSelection()?.removeAllRanges();hold.clear();snd();wake(true);$("race").hidden=false;document.body.style.overflow="hidden";document.body.classList.add("corre");$("race").prepend(cv);acostar();completa();atras();size();for(const i of["res","pause","lobby"])$(i).hidden=true;$("nit").hidden=$("quit").hidden=false;$("boc").hidden=true;$("vi").style.opacity=0;$("lights").hidden=true;lar("");$("hG").innerHTML="";react=0;size()}
 const need=f=>{if(me_)return true;after=f;$("login").showModal();return false};
 function practice(ll,dia){stage();CLI=null;FLL=ll===true?1:0;dia||=today;if(T.day!=dia||T.fll!=FLL)setTrack(dia);newRun("prac");phase="count";gap=.3+Math.random()*1.4;cnt=-.4;lar("Esperá","");$("lights").hidden=false;$("lights").className="hud";ui();show("Práctica: corrés solo",2200)}
 const ayuda=()=>{if(LS.get("vio",0)||G.mode=="demo")return;LS.set("vio",1);setTimeout(()=>{if(!G.end)show("Tocá los costados para moverte",2600)},1500);setTimeout(()=>{if(!G.end&&G.bat>8)show("Usá la batería en las rectas",2400)},9000)};
@@ -672,6 +673,9 @@ const KD={ArrowLeft:-1,a:-1,ArrowRight:1,d:1};addEventListener("keyup",e=>{if(ho
  document.addEventListener("touchmove",e=>{if(no(e))return;if(e.cancelable)e.preventDefault();if(!c)return;const n=e.touches[0].clientX,d=n-x,q=Math.max(1,e.timeStamp-t0);x=n;t0=e.timeStamp;v=v*.4+d/q*.6;c.scrollTop+=d},{passive:false});
  document.addEventListener("touchend",e=>{if(!c||e.timeStamp-t0>80)return;let u=performance.now(),k=c;const f=t=>{const q=Math.min(40,t-u);u=t;k.scrollTop+=v*q;v*=Math.exp(-q/320);if(Math.abs(v)>.02)id=requestAnimationFrame(f)};id=requestAnimationFrame(f)},{passive:true})}
 $("race").addEventListener("touchmove",e=>{if(!e.target.closest(".sheet"))e.preventDefault()},{passive:false});$("race").addEventListener("contextmenu",e=>e.preventDefault());
+/* tocar rápido o con varios dedos no tiene que seleccionar texto ni abrir el menú de copiar y pegar */
+$("race").addEventListener("touchstart",e=>{if(!e.target.closest(".sheet,a,button:not(#lar):not(#nit):not(#boc)")&&e.cancelable)e.preventDefault()},{passive:false});
+for(const n of["selectstart","dblclick","gesturestart"])document.addEventListener(n,e=>{if(!e.target.closest?.("input"))e.preventDefault()},{passive:false});
 $("lar").addEventListener("pointerdown",e=>{e.preventDefault();tap()});
 $("boc").addEventListener("pointerdown",e=>{e.preventDefault();tocar()});$("vrep").onclick=repetir;
 $("nit").addEventListener("pointerdown",e=>{e.preventDefault();boton()});
