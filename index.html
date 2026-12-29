@@ -648,7 +648,9 @@ acostar();new ResizeObserver(size).observe($("race"));new ResizeObserver(size).o
 /* ---------- grupos y recordatorio ---------- */
 const hm=m=>String(m/60|0).padStart(2,"0")+":"+String(m%60).padStart(2,"0"),MIS=()=>LS.get("grs",[]);
 for(const i of["gh","gh2"])$(i).innerHTML=Array.from({length:95},(_,i)=>(i+1)*15).map(m=>`<option value="${m}">${hm(m)}</option>`).join("");
-function grupos(){const l=MIS(),raiz=LS.get("raiz",!GID);$("gn").hidden=!GID;$("gn").textContent=sinG?"Este grupo no existe. Revisá el link.":GI?"Grupo: "+GI.n:"";
+/* al dueño le aparecen siempre sus grupos, aunque nunca haya abierto el link en este aparato */
+const DUENO=[{id:"futbol-9x2ufb",n:"Fútbol"}];
+function grupos(){const l=MIS();if(DU)for(const g of DUENO)if(!l.some(q=>q.id==g.id))l.push(g);const raiz=DU||LS.get("raiz",!GID);$("gn").hidden=!GID;$("gn").textContent=sinG?"Este grupo no existe. Revisá el link.":GI?"Grupo: "+GI.n:"";
  $("gl").innerHTML=(raiz?[{id:"",n:"Grupo original"}]:[]).concat(l).map(g=>`<a href="${base()+(g.id?"?g="+g.id:"")}" ${g.id==GID?'aria-current="true"':""}><span>${esc(g.n)}</span><small>${g.id==GID?"Estás acá":"Entrar"}</small></a>`).join("");
  $("gsub").textContent=DU?"Sos el dueño: solo vos creás grupos y cambiás horarios, premios y entrada.":"Cada grupo tiene su tabla, sus premios y su horario.";$("ginv").href=wa(`🏎️ *La Diaria*${GI?" · "+GI.n:""}\nCarrera de F1 entre nosotros, todos los días a las ${hora()}. Se abre y se juega, no hay que bajar nada.`);$("ginv").hidden=sinG||!DU;$("gset").hidden=!DU||sinG;$("gnew").hidden=!DU;$("gcl").hidden=!CE;$("grs").hidden=!DU&&(raiz?1:0)+l.length<2}
 const verDueno=async()=>{const d=ok&&await net.dueno();if(d!=DU){DU=d}grupos()};
