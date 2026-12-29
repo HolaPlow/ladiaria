@@ -7,7 +7,10 @@
 <meta property="og:description" content="Todos los días a la misma hora, carrera en vivo. El que no entra se pierde la fecha.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://holaplow.github.io/ladiaria/">
 <meta property="og:image" content="https://holaplow.github.io/ladiaria/compartir3d.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<link rel="icon" href="icono.png"><link rel="apple-touch-icon" href="icono.png">
+<link rel="icon" href="icono.png"><link rel="apple-touch-icon" href="app180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="La Diaria">
+<script>/* cada grupo se instala como su propia app: el ícono abre ese grupo */
+{const g=(new URLSearchParams(location.search).get("g")||"").toLowerCase(),f={"":"app","futbol-9x2ufb":"app-futbol-9x2ufb"}[g];if(f){const l=document.createElement("link");l.rel="manifest";l.href=f+".webmanifest";document.head.append(l)}if(g=="futbol-9x2ufb")document.querySelector('[name="apple-mobile-web-app-title"]').content="Diaria Fútbol";addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.INST=e;document.getElementById("ins")?.removeAttribute("hidden")})}</script>
 <meta name="theme-color" content="#d3221b">
 <link href="https://fonts.googleapis.com/css2?family=Fugaz+One&family=Saira:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -37,6 +40,7 @@ button[disabled]{opacity:.5;cursor:default}
 #go #big{font-size:30px;font-weight:400;line-height:1.1;font-variant-numeric:tabular-nums}
 .flag{height:20px;background:conic-gradient(var(--ink) 25%,#fff 0 50%,var(--ink) 0 75%,#fff 0) 0 0/20px 20px}
 </style>
+<div id="app">
 <section id="hero"><canvas id="cv" aria-label="Pista de hoy"></canvas>
  <div id="top"><div><h1>La Diaria</h1><p id="gn" hidden></p><p id="tname"></p><p id="tleft"></p><p id="tload" role="status"></p></div><svg id="trk" viewBox="0 0 100 100" aria-label="Trazado de la pista"></svg></div>
  <div id="go"><div><p id="big" class="d"></p><p id="left"></p></div><button id="run">Practicar solo</button></div>
@@ -67,7 +71,7 @@ ul{padding-left:20px;margin:8px 0}
 <section id="ams"><p id="amt"></p><div class="ab"><button id="amb" hidden>Abrir una carrera amistosa</button><button id="cop" class="out" hidden>Abrir una copa de 3</button></div></section>
 <main>
  <section><h2>Hoy</h2><p class="sub" id="dsub"></p><div id="day"></div>
-  <div id="bar"><a class="btn wa" id="wa" target="_blank" rel="noopener" hidden>Mandar al grupo</a><button class="out" id="prac">Practicar solo</button><button class="out" id="rec">Recordarme todos los días</button><button class="red" id="sim" hidden>Simular una carrera en vivo</button></div></section>
+  <div id="bar"><a class="btn wa" id="wa" target="_blank" rel="noopener" hidden>Mandar al grupo</a><button class="out" id="prac">Practicar solo</button><button class="red" id="ins" hidden>Instalar la app</button><button class="out" id="rec">Recordarme todos los días</button><button class="red" id="sim" hidden>Simular una carrera en vivo</button></div></section>
  <section><div id="mnav"><button id="mp" aria-label="Mes anterior">‹</button><h2 id="mname"></h2><button id="mn" aria-label="Mes siguiente">›</button></div><p class="sub" id="msub"></p><div id="month"></div><div id="prz" hidden></div></section>
  <section><h2>Tu auto</h2><p class="sub" id="who"></p><div id="cols"></div><button class="out" id="ing" hidden style="margin-top:14px">Poner mi nombre y PIN</button></section>
  <section id="grs"><h2>Grupos</h2><p class="sub" id="gsub"></p><div id="gl"></div><p class="sub" id="gcl" hidden style="margin-top:10px">🔒 Entrada cerrada: no se suma nadie nuevo.</p><div id="gb"><a class="btn wa" id="ginv" target="_blank" rel="noopener">Invitar al grupo</a><button class="out" id="gnew" hidden>Crear otro grupo</button><button class="out" id="gset" hidden>Ajustes del grupo</button></div></section>
@@ -76,7 +80,8 @@ ul{padding-left:20px;margin:8px 0}
   <li><b>Amistosa:</b> cualquiera la abre a cualquier hora y los demás se suman. Larga a los 3 minutos o cuando toquen "Largar ya". La pista es sorpresa y no suma puntos.</li>
   <li><b>Copa:</b> tres amistosas seguidas con una tabla que suma. Al terminar cada una, los que están entran solos a la siguiente.</li>
   <li><b>Tu fantasma:</b> cuando practicás, corrés contra tu mejor tiempo en la pista de hoy.</li>
-  <li><b>Se juega acostado:</b> al entrar a correr, el juego se pone solo en horizontal. Girá el celular y listo, aunque tengas la rotación bloqueada.</li>
+  <li><b>Como una app:</b> tocá "Instalar la app" y te queda el ícono en el celular, sin la barra del navegador. Se actualiza sola.</li>
+  <li><b>Se juega acostado:</b> el juego se abre siempre en horizontal. Girá el celular y listo, aunque tengas la rotación bloqueada.</li>
   <li>El auto acelera y dobla solo. Apretá el costado izquierdo o el derecho para moverte hacia ese lado. Cuando soltás, el auto queda donde lo dejaste: elegí tu línea.</li>
   <li><b>Afuera de la pista:</b> podés pisar el piano sin problema. Si te vas al pasto no se rompe nada, pero perdés velocidad hasta que volvés.</li>
   <li><b>Largada:</b> tocá el botón <b>LARGAR</b> apenas se pone verde. El auto no sale hasta que lo tocás: cuanto más rápido, mejor salís. Si te adelantás, quedás clavado un segundo.</li>
@@ -91,7 +96,7 @@ ul{padding-left:20px;margin:8px 0}
   <li><b>Voz:</b> desde la sala se escuchan entre todos. Tocá el micrófono para hablar y otra vez para callarte. Con auriculares anda mucho mejor.</li>
   <li>En la compu: mantené la flecha para moverte y usá espacio para la largada, la batería y el DRS.</li>
   <li>Puntos por puesto entre los amigos: 25, 18, 15, 12, 10, 8, 6, 4, 2 y 1. Del décimo para abajo, llegar a la meta siempre suma 1.</li></ul></section>
-</main>
+</main></div>
 
 <style>
 #race{position:fixed;inset:0;z-index:5;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#222}
@@ -155,7 +160,12 @@ body.corre{background:#111}
 #res:has(#rk:not(:empty))>#pod{grid-column:2;grid-row:1/3}#res:has(#rk:not(:empty))>#rk{grid-column:2;grid-row:3/5}#pod:empty+#rk{grid-row:1/5!important}
 #pod i{width:50px;height:32px;background-size:56px auto}#pod b{max-height:34px;font-size:19px}#pod{gap:5px;margin-bottom:4px;font-size:14px;line-height:1.2}#rk{max-height:172px;margin:0}#rk .row{padding:3px 0;font-size:14px;grid-template-columns:32px minmax(0,1fr) auto}#rk .row .d{font-size:19px}#rk .row small{font-size:12px}#rk .row.p1 .d{padding:2px 0}
 @media(min-width:1000px) and (min-height:620px){#hQ{font-size:44px}#hQ small{font-size:17px}#hT{top:60px;font-size:26px}#hL{top:98px;width:190px;font-size:14px;line-height:22px}#hL i{height:22px}#hV{width:120px;height:120px}#hF{top:186px}#hM{font-size:32px;top:74px}#hG span{flex-basis:130px;font-size:14px}#hS{font-size:36px}#rk{max-height:260px}}
-@media(orientation:landscape) and (max-height:520px){#hero{height:calc(100vh - 20px);height:calc(100svh - 20px);min-height:250px}#top{padding-block:12px}#top h1{font-size:38px}#go{padding-block:8px}}
+/* menú acostado */
+#app.gira{position:fixed;top:0;left:0;transform-origin:0 0;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--paper)}
+body.acos #hero{height:calc(var(--alto,340px) - 20px);min-height:250px}body.acos #top{padding:12px 22px}body.acos #top h1{font-size:38px}body.acos #go{padding:8px 22px}body.acos #go button{font-size:24px}
+body.acos main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:22px 22px 40px}body.acos #ams,body.acos #note{padding-inline:22px}
+body.gir :is(#app,#app *,.sheet,.sheet *),body.gir dialog:not(.recto),body.gir dialog:not(.recto) *{touch-action:none}html,body{overscroll-behavior:none}
+body.gir dialog:not(.recto){transform:rotate(90deg);width:min(560px,calc(100vh - 32px));max-width:none;max-height:calc(100vw - 20px);margin:auto calc(50vw - min(280px,50vh - 16px))}
 </style>
 <div id="race" hidden>
  <div class="hud d" id="hT">0:00,000</div><div class="hud" id="hP"><i></i></div><div class="hud d" id="hQ"></div><div class="hud" id="hR">Rebufo</div><div class="hud" id="hG"></div><ol class="hud" id="hL"></ol><ul class="hud" id="hF"></ul><svg class="hud" id="hV" viewBox="0 0 100 100" aria-hidden="true"></svg><div class="hud d" id="hC"></div><div class="hud" id="hK"></div><div class="hud d" id="hS"><span>0</span> <small>km/h</small></div><div class="hud d" id="hM"></div>
@@ -166,14 +176,15 @@ body.corre{background:#111}
  <div class="sheet" id="lobby" hidden><h2 id="lti">Sala de largada</h2><div class="d cd" id="lcd"></div><p id="ltx"></p><ul id="lls"></ul><div class="a"><button id="lmic">Activar micrófono</button><a class="btn wa" id="lwa" target="_blank" rel="noopener" hidden>Avisar al grupo</a><button class="red" id="lgo" hidden>Largar ya</button><button class="out" id="lout">Volver al inicio</button></div></div>
  <div class="sheet" id="pause" hidden><h2 id="pt">Carrera en pausa</h2><p id="pp"></p><div class="a"><button class="red" id="cont">Seguir</button><button class="out" id="leave">Abandonar</button></div></div>
 </div>
-<dialog id="gd"><form id="gf"><h2>Crear un grupo</h2><p style="margin:8px 0 0">Tiene su propia tabla, sus carreras y su horario. Solo entra el que tenga el link.</p>
+<dialog id="gd" class="recto"><form id="gf"><h2>Crear un grupo</h2><p style="margin:8px 0 0">Tiene su propia tabla, sus carreras y su horario. Solo entra el que tenga el link.</p>
  <label for="gname">Nombre del grupo</label><input id="gname" maxlength="24" autocomplete="off" required><label for="gh">Hora de la carrera diaria</label><select id="gh"></select>
  <p id="gerr" class="err" role="alert"></p><div class="dl"><button class="red" id="gok">Crear grupo</button><button type="button" class="out" data-x>Cancelar</button></div></form></dialog>
-<dialog id="gs"><form id="gsf"><h2>Ajustes del grupo</h2><label for="gh2">Hora de la carrera diaria</label><select id="gh2"></select><label style="display:flex;gap:10px;align-items:center;margin-top:16px"><input type="checkbox" id="gce" style="width:24px;height:24px;margin:0;flex:none"><span>Cerrar la entrada: solo juegan los que ya están</span></label><p id="gpm" style="margin:16px 0 0;font-weight:800"></p>
+<dialog id="gs" class="recto"><form id="gsf"><h2>Ajustes del grupo</h2><label for="gh2">Hora de la carrera diaria</label><select id="gh2"></select><label style="display:flex;gap:10px;align-items:center;margin-top:16px"><input type="checkbox" id="gce" style="width:24px;height:24px;margin:0;flex:none"><span>Cerrar la entrada: solo juegan los que ya están</span></label><p id="gpm" style="margin:16px 0 0;font-weight:800"></p>
  <label for="g1">Primero</label><input id="g1" maxlength="60" autocomplete="off"><label for="g2">Segundo</label><input id="g2" maxlength="60" autocomplete="off"><label for="g3">Tercero</label><input id="g3" maxlength="60" autocomplete="off">
  <p id="gserr" class="err" role="alert"></p><div class="dl"><button class="red">Guardar</button><button type="button" class="out" data-x>Cancelar</button></div></form></dialog>
+<dialog id="id_"><h2>Instalar la app</h2><ol id="idt" style="padding-left:22px;margin:12px 0;display:grid;gap:8px"></ol><p class="sub" id="idn"></p><div class="dl"><button type="button" class="red" id="idc" hidden>Copiar el link</button><button type="button" class="out" data-x>Cerrar</button></div></dialog>
 <dialog id="rd"><h2>Que te avise el celular</h2><p id="rdt"></p><div class="dl"><a class="btn red" id="rda">iPhone</a><a class="btn" id="rdg" target="_blank" rel="noopener">Android</a><button type="button" class="out" data-x>Cerrar</button></div><p class="sub" style="margin-top:14px">En Android, antes de guardar, elegí el aviso "A la hora del evento".</p></dialog>
-<dialog id="login"><form id="lf"><h2>¿Quién corre?</h2><p style="margin:8px 0 0">La primera vez elegí un nombre y un PIN de 4 números. Con esos mismos datos entrás desde otro celular. No uses el PIN del banco.</p>
+<dialog id="login" class="recto"><form id="lf"><h2>¿Quién corre?</h2><p style="margin:8px 0 0">La primera vez elegí un nombre y un PIN de 4 números. Con esos mismos datos entrás desde otro celular. No uses el PIN del banco.</p>
  <label for="nm">Nombre</label><input id="nm" maxlength="14" autocomplete="nickname" required>
  <label for="pin">PIN de 4 números</label><input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required>
  <p id="err" role="alert"></p><div style="display:flex;gap:10px"><button class="red" id="lok">Entrar</button><button type="button" class="out" id="lno">Cancelar</button></div></form></dialog>
@@ -264,11 +275,13 @@ const cv=$("cv");/* la medición de este celular vale por el día */
 const CL=(c=>c&&c.d==localDay()?c:{q:1,l:0})(LS.get("cal",null)),guardaCal=()=>LS.set("cal",{d:localDay(),q:Q,l:liv?1:0});let W=0,Q=CL.q,liv=!!CL.l,T,G;
 /* acostado: si el celular está parado, se gira la carrera entera; en Android además se pide pantalla completa y se traba en horizontal */
 const DED=matchMedia("(pointer:coarse)").matches;let gira=false;
-function acostar(){const e=$("race"),g=DED&&!e.hidden&&innerHeight>innerWidth;if(g!=gira)letgo();gira=g;e.classList.toggle("gira",g);e.style.width=g?innerHeight+"px":"";e.style.height=g?innerWidth+"px":"";e.style.transform=g?`translateX(${innerWidth}px) rotate(90deg)`:"";if(!e.hidden)size()}
+let anc=0;function acostar(){const IW=innerWidth,IH=innerHeight;/* el teclado achica la ventana: no cuenta como giro */if(IW==anc&&document.activeElement?.matches?.("input,select"))return;anc=IW;const g=DED&&IH>IW;if(g!=gira&&G)letgo();gira=g;
+ for(const e of[$("race"),$("app")]){e.classList.toggle("gira",g);e.style.width=g?IH+"px":"";e.style.height=g?IW+"px":"";e.style.transform=g?`translateX(${IW}px) rotate(90deg)`:""}
+ document.body.classList.toggle("gir",g);document.body.classList.toggle("acos",g||IH<=520);document.body.style.setProperty("--alto",(g?IW:IH)+"px");size()}
 const lado=e=>(gira?e.clientY<innerHeight/2:e.clientX<innerWidth/2)?-1:1;
 async function completa(){if(!DED)return;try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:"hide"})}catch{}try{await screen.orientation.lock("landscape")}catch{}acostar()}
 function salirCompleta(){setTimeout(()=>{if(!$("race").hidden)return;try{screen.orientation.unlock()}catch{}if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})},400)}
-for(const n of["resize","orientationchange"])addEventListener(n,()=>{acostar();setTimeout(acostar,350)});
+addEventListener("focusout",()=>setTimeout(acostar,300));for(const n of["resize","orientationchange"])addEventListener(n,()=>{acostar();setTimeout(acostar,350)});
 function size(){const e=cv.parentElement,r={width:e.clientWidth,height:e.clientHeight};if(!r.width||!r.height)return;W=r.width;W3?.tam(r.width,r.height,Math.min(devicePixelRatio||1,DED?1.5:1.75)*Q)}
 function setTrack(day){T=track(day);art()}
 /* ln: carril. slot: lugar en la grilla. */
@@ -558,7 +571,7 @@ function green(){$("lights").classList.add("g");beep(660,.4);if(!react){G.hold=3
 function calidad(f){if(f<.0197){slow=0;return}if(++slow<2||CAL.fin)return;slow=0;if(!liv){liv=true;W3?.liviano(true);guardaCal();CAL.f=f;return}
  if(CAL.n>=2&&f>CAL.f*.93){Q=CAL.q;CAL.fin=1;guardaCal();size();return}if(Q<=.52)return;if(!CAL.n)CAL.f=f;CAL.n++;Q=Math.max(.52,Q*.82);guardaCal();size()}
 function frame(t){requestAnimationFrame(frame);const dt=Math.min(.1,(t-lt)/1000||0);lt=t;if(document.hidden||!W)return;const demo=G.mode=="demo";
- if(demo&&(calm||cv.getBoundingClientRect().bottom<0)){if(calm)draw(1);return}
+ if(demo&&(calm||(q=>gira?q.left>=innerWidth:q.bottom<0)(cv.getBoundingClientRect()))){if(calm)draw(1);return}
  if(phase=="count"&&!ready){show($("tload").textContent,300);draw(1);return}
  if(!calm&&ready&&dt<.1){fs+=dt;if(++fn>=45){const f=fs/fn;fs=fn=0;calidad(f)}}
  for(const c of[G,...G.cars])if(c.wv>0)c.wv-=dt;G.t+=dt;if(mt>0&&(mt-=dt)<=0)$("hM").textContent="";let al=1;
@@ -610,6 +623,11 @@ $("race").addEventListener("pointerdown",e=>{if(e.target.closest("button,a,.shee
 $("race").addEventListener("pointermove",e=>{if(hold.has(e.pointerId)){const d=lado(e);if(hold.get(e.pointerId)!=d){hold.set(e.pointerId,d);steer()}}});
 for(const n of["pointerup","pointercancel"])addEventListener(n,e=>{if(hold.delete(e.pointerId))steer()});
 const KD={ArrowLeft:-1,a:-1,ArrowRight:1,d:1};addEventListener("keyup",e=>{if(hold.delete(e.key))steer()});addEventListener("blur",letgo);
+/* con la pantalla girada por software el navegador no desliza bien: se mueve acá, con envión */
+{let c=null,x=0,v=0,t0=0,id=0;const sc=e=>{for(;e&&e!=document.body;e=e.parentElement)if(e.scrollHeight>e.clientHeight+2&&/auto|scroll/.test(getComputedStyle(e).overflowY))return e;return null},no=e=>!gira||e.target.closest?.(".recto");
+ document.addEventListener("touchstart",e=>{cancelAnimationFrame(id);c=no(e)||e.touches.length>1?null:sc(e.target);x=e.touches[0].clientX;v=0;t0=e.timeStamp},{passive:true});
+ document.addEventListener("touchmove",e=>{if(no(e))return;if(e.cancelable)e.preventDefault();if(!c)return;const n=e.touches[0].clientX,d=n-x,q=Math.max(1,e.timeStamp-t0);x=n;t0=e.timeStamp;v=v*.4+d/q*.6;c.scrollTop+=d},{passive:false});
+ document.addEventListener("touchend",e=>{if(!c||e.timeStamp-t0>80)return;let u=performance.now(),k=c;const f=t=>{const q=Math.min(40,t-u);u=t;k.scrollTop+=v*q;v*=Math.exp(-q/320);if(Math.abs(v)>.02)id=requestAnimationFrame(f)};id=requestAnimationFrame(f)},{passive:true})}
 $("race").addEventListener("touchmove",e=>{if(!e.target.closest(".sheet"))e.preventDefault()},{passive:false});$("race").addEventListener("contextmenu",e=>e.preventDefault());
 $("lar").addEventListener("pointerdown",e=>{e.preventDefault();tap()});
 $("boc").addEventListener("pointerdown",e=>{e.preventDefault();tocar()});$("vrep").onclick=repetir;
@@ -626,7 +644,7 @@ const mv=n=>{const d=new Date(+mon.slice(0,4),+mon.slice(5)-1+n,1);mon=d.getFull
 $("lno").onclick=()=>$("login").close();
 $("lf").onsubmit=async e=>{e.preventDefault();const n=$("nm").value.trim().replace(/\s+/g," "),p=$("pin").value;if(!/^[\p{L}\p{N} .\-]{2,14}$/u.test(n)||!slug(n))return $("err").textContent="El nombre va con letras o números, de 2 a 14.";if(!/^\d{4}$/.test(p))return $("err").textContent="El PIN son 4 números.";
  $("lok").disabled=true;$("err").textContent="";try{me_={n:await net.login(n,p)};LS.set(MK,me_);$("pin").value="";$("login").close();paint();verDueno();after?.()}catch(x){$("err").textContent=x.srv?x.message:"No hay conexión. Probá de nuevo."}$("lok").disabled=false};
-new ResizeObserver(size).observe($("race"));new ResizeObserver(size).observe($("hero"));home();requestAnimationFrame(frame);
+acostar();new ResizeObserver(size).observe($("race"));new ResizeObserver(size).observe($("hero"));home();requestAnimationFrame(frame);
 /* ---------- grupos y recordatorio ---------- */
 const hm=m=>String(m/60|0).padStart(2,"0")+":"+String(m%60).padStart(2,"0"),MIS=()=>LS.get("grs",[]);
 for(const i of["gh","gh2"])$(i).innerHTML=Array.from({length:95},(_,i)=>(i+1)*15).map(m=>`<option value="${m}">${hm(m)}</option>`).join("");
@@ -643,9 +661,17 @@ $("gf").onsubmit=async e=>{e.preventDefault();const n=$("gname").value.trim().re
 $("gset").onclick=()=>{$("gh2").value=MIN;$("gce").checked=CE;for(const i of[1,2,3])$("g"+i).value=prem?.[i]||"";$("gpm").textContent="Premios de "+MES[+mon.slice(5)-1].toLowerCase();$("gserr").textContent="";$("gs").showModal()};
 $("gsf").onsubmit=async e=>{e.preventDefault();try{const h=+$("gh2").value,o={};for(const i of[1,2,3]){const v=$("g"+i).value.trim();if(v)o[i]=v}if(h&&h!=MIN){if(["sala","corre"].includes(st()))return $("gserr").textContent="Están por correr. Cambiá el horario después de la carrera.";await net.set("config/min",h)}if($("gce").checked!=CE)await net.set("config/cerrado",$("gce").checked);await net.set("premios/"+mon,Object.keys(o).length?o:null);$("gs").close()}catch{$("gserr").textContent="No se pudo guardar. Probá de nuevo."}};
 /* evento diario, 5 minutos antes. iPhone: archivo de calendario; Android: Google Calendar */
+/* instalar: en Android lo hace el navegador; en iPhone hay que mostrar los pasos */
+const APP=matchMedia("(display-mode:standalone)").matches||navigator.standalone===true,IP=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
+$("ins").hidden=APP||!(DED||window.INST);if(APP)$("rda").target="_blank";
+addEventListener("appinstalled",()=>{$("ins").hidden=true;window.INST=null});
+$("ins").onclick=async()=>{if(window.INST){const e=window.INST;window.INST=null;try{await e.prompt();if((await e.userChoice).outcome=="accepted")$("ins").hidden=true}catch{}return}
+ $("idt").innerHTML=(IP?["Tocá <b>Compartir</b>, el cuadradito con la flecha para arriba. Si no lo ves, está adentro de los tres puntitos.","Elegí <b>Agregar a inicio</b>. Puede estar más abajo en la lista.","Si aparece <b>Abrir como app web</b>, dejalo prendido. Tocá <b>Agregar</b>.","Abrí el ícono nuevo y poné tu mismo nombre y PIN una sola vez."]:["Tocá los <b>tres puntitos</b> del navegador.","Elegí <b>Agregar a pantalla principal</b> o <b>Instalar app</b>.","Tocá <b>Instalar</b>. El ícono aparece con tus otras apps."]).map(t=>`<li>${t}</li>`).join("");
+ $("idn").textContent="Si abriste el link adentro de otra app y no ves esa opción, copialo y pegalo en "+(IP?"Safari.":"Chrome.");$("idc").hidden=false;$("idc").textContent="Copiar el link";$("id_").showModal()};
+$("idc").onclick=async()=>{try{await navigator.clipboard.writeText(base()+(GID?"?g="+GID:""));$("idc").textContent="Copiado"}catch{$("idc").textContent="No se pudo copiar"}};
 $("rec").onclick=()=>{const m=MIN-5,d=realDay(now()+(((MIN*6e4)<(now()-108e5)%864e5)?864e5:0)).replace(/-/g,""),f=q=>d+"T"+hm(q).replace(":","")+"00";$("rdt").textContent=`Se agrega un evento diario a las ${hm(m)}, justo cuando abre la sala. Lo podés borrar cuando quieras.`;$("rda").href="aviso/"+MIN+".ics";$("rda").hidden=MIN%15>0;
  $("rdg").href="https://calendar.google.com/calendar/render?"+new URLSearchParams({action:"TEMPLATE",text:"🏎️ La Diaria: abrió la sala"+(GI?" ("+GI.n+")":""),dates:f(m)+"/"+f(MIN),ctz:TZ,recur:"RRULE:FREQ=DAILY",details:"Entrá a correr: "+base()+(GID?"?g="+GID:"")});
- const ip=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;$("rda").className=ip?"btn red":"btn";$("rdg").className=ip?"btn":"btn red";$("rd").showModal()};
+ const ip=IP;$("rda").className=ip?"btn red":"btn";$("rdg").className=ip?"btn":"btn red";$("rd").showModal()};
 grupos();
 setInterval(()=>{if(!phase){day_();clock()}if(phase=="end"&&am&&!am.c&&amOpen()&&ami.id!=am.id)$("again").textContent="Entrar a la revancha, larga en "+left(ami.t-now());const c1=st()=="sala"&&!sala[myS()],c2=amOpen();$("call").hidden=!(phase&&G.mode=="prac"&&net.live&&(c1||c2));$("call").textContent=c1?"La sala está abierta. ¡Entrá a correr!":`${ami?.n} abrió una amistosa. ¡Sumate!`;CA=c1?enter:()=>amistosa()},1000);let CA=enter;
 $("call").onclick=()=>{$("call").hidden=true;home();CA()};
