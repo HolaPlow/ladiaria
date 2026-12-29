@@ -230,7 +230,7 @@ const TH=[
 {n:"Camino de los Siete Lagos",l:"day",f:"#c3d3e0",g:"#526f2a",o:["pino","pino","rocag","pino"]},
 {n:"Ruta 11, a la costa",l:"day",f:"#d3e4ea",g:"#dcc598",o:["sombri","palma","sombri"]}];
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const SL=200,VMAX=12000,LAPS=3,LN=1860,N=LAPS*LN,LX=[-.64,0,.64],S0=46,FIN=S0+N,NR=11,A0=1.135,A1=.07,NAMES=["el Pelado","Cacho","Beto","el Flaco","Pocho","Lalo","el Colo","Rulo","Toto","Quique","el Tano"];
+const SL=200,VMAX=12000,LAPS=3,LN=1860,N=LAPS*LN,LX=[-.64,0,.64],S0=46,FIN=S0+N,NR=11,A0=1.11,A1=.07,NAMES=["el Pelado","Cacho","Beto","el Flaco","Pocho","Lalo","el Colo","Rulo","Toto","Quique","el Tano"];
 const U=.0065,FREN=50/U;/* metros por unidad; frenada de 5 g */
 const PERK=[["Motor","+ velocidad","#c4140f"],["Carga","completa","#a8780a"],["Súper","rebufo","#1347b8"],["Curvero","frena menos","#128a43"],["Batería","larga","#c2570a"],["Turbo","3 segundos","#5c1fa3"],["Recarga","rápida","#0f7d8c"],["Onda","frena rivales","#a01464"],["Escudo","aguanta 1 onda","#41505e"]],KEEP=[0,2,3,4,6,8],RNG=15000;
 /* Circuito cerrado: un polígono al azar con las puntas redondeadas según el tipo de curva. Medidas en metros. */
