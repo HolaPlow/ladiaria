@@ -294,7 +294,7 @@ let MP=[];function shape(T){const g=T.geo,p=[];for(let i=0;i<LN;i+=6)p.push([g.x
 const CC=["#c4140f","#1347b8","#e9e7e2","#128a43","#f07a12","#5c1fa3","#1b1a1c"],C2=["#e9e4da","#f5a81a","#c4140f","#ecc62a","#1b1a1c","#17b5b5","#f0a51c"],CNAME=["Rojo","Azul","Blanco","Verde","Naranja","Violeta","Negro"];
 let ready=false,want="",W3=null;
 /* el mundo 3D vive en pista3d.js */
-const mundo=import("./pista3d.js?v=13").then(m=>m.crear($("cv"),"",!(DED&&Q<.7)));mundo.then(w=>{W3=w;w.liviano(liv);w.linea(!!LI);w.vista(!!VC);size()},()=>{$("tload").textContent="Este navegador no puede mostrar el juego en 3D. Probá con Chrome o Safari actualizados."});
+const mundo=import("./pista3d.js?v=14").then(m=>m.crear($("cv"),"",!(DED&&Q<.7)));mundo.then(w=>{W3=w;w.liviano(liv);w.linea(!!LI);w.vista(!!VC);size()},()=>{$("tload").textContent="Este navegador no puede mostrar el juego en 3D. Probá con Chrome o Safari actualizados."});
 let fila=Promise.resolve();function art(){const t=T,me=want=t.day;ready=false;fila=fila.then(async()=>{if(want!=me)return;const w=await mundo;try{await w.pista(t,TH.indexOf(t.th),p=>{if(want==me)$("tload").textContent=`Cargando pista ${Math.round(p*100)} %`});if(want!=me)return;w.preparar(PERK,6);w.reset();ready=true;$("tload").textContent=""}catch(e){console.error(e);if(want==me){$("tload").textContent="No se pudo cargar la pista. Reintentando…";setTimeout(()=>want==me&&art(),4000)}}}).catch(()=>{})}
 
 /* ---------- motor ---------- */
@@ -379,7 +379,7 @@ function delante(){let q=null,bd=1e9;for(const c of G.cars){if(!solid(c))continu
  if(d<JUNTO?dx<ANCHO-.08:dx<ANCHO-.04||(G.hd&&Math.abs(c.x-G.x-G.hd*.3)<ANCHO-.1&&d<LARGO*2)){q=c;bd=d}}return[q,bd]}
 function step(dt){const g=G;g.lean??=0;g.sx??=g.x;g.pz=g.z;g.px=g.x;const seg=segAt(g.z),demo=g.mode=="demo",real=!demo&&g.mode!="sim";
  if(demo||g.auto){if(g.step%20==0||g.al==null)g.al=best(g.z,g.x,g.ln,g);const e=LX[g.al]+Math.max(-.32,Math.min(.32,xlEn(g.z+500)-LX[g.al]))-g.x;g.hd=Math.max(-1,Math.min(1,e*6))}
- const zn=g.end?null:zona(g.z),nf=bend(g.z)>.985;if(!zn)g.hab=g.zn=0;else{if(g.zn!==zn){g.zn=zn;g.hab=g.du=0}/* se habilita en cualquier momento de la zona. En la práctica está libre, como en la F1 */if(!g.hab&&!g.du&&nf&&g.step>120&&(g.mode=="prac"||g.step%4==0&&cerca(g))){g.hab=1;if(real){show("DRS habilitado",900);beep(990,.1,"sine",.07);vib(20)}}}if(g.drs&&(!zn||!nf))g.drs=g.hab=0;if(g.hab&&!g.drs&&!nf)g.hab=0;
+ const zn=g.end?null:zona(g.z),nf=bend(g.z)>.985;if(!zn)g.hab=g.zn=0;else{if(g.zn!==zn){g.zn=zn;g.hab=g.du=0;g.zt=g.step}if(real&&g.mode=="live"&&!g.hab&&!g.du&&g.step==g.zt+20&&g.step>200&&(g.avd=g.avd||0)<3){g.avd++;show(g.pos==1?"Vas primero: sin DRS":"DRS: acercate a menos de 1 segundo",1100)}/* se habilita en cualquier momento de la zona. En la práctica está libre, como en la F1 */if(!g.hab&&!g.du&&nf&&g.step>120&&(g.mode=="prac"||g.step%4==0&&cerca(g))){g.hab=1;if(real){show("DRS habilitado",900);beep(990,.1,"sine",.07);vib(20)}}}if(g.drs&&(!zn||!nf))g.drs=g.hab=0;if(g.hab&&!g.drs&&!nf)g.hab=0;
  if(g.auto){if(g.hab&&!g.drs)abrir();if(!g.on&&g.bat>32&&bend(g.z+2400)>.99&&g.v>VMAX*.4&&g.step>200)g.on=1;else if(g.on&&!nf)g.on=0}
  if(g.on&&(g.bat<=0||g.end)){g.on=0;g.bat=Math.max(0,g.bat)}
  volante(g,dt);g.sx+=(g.x-g.sx)*Math.min(1,dt*7);const cur=Math.abs(seg.c)>3.4?Math.sign(seg.c):0;g.st+=((Math.abs(g.lean)>.3?g.lean:cur*.75)-g.st)*Math.min(1,dt*10);
