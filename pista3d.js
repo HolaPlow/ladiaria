@@ -278,7 +278,7 @@ void main(){vec4 c=texture2D(map,u);if(c.a<.5)discard;gl_FragColor=vec4(c.rgb*lz
   for(let q=0;q<3;q++){const d=dt/3;a.vr+=(190*(mr-a.ro)-10*a.vr)*d;a.ro+=a.vr*d;a.vp+=(210*(mp_-a.pi)-10*a.vp)*d;a.pi+=a.vp*d;a.vh+=(330*(mh-a.he)-13*a.vh)*d;a.he+=a.vh*d}
   a.u.S.value.set(a.ro,a.pi,a.he+.012);a.u.R.value.set(...a.cr);a.lz.rotation.set(a.pi,0,a.ro);a.lz.position.y=a.he;a.pia=pia||fue;a.fue=fue;
   /* ruedas: giran, doblan, se inclinan y se aplastan con la carga */
-  a.giro-=ms*dt/.37;a.dir+=(Math.max(-.42,Math.min(.42,k*5.2+a.vx*.022))-a.dir)*Math.min(1,dt*13);
+  a.giro-=ms*dt/.37;a.dir+=(Math.max(-.42,Math.min(.42,k*5.2*(o.dob==null?1:o.dob)+a.vx*.022))-a.dir)*Math.min(1,dt*13);
   a.r.forEach((q,i)=>{const sd=Math.sign(PZ[i][0]),ca=Math.max(-1,Math.min(1.3,-a.ax/33*sd*.75+(i>1?-a.ay:a.ay)/50*.55)),ap=.028+.026*ca,ra=i>1?.36:.38;q.w.rotation.x=a.giro;q.e.position.y=ra-ra*ap+a.cr[i];q.e.scale.set(1+ap*1.3,1-ap,1+ap*.25);q.e.rotation.set(0,i>1?-a.dir*(sd*a.dir>0?1.12:.94):0,sd*.035-a.ax/33*.03)});
   /* humo y marcas: frenada fuerte, gomas al límite y patinada al largar */
   const cerca=op_!=1&&a.g.position.distanceToSquared(cam.position)<6400;if(cerca&&dt>0){const fre=a.ay<-26&&v>.3?Math.min(1,(-a.ay-26)/22):0,de=Math.abs(a.ax)>27&&v>.2?Math.min(1,(Math.abs(a.ax)-27)/12):0,pat=v>.004&&v<.2&&a.ay>4?1-v*4:0,sy=Math.sin(a.yaw),cy=Math.cos(a.yaw);
