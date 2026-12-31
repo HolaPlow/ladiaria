@@ -1,0 +1,31 @@
+{
+ "id": "/ladiaria/?g=futbol-9x2ufb",
+ "name": "La Diaria Fútbol",
+ "short_name": "Diaria Fútbol",
+ "description": "Carrera de F1 en vivo, todos los días.",
+ "lang": "es-AR",
+ "start_url": "/ladiaria/?g=futbol-9x2ufb",
+ "scope": "/ladiaria/",
+ "display": "standalone",
+ "background_color": "#d3221b",
+ "theme_color": "#d3221b",
+ "icons": [
+  {
+   "src": "app192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "app512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "appmask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "orientation": "landscape"
+}
