@@ -309,7 +309,7 @@ let MP=[];function shape(T){const g=T.geo,p=[];for(let i=0;i<LN;i+=6)p.push([g.x
 const CC=["#c4140f","#1347b8","#e9e7e2","#128a43","#f07a12","#5c1fa3","#1b1a1c"],C2=["#e9e4da","#f5a81a","#c4140f","#ecc62a","#1b1a1c","#17b5b5","#f0a51c"],CNAME=["Rojo","Azul","Blanco","Verde","Naranja","Violeta","Negro"];
 let ready=false,want="",W3=null;
 /* el mundo 3D vive en pista3d.js */
-const mundo=import("./pista3d.js?v=17").then(m=>m.crear($("cv"),"",!(DED&&Q<.7)));mundo.then(w=>{W3=w;w.liviano(liv);w.linea(!!LI);w.vista(!!VC);size()},()=>{$("tload").textContent="Este navegador no puede mostrar el juego en 3D. Probá con Chrome o Safari actualizados."});
+const mundo=import("./pista3d.js?v=18").then(m=>m.crear($("cv"),"",!(DED&&Q<.7)));mundo.then(w=>{W3=w;w.liviano(liv);w.linea(!!LI);w.vista(!!VC);size()},()=>{$("tload").textContent="Este navegador no puede mostrar el juego en 3D. Probá con Chrome o Safari actualizados."});
 let fila=Promise.resolve();function art(){const t=T,me=want=t.day;ready=false;fila=fila.then(async()=>{if(want!=me)return;const w=await mundo;try{await w.pista(t,TH.indexOf(t.th),p=>{if(want==me)$("tload").textContent=`Cargando pista ${Math.round(p*100)} %`});if(want!=me)return;w.preparar(PERK,6);w.reset();ready=true;$("tload").textContent=""}catch(e){console.error(e);if(want==me){$("tload").textContent="No se pudo cargar la pista. Reintentando…";setTimeout(()=>want==me&&art(),4000)}}}).catch(()=>{})}
 
 /* ---------- motor ---------- */
